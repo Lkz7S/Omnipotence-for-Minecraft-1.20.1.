@@ -256,38 +256,89 @@ public final class Metapotencia {
         return false;
     }
 
-    /**
-     * Tira da lista sem usar os métodos que ela protege (remove, clear, removeIf...): retainAll() é do ArrayList e
-     * a lista do Omni-Mobs não o reescreve. Se um dia reescrever, a lista é refeita direto na memória.
-     */
     private static void tirarDaLista(Object ser) {
+        tirar(lista, ser);
+    }
+
+    /**
+     * Tira algo de uma lista protegida do Omni-Mobs sem usar os métodos que ela guarda (remove, clear, removeIf...):
+     * retainAll() é do ArrayList e a lista dele não o reescreve. Se um dia reescrever, a lista é refeita direto na memória.
+     */
+    static void tirar(List<Object> l, Object alvo) {
+        if (l == null || alvo == null) return;
         try {
             Set<Object> ficam = Collections.newSetFromMap(new IdentityHashMap<>());
-            for (Object o : lista) if (o != ser) ficam.add(o);
-            lista.retainAll(ficam);
+            boolean tem = false;
+            for (Object o : l) {
+                if (o == alvo) tem = true;
+                else ficam.add(o);
+            }
+            if (!tem) return;
+            l.retainAll(ficam);
         } catch (Throwable ignored) {
             // nada
         }
-        if (contem(ser)) refazerNaMemoria(ser);
+        if (l instanceof ArrayList<?> al && contemEm(l, alvo)) refazerNaMemoria(al, alvo);
     }
 
-    private static void refazerNaMemoria(Object ser) {
+    private static boolean contemEm(List<Object> l, Object alvo) {
+        try {
+            for (Object o : l) if (o == alvo) return true;
+        } catch (Throwable ignored) {
+            // nada
+        }
+        return false;
+    }
+
+    private static void refazerNaMemoria(ArrayList<?> l, Object alvo) {
         try {
             Field fu = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
             fu.setAccessible(true);
             sun.misc.Unsafe u = (sun.misc.Unsafe) fu.get(null);
             long oDados = u.objectFieldOffset(ArrayList.class.getDeclaredField("elementData"));
             long oTam = u.objectFieldOffset(ArrayList.class.getDeclaredField("size"));
-            Object[] dados = (Object[]) u.getObject(lista, oDados);
-            int tam = u.getInt(lista, oTam);
+            Object[] dados = (Object[]) u.getObject(l, oDados);
+            int tam = u.getInt(l, oTam);
             int k = 0;
             for (int i = 0; i < tam; i++) {
-                if (dados[i] != ser) dados[k++] = dados[i];
+                if (dados[i] != alvo) dados[k++] = dados[i];
             }
             for (int i = k; i < tam; i++) dados[i] = null;
-            u.putInt(lista, oTam, k);
+            u.putInt(l, oTam, k);
         } catch (Throwable t) {
-            LOGGER.warn("[Onipotência] Não deu para tirar o Metapotent Flashfur da lista: {}", t.toString());
+            LOGGER.warn("[Onipotência] Não deu para tirar da lista do Omni-Mobs: {}", t.toString());
+        }
+    }
+
+    // =====================================================================
+    // Os chefes comuns do Omni-Mobs
+    // =====================================================================
+
+    private static final String RENASCER = "flashfur.omnimobs.entities.flashfur.powers.Respawning";
+    private static boolean procurouRenascer;
+    private static List<Object> renascem;
+
+    /**
+     * O Flashfur comum (e quem mais o Omni-Mobs puser nessa lista) se põe de volta no mundo sozinho quando some.
+     * Quem a Onipotência apaga sai dessa lista antes de sair do mundo.
+     */
+    @SuppressWarnings("unchecked")
+    public static void naoRenascer(Entity e) {
+        if (e == null || !presente()) return;
+        try {
+            if (!procurouRenascer) {
+                procurouRenascer = true;
+                Class<?> c = Class.forName(RENASCER, true, Metapotencia.class.getClassLoader());
+                for (Field f : c.getDeclaredFields()) {
+                    if (!java.lang.reflect.Modifier.isStatic(f.getModifiers()) || !List.class.isAssignableFrom(f.getType())) continue;
+                    f.setAccessible(true);
+                    renascem = (List<Object>) f.get(null);
+                    break;
+                }
+            }
+            tirar(renascem, e);
+        } catch (Throwable ignored) {
+            // nada
         }
     }
 

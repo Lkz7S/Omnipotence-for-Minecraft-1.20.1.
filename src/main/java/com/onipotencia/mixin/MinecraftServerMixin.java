@@ -1,5 +1,6 @@
 package com.onipotencia.mixin;
 
+import com.onipotencia.Fim;
 import com.onipotencia.Metapotencia;
 import com.onipotencia.Relogio;
 import net.minecraft.server.MinecraftServer;
@@ -28,6 +29,7 @@ public abstract class MinecraftServerMixin {
 
     @Inject(method = "tickServer(Ljava/util/function/BooleanSupplier;)V", at = @At("HEAD"), require = 0)
     private void onipotencia$comecoDoTique(BooleanSupplier temTempo, CallbackInfo ci) {
+        Fim.comecoDoTique((MinecraftServer) (Object) this);
         Metapotencia.tick((MinecraftServer) (Object) this);
     }
 }

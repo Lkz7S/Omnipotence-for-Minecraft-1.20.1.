@@ -121,7 +121,7 @@ A vítima perde o controle do corpo (não anda, não ataca, não usa nada) e tom
 
 ### 🕳 Apagamento existencial
 - **Jogador:** "apagar Steve". Ele some e vira um espírito preso no Limbo (Vazio Absoluto), sem poder renascer nem interagir, mesmo se sair e voltar, até você dizer "restaurar Steve".
-- **Uma criatura:** "apague esse mob" (o que você olha) ou "apague o zumbi" (o mais perto). Some sem morrer nem dropar nada, e não volta. Vale para chefes de outros mods: o apagamento não usa o `discard()` (que eles reescrevem para não sumir), e sim o mesmo caminho do Fim de Azathoth. Mirar num pedaço de um chefe grande apaga o chefe inteiro.
+- **Uma criatura:** "apague esse mob" (o que você olha) ou "apague o zumbi" (o mais perto). Some sem morrer nem dropar nada, e não volta. Vale para chefes de outros mods: o apagamento não usa o `discard()` (que eles reescrevem para não sumir), e sim o mesmo caminho do Fim de Azathoth. Desde a 1.22 vale também para os chefes que travam a saída do mundo com mixins (como os do Omni-Mobs, que ficavam invisíveis mas continuavam agindo): eles saem direto das listas do mundo (quem age, quem é visto, a seção do chunk), por trás dos métodos que esses mods travam, e não renascem sozinhos. Mirar num pedaço de um chefe grande apaga o chefe inteiro.
 - **Os de perto:** "apague os slimes ao meu redor", "apague os zumbis num raio de 10". Só os de perto somem; a espécie continua nascendo.
 - **Espécie inteira:** "apagar os zumbis" / "apagar todos os zumbis". Todos somem e **nunca mais nascem** (nem natural, nem ovo, nem spawner, nem comando). "restaurar zumbis" traz de volta.
 - **Blocos:** "apagar esse bloco", "apagar pedra" (toda pedra num raio de 16), "apagar tudo num raio de 10".
@@ -443,7 +443,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.21.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.22.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.

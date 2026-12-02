@@ -188,6 +188,8 @@ public final class Aniquilacao {
         if (!v.isDeadOrDying()) Blindagem.escreverVida(v, 0.0F);
         // se mesmo assim ela continua de pé (vida presa por outro mod), sai do mundo
         if (!(v instanceof Player) && v.isAlive()) v.remove(Entity.RemovalReason.KILLED);
+        // chefes que ignoram remove() (Omni-Mobs e outros): o Fim tira do mundo
+        if (!(v instanceof Player) && v.isAlive() && Fim.noMundo(v)) Fim.acabar(v, fonte);
     }
 
     static void apagar(Entity alvo, DamageSource fonte) {
@@ -206,6 +208,8 @@ public final class Aniquilacao {
             alvo.kill();
             if (!alvo.isRemoved()) alvo.remove(Entity.RemovalReason.KILLED);
         }
+        // chefes que ignoram remove() (Omni-Mobs e outros): o Fim tira do mundo
+        if (Fim.noMundo(alvo)) Fim.acabar(alvo, fonte);
     }
 
     /** Outro mod cancelou a morte de quem o transfinito/absoluto mandou morrer: não vale. */
