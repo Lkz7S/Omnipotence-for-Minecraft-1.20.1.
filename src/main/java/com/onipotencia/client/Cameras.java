@@ -155,6 +155,9 @@ public final class Cameras {
 
     private static double fovAtual = 1.0;
     private static float yawExtra, pitchExtra, rollExtra;
+
+    /** O giro (roll) da câmera das dimensões, posto pelo CameraMixin a cada quadro (0 = nenhum). */
+    public static float rollPose;
     private static float tremYaw, tremPitch, tremRoll;
     private static long proximoTremor;
 
@@ -241,6 +244,7 @@ public final class Cameras {
         if (Math.abs(yawExtra) > 0.01F) event.setYaw(event.getYaw() + yawExtra);
         if (Math.abs(pitchExtra) > 0.01F) event.setPitch(event.getPitch() + pitchExtra);
         if (Math.abs(rollExtra) > 0.01F) event.setRoll(event.getRoll() + rollExtra);
+        if (rollPose != 0.0F) event.setRoll(event.getRoll() + rollPose);
     }
 
     // ---------------- A mão, a mira e o ponto ----------------
