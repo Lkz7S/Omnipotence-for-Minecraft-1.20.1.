@@ -121,7 +121,7 @@ A vítima perde o controle do corpo (não anda, não ataca, não usa nada) e tom
 
 ### 🕳 Apagamento existencial
 - **Jogador:** "apagar Steve". Ele some e vira um espírito preso no Limbo (Vazio Absoluto), sem poder renascer nem interagir, mesmo se sair e voltar, até você dizer "restaurar Steve".
-- **Uma criatura:** "apague esse mob" (o que você olha) ou "apague o zumbi" (o mais perto). Some sem morrer nem dropar nada.
+- **Uma criatura:** "apague esse mob" (o que você olha) ou "apague o zumbi" (o mais perto). Some sem morrer nem dropar nada, e não volta. Vale para chefes de outros mods: o apagamento não usa o `discard()` (que eles reescrevem para não sumir), e sim o mesmo caminho do Fim de Azathoth. Mirar num pedaço de um chefe grande apaga o chefe inteiro.
 - **Os de perto:** "apague os slimes ao meu redor", "apague os zumbis num raio de 10". Só os de perto somem; a espécie continua nascendo.
 - **Espécie inteira:** "apagar os zumbis" / "apagar todos os zumbis". Todos somem e **nunca mais nascem** (nem natural, nem ovo, nem spawner, nem comando). "restaurar zumbis" traz de volta.
 - **Blocos:** "apagar esse bloco", "apagar pedra" (toda pedra num raio de 16), "apagar tudo num raio de 10".
@@ -238,8 +238,10 @@ O Fim foi escrito do zero para este mod. Não é dano, é deixar de existir, em 
 - **Vida 0** escrita direto no dado sincronizado.
 - **Jogador:** morte de verdade; se outro mod cancelar a morte, ela é descancelada; se o `die()` for barrado antes de tudo, a tela de morte vai assim mesmo.
 - **Criatura:** sai do mundo **sem passar** por `remove()`, `discard()` ou `kill()` (que outros mods podem reescrever): o motivo da remoção é escrito direto no campo e o lugar dela no mundo é desfeito na hora. Sem restos: nada cai e slime não se divide.
-- **Não volta:** o UUID fica proibido de entrar em qualquer mundo de novo (salvo no mundo), e cópias do mesmo tipo que aparecem no mesmo lugar logo depois também não entram.
-- O que ele devora (sem querer, ou ao acaso) também passa pelo Fim.
+- **Conferido:** depois da saída o mod confere se ela saiu mesmo. Se outro mod travou a saída no meio, ela é arrancada à força das listas do mundo, os jogadores recebem o "sumiu" e as barras de chefe dela somem da tela. Quem ficou preso no meio continua sendo alvo (antes, um chefe nesse estado nunca mais era atingido).
+- **Caçada:** por 30 segundos quem acabou é procurado; se aparecer de novo no mundo (do mesmo jeito ou com o mesmo UUID), sai de novo.
+- **Não volta:** o UUID fica proibido de entrar em qualquer mundo de novo (salvo no mundo). Cópias do mesmo tipo que nascem perto (até 128 blocos) não entram por 1 minuto, e criaturas novas do mesmo mod ali perto (a "segunda fase" de um chefe, os pedaços dele) por 10 segundos.
+- O que ele devora (sem querer, ou ao acaso) também passa pelo Fim. Nos tentáculos "ao acaso", **os chefes vêm primeiro** (a etiqueta de chefe que os mods usam, ou 150 de vida ou mais), e o que ele pegou não escapa correndo. Quando ele caça, se houver um chefe por perto, vai atrás do chefe.
 
 Limite honesto: um mod cuja criatura reescreve o próprio `getHealth()`/`isAlive()` sem chamar o do jogo ainda responde o que quiser para quem perguntar a ela; mesmo assim ela é tirada do mundo e não volta.
 
@@ -318,6 +320,7 @@ Limite honesto: um mod cuja criatura reescreve o próprio `getHealth()`/`isAlive
 - **Tamanho e destruição:** "meteoro tamanho 60" (até 200 blocos), "meteoro com raio de destruição 80" / "cratera 120" (até 200 blocos de raio). Os meteoros grandes caem de mais alto.
 - Ao bater: explosão, cratera (com magma, basalto e obsidiana), o núcleo do meteoro enterrado no fundo (pedra-negra, magma, ferro bruto e às vezes detrito ancestral), onda de choque e um **incêndio que se espalha em anel por 200 blocos**.
 - "meteoro 500" (área do fogo, até 1000), "meteoro tamanho 30", "meteoro de 30 blocos com área de 400", "chuva de meteoros 20" (a chuva também é mirada: cai em volta do ponto).
+- O meteoro nasce longe e alto; os chunks por onde ele passa ficam ativos enquanto ele cai (antes, se ele nascesse longe dos jogadores, ficava parado no céu e caía depois, em outro lugar).
 - A antiga chuva de TNT continua: "chuva de tnt" / "bombardeio".
 
 ### ⚫ Buraco negro
@@ -433,7 +436,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.19.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.20.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.

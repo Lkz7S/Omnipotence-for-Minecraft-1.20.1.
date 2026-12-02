@@ -871,5 +871,6 @@
   "attribute.name.onipotencia.escala": "Scale",
   "attribute.name.onipotencia.queda_segura": "Safe Fall Distance",
   "attribute.name.onipotencia.velocidade_quebra": "Block Break Speed",
-  "attribute.name.onipotencia.salto": "Jump Strength"
+  "attribute.name.onipotencia.salto": "Jump Strength",
+  "onipotencia.msg.apagar_resistiu": "%s resisted and is still here. Try again, or use Azathoth."
 }

@@ -871,5 +871,6 @@
   "attribute.name.onipotencia.escala": "Tamaño",
   "attribute.name.onipotencia.queda_segura": "Caída segura",
   "attribute.name.onipotencia.velocidade_quebra": "Velocidad de romper",
-  "attribute.name.onipotencia.salto": "Fuerza del salto"
+  "attribute.name.onipotencia.salto": "Fuerza del salto",
+  "onipotencia.msg.apagar_resistiu": "%s resistió y sigue aquí. Intenta de nuevo, o usa a Azathoth."
 }
