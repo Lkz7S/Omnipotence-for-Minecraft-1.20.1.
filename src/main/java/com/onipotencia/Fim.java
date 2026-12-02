@@ -189,6 +189,8 @@ public final class Fim {
     /** Faz a entidade deixar de existir. true = acabou agora. */
     public static boolean acabar(Entity bruto, DamageSource fonte) {
         Entity e = raiz(bruto);
+        Object meta = Metapotencia.doCorpo(e);
+        if (meta != null) return Metapotencia.apagar(meta); // o corpo do Metapotent Flashfur: acaba o dono
         if (e == null || !(e.level() instanceof ServerLevel nivel)) return false;
         if (acabou(e)) return false; // já acabou
         marcar(e);
@@ -210,6 +212,8 @@ public final class Fim {
      */
     public static boolean apagar(Entity bruto) {
         Entity e = raiz(bruto);
+        Object meta = Metapotencia.doCorpo(e);
+        if (meta != null) return Metapotencia.apagar(meta); // o corpo do Metapotent Flashfur: apaga o dono
         if (e == null || e instanceof Player || !(e.level() instanceof ServerLevel nivel)) return false;
         if (acabou(e)) return true;
         marcar(e);

@@ -127,6 +127,13 @@ A vítima perde o controle do corpo (não anda, não ataca, não usa nada) e tom
 - **Blocos:** "apagar esse bloco", "apagar pedra" (toda pedra num raio de 16), "apagar tudo num raio de 10".
 - "restaurar tudo" desfaz todos os apagamentos.
 
+### ♾ Onipotência contra Metapotência (Omni-Mobs)
+O **Metapotent Flashfur** do mod Omni-Mobs não é uma criatura comum: ele mora numa lista protegida do próprio Omni-Mobs, fora do mundo, e deixa no mundo só um "corpo" para os outros mirarem. Enquanto ele existe, o Omni-Mobs também troca o barramento de eventos do Forge por um que engole os tiques (por isso Azathoth e outras coisas do mod paravam perto dele). Desde a 1.21 a Onipotência alcança o Flashfur de verdade (com código próprio, nada copiado do Omni-Mobs; sem o Omni-Mobs instalado nada disso faz efeito):
+- **Apagamento existencial:** "apague o Metapotent Flashfur" / "apague o flashfur" (pelo nome) ou "apague isso" olhando para ele.
+- **Golpe Absoluto:** bater nele com dano absoluto o apaga. Infinito e transfinito não bastam: ele está além do infinito.
+- **Azathoth:** se o Flashfur encostar no corpo ou nos tentáculos de Azathoth, é devorado; e o despertar de Azathoth o apaga quando a onda passa por ele. Isso roda direto no tique do servidor, por fora do barramento que o Flashfur sequestra.
+- Quando ele some, o Omni-Mobs devolve o barramento normal e tudo do mod volta a andar.
+
 ### 🌌 Manipulação de dimensões
 - **Viajar:** "vazio" (Vazio Absoluto), "reino celestial" (ilhas flutuantes), além de nether, end e mundo normal.
 - **Criar:** "criar uma dimensão de ouro", "criar dimensão de água 100" (100 blocos de altura), "criar dimensão vazia". Até 5 dimensões criadas ao mesmo tempo; o terreno vai se formando à sua volta.
@@ -436,7 +443,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.20.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.21.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.

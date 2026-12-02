@@ -868,9 +868,13 @@
   "onipotencia.mira.sem_alvo": "Aim at the ground (what is loaded)",
   "onipotencia.mira.dentro": "⚠ You are inside the gravity reach: it will pull you in",
   "onipotencia.mira.cancelada": "Aim cancelled.",
+  "onipotencia.msg.apagar_resistiu": "%s resisted and is still here. Try again, or use Azathoth.",
+  "onipotencia.msg.metapotencia_apagada": "Metapotent Flashfur was erased from existence. Omnipotence stands above Metapotence.",
+  "onipotencia.msg.metapotencia_devorada": "Azathoth devoured Metapotent Flashfur. He never existed.",
+  "onipotencia.msg.metapotencia_alem": "Metapotent Flashfur is beyond infinity: only an Absolute strike reaches him.",
+  "onipotencia.msg.metapotencia_nenhum": "There is no Metapotent Flashfur in this world.",
   "attribute.name.onipotencia.escala": "Scale",
   "attribute.name.onipotencia.queda_segura": "Safe Fall Distance",
   "attribute.name.onipotencia.velocidade_quebra": "Block Break Speed",
-  "attribute.name.onipotencia.salto": "Jump Strength",
-  "onipotencia.msg.apagar_resistiu": "%s resisted and is still here. Try again, or use Azathoth."
+  "attribute.name.onipotencia.salto": "Jump Strength"
 }

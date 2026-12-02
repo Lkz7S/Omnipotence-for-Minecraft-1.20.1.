@@ -1777,6 +1777,24 @@ public final class Desejos {
             }
             return;
         }
+        // o Metapotent Flashfur (mod Omni-Mobs) pelo nome: ele não é uma criatura comum, mora fora do mundo
+        if (Metapotencia.presente() && Metapotencia.citado(d.texto())) {
+            if (Metapotencia.todos().isEmpty()) {
+                erro(p, "metapotencia_nenhum");
+                return;
+            }
+            for (Object ser : Metapotencia.todos()) {
+                Vec3 onde = Metapotencia.posicao(ser);
+                if (onde != null && Metapotencia.nivel(ser) instanceof ServerLevel nl) {
+                    nl.sendParticles(ParticleTypes.REVERSE_PORTAL, onde.x, onde.y + 6, onde.z, 300, 3, 5, 3, 0.2);
+                }
+            }
+            int n = 0;
+            for (Object ser : Metapotencia.todos()) if (Metapotencia.apagar(ser)) n++;
+            if (n > 0) ok(p, "metapotencia_apagada");
+            else erro(p, "apagar_resistiu", Component.literal("Metapotent Flashfur"));
+            return;
+        }
         // 2) um tipo de criatura pelo nome: "apague os slimes", "apague os zumbis ao meu redor", "apague esse porco"
         Alvos.Citado citado = Alvos.tipoCitado(d.texto(), d.idioma());
         if (citado != null) {
@@ -1808,6 +1826,16 @@ public final class Desejos {
         // 5) o que você está olhando: criatura ou bloco
         boolean querBloco = !querMob && d.tem(" bloco ", " block ", " bloque ");
         Entity alvo = querBloco ? null : (querMob ? Alvos.entidadeNaMira(p, 128.0) : Alvos.entidadeMirada(p, 128.0));
+        // o Metapotent Flashfur na mira (a caixa dele é bem maior que o corpo que ele deixa no mundo)
+        Object meta = querBloco ? null : Metapotencia.mirado(p, 128.0);
+        if (meta != null && (alvo == null || Metapotencia.doCorpo(alvo) == meta
+                || Metapotencia.distanciaNaMira(p, meta) <= p.getEyePosition().distanceTo(alvo.getBoundingBox().getCenter()))) {
+            Vec3 onde = Metapotencia.posicao(meta);
+            if (onde != null) level.sendParticles(ParticleTypes.REVERSE_PORTAL, onde.x, onde.y + 6, onde.z, 300, 3, 5, 3, 0.2);
+            if (Metapotencia.apagar(meta)) ok(p, "metapotencia_apagada");
+            else erro(p, "apagar_resistiu", Component.literal("Metapotent Flashfur"));
+            return;
+        }
         if (alvo != null) {
             if (protegido(p, alvo)) return;
             if (alvo instanceof ServerPlayer outro) {

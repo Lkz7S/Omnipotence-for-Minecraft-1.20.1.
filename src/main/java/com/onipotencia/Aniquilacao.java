@@ -115,7 +115,24 @@ public final class Aniquilacao {
     public static boolean aniquilarPor(Entity atacante, Entity alvoBruto, int nivel) {
         if (aniquilando) return false;
         Entity alvo = alvoBruto instanceof PartEntity<?> parte && parte.getParent() != null ? parte.getParent() : alvoBruto;
-        if (alvo == null || alvo == atacante || alvo.isRemoved()) return false;
+        if (alvo == null || alvo == atacante) return false;
+        Object meta = Metapotencia.doCorpo(alvo);
+        if (meta != null) {
+            // o Metapotent Flashfur está além do infinito: só o Absoluto o alcança
+            if (nivel < Numeros.ABSOLUTO) {
+                if (atacante instanceof ServerPlayer p) {
+                    p.displayClientMessage(Desejos.msg("metapotencia_alem").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+                }
+                return false;
+            }
+            efeito(alvo, nivel);
+            boolean foi = Metapotencia.apagar(meta);
+            if (foi && atacante instanceof ServerPlayer p) {
+                p.displayClientMessage(Desejos.msg("metapotencia_apagada").withStyle(ChatFormatting.LIGHT_PURPLE), false);
+            }
+            return foi;
+        }
+        if (alvo.isRemoved()) return false;
         // o imortal e quem transcendeu a vida não são apagados nem pelo Absoluto
         if (Blindagem.protegido(alvo) || Transcendencia.naoMorre(Transcendencia.leis(alvo))) {
             if (atacante instanceof ServerPlayer p) {
