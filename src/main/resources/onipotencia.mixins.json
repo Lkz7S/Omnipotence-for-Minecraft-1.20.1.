@@ -1,0 +1,37 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.onipotencia.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "EntityMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerPlayerMixin",
+    "SynchedEntityDataMixin",
+    "ServerGamePacketListenerImplMixin",
+    "FoodDataMixin",
+    "BlockStateBaseMixin",
+    "BaseFireBlockMixin",
+    "ServerLevelMixin",
+    "LevelMixin",
+    "MinecraftServerMixin",
+    "LivingEntityAcesso",
+    "RangedAttributeAcesso"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "cliente.LocalPlayerMixin",
+    "cliente.RenderChunkRegionMixin",
+    "cliente.EntityRenderDispatcherMixin",
+    "cliente.ClientLevelMixin",
+    "cliente.CameraMixin",
+    "cliente.GameRendererMixin",
+    "cliente.LevelRendererMixin",
+    "cliente.TimerMixin",
+    "cliente.PostChainAcesso"
+  ],
+  "refmap": "onipotencia.refmap.json"
+}
