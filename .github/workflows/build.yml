@@ -12,6 +12,10 @@ jobs:
       - name: Baixar o codigo
         uses: actions/checkout@v4
 
+      - name: Extrair o codigo
+        run: |
+          if [ -f codigo.zip ]; then unzip -o codigo.zip; fi
+
       - name: Instalar Java 17
         uses: actions/setup-java@v4
         with:
