@@ -1,0 +1,39 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "the_omnipotent_mod:items/14f919c540fa25b7b2f7aa22d6550f4be552caea1e6397a0f5c6cc60cd09dd9d"
+  },
+    "display": {
+        "ground": {
+            "rotation": [ 0, 0, 0 ],
+            "translation": [ 0, 3, 0],
+            "scale":[ 1000, 1000, 1000 ]
+        },
+        "fixed": {
+            "rotation": [ 0, 0, 0 ],
+            "translation": [ 0, 0, 0],
+            "scale":[ 1000, 1000, 1000 ]
+        },
+        "thirdperson_righthand": {
+            "rotation": [ 0, 270, 40 ],
+            "translation": [ 0, 10, 2 ],
+            "scale": [ 1500, 1500, 1500 ]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [ 0, -270, -40 ],
+            "translation": [ 0, 10, 2 ],
+            "scale": [ 1500, 1500, 1500 ]
+        },
+        "firstperson_righthand": {
+            "rotation": [ 0, 270, 40 ],
+            "translation": [ 0, 5, 2 ],
+            "scale": [ 1000, 1000, 1000 ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [ 0, -270, -40 ],
+            "translation": [ 0, 5, 2 ],
+            "scale": [ 1000, 1000, 1000 ]
+       
+        }
+    }
+}

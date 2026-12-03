@@ -1,0 +1,7 @@
+{
+  "parent": "the_omnipotent_mod:custom/kuypique",
+  "textures": {
+    "0": "the_omnipotent_mod:blocks/khwaay",
+    "particle": "the_omnipotent_mod:items/khwaay"
+  }
+}

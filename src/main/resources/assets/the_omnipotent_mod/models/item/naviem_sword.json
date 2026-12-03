@@ -1,0 +1,41 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "the_omnipotent_mod:items/godsword"
+  },
+    "display": {
+        "ground": {
+            "rotation": [ 0, 0, 0 ],
+            "translation": [ 0, 3, 0],
+            "scale":[ 1000, 1000, 1000 ]
+        },
+        "fixed": {
+            "rotation": [ 0, 0, 0 ],
+            "translation": [ 0, 0, 0],
+            "scale":[ 1000, 1000, 1000 ]
+        },
+        "thirdperson_righthand": {
+            "rotation": [ 0, 270, 40 ],
+            "translation": [ 0, 10, 2 ],
+            "scale": [ 1500, 1500, 1500 ]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [ 0, -270, -40 ],
+            "translation": [ 0, 10, 2 ],
+            "scale": [ 1500, 1500, 1500 ]
+        },
+        "firstperson_righthand": {
+            "rotation": [ 0, 270, 40 ],
+            "translation": [ 0, 5, 2 ],
+            "scale": [ 1000, 1000, 1000 ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [ 0, -270, -40 ],
+            "translation": [ 0, 5, 2 ],
+            "scale": [ 1000, 1000, 1000 ]
+            },
+        "gui": {
+            "scale": [1000, 1000, 1000]
+        }
+    }
+}

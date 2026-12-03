@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "the_omnipotent_mod:items/6344d8b2167e5a8e2846f38736a3ad266a69d051bf1b64f715ca5acfd3d08a13"
+  }
+}

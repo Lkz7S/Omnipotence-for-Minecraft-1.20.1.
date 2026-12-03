@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Academic Free License v3.0"
+
+[[mods]]
+modId="the_omnipotent_mod"
+version="2.0-1.20.1"
+displayName="The Omnipotent Mod"
+credits="Created using mod maker MCreator - https://mcreator.net/about. Unofficial port from 1.18.2 to 1.20.1, for personal testing."
+displayURL="https://mcreator.net"
+authors="ACER, MCreator"
+description='''The Omnipotent Mod (I AM THAT I AM) V.2.0 by ACER, ported from Minecraft 1.18.2 to 1.20.1.'''
+
+[[dependencies.the_omnipotent_mod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.the_omnipotent_mod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"

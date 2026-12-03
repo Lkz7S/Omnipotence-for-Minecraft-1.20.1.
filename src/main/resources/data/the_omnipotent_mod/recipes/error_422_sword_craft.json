@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  2",
+    " 4 ",
+    "6  "
+  ],
+  "key": {
+    "2": {
+      "item": "minecraft:dirt"
+    },
+    "4": {
+      "item": "minecraft:dirt"
+    },
+    "6": {
+      "item": "the_omnipotent_mod:the_creator_stick"
+    }
+  },
+  "result": {
+    "item": "the_omnipotent_mod:error_422_sword",
+    "count": 1
+  }
+}

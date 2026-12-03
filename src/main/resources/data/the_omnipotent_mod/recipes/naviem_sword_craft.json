@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    " 4 ",
+    "6 8"
+  ],
+  "key": {
+    "0": {
+      "item": "the_omnipotent_mod:transcendent_trident"
+    },
+    "2": {
+      "item": "the_omnipotent_mod:the_creator_stick"
+    },
+    "4": {
+      "item": "the_omnipotent_mod:the_omnipotent_sword"
+    },
+    "6": {
+      "item": "the_omnipotent_mod:the_deatroyer_sword"
+    },
+    "8": {
+      "item": "the_omnipotent_mod:error_422_sword"
+    }
+  },
+  "result": {
+    "item": "the_omnipotent_mod:naviem_sword",
+    "count": 1
+  }
+}

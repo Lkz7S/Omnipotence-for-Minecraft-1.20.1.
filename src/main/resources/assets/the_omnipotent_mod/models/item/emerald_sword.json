@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "the_omnipotent_mod:items/emerald_sword"
+  }
+}
