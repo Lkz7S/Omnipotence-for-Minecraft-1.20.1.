@@ -165,10 +165,10 @@ public final class Blindagem {
     private static int comandoTick = -1;
 
     /** Roda um movimento do próprio mod sem a blindagem atrapalhar. */
-    public static void liberar(Runnable r) {
+    public static void liberar(Acao r) {
         liberado++;
         try {
-            r.run();
+            r.fazer();
         } finally {
             liberado--;
         }
