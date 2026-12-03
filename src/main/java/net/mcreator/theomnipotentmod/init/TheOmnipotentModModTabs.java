@@ -24,7 +24,7 @@ public class TheOmnipotentModModTabs {
     }
 
     private static List<RegistryObject<Item>> chefes() {
-        return List.of(TheOmnipotentModModItems.THE_STRONGEST, TheOmnipotentModModItems.THE_BOUNDLESS_GOD, TheOmnipotentModModItems.THE_GOD_BOSS, TheOmnipotentModModItems.HEROBRINE, TheOmnipotentModModItems.OMNIPOTENT_KING, TheOmnipotentModModItems.PLAYER, TheOmnipotentModModItems.OMNIPOTENT_QUEEN, TheOmnipotentModModItems.PATO, TheOmnipotentModModItems.STAIRWAY_TO_HEAVEN, TheOmnipotentModModItems.PATO_UPGRADE_FORM, TheOmnipotentModModItems.DUMMY);
+        return List.of(TheOmnipotentModModItems.THE_STRONGEST, TheOmnipotentModModItems.THE_BOUNDLESS_GOD, TheOmnipotentModModItems.THE_GOD_BOSS, TheOmnipotentModModItems.HEROBRINE, TheOmnipotentModModItems.OMNIPOTENT_KING, TheOmnipotentModModItems.PLAYER, TheOmnipotentModModItems.OMNIPOTENT_QUEEN, TheOmnipotentModModItems.PATO, TheOmnipotentModModItems.STAIRWAY_TO_HEAVEN, TheOmnipotentModModItems.PATO_UPGRADE_FORM, TheOmnipotentModModItems.DUMMY, TheOmnipotentModModItems.I_AM_THAT_I_AM_SPAWN_EGG, TheOmnipotentModModItems.THE_CREATOR_SPAWN_EGG, TheOmnipotentModModItems.THE_DESTROYER_SPAWN_EGG, TheOmnipotentModModItems.ERROR_SPAWN_EGG, TheOmnipotentModModItems.THE_OMNIPOTENT_GOD_SPAWN_EGG, TheOmnipotentModModItems.HACKER_324_SPAWN_EGG, TheOmnipotentModModItems.XTROTOST_SPAWN_EGG, TheOmnipotentModModItems.GOD_OF_STORY_SPAWN_EGG, TheOmnipotentModModItems.TRANSCENDENT_GOD_SPAWN_EGG, TheOmnipotentModModItems.STAIRWAY_TO_HEAVEN_FINAL_FORM_SPAWN_EGG, TheOmnipotentModModItems.THE_TERMINUS_SPAWN_EGG);
     }
 
     private static List<RegistryObject<Item>> combate() {

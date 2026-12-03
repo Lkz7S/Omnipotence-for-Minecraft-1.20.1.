@@ -77,5 +77,17 @@ public class TheOmnipotentModModItems {
     public static final RegistryObject<Item> INFINITY_LEGGINGS = REGISTRY.register("infinity_leggings", () -> new InfinityItem.Leggings());
     public static final RegistryObject<Item> INFINITY_BOOTS = REGISTRY.register("infinity_boots", () -> new InfinityItem.Boots());
     public static final RegistryObject<Item> DUMMY = REGISTRY.register("dummy_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.DUMMY, -1, -13421773, new Item.Properties()));
+    // ovos que o mod original (V.2.0) não tinha: sem eles, estes chefes só apareciam com /summon
+    public static final RegistryObject<Item> I_AM_THAT_I_AM_SPAWN_EGG = REGISTRY.register("i_am_that_i_am_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.I_AM_THAT_I_AM, 0xFFFFD700, 0xFFFFFFFF, new Item.Properties()));
+    public static final RegistryObject<Item> THE_CREATOR_SPAWN_EGG = REGISTRY.register("the_creator_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.THE_CREATOR, 0xFFFFFFFF, 0xFFCC0000, new Item.Properties()));
+    public static final RegistryObject<Item> THE_DESTROYER_SPAWN_EGG = REGISTRY.register("the_destroyer_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.THE_DESTROYER, 0xFF8B0000, 0xFF000000, new Item.Properties()));
+    public static final RegistryObject<Item> ERROR_SPAWN_EGG = REGISTRY.register("error_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.ERROR, 0xFF00FF00, 0xFF000000, new Item.Properties()));
+    public static final RegistryObject<Item> THE_OMNIPOTENT_GOD_SPAWN_EGG = REGISTRY.register("the_omnipotent_god_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.THE_OMNIPOTENT_GOD, 0xFFFFD700, 0xFF6A0DAD, new Item.Properties()));
+    public static final RegistryObject<Item> HACKER_324_SPAWN_EGG = REGISTRY.register("hacker_324_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.HACKER_324, 0xFF00AA00, 0xFFAA0000, new Item.Properties()));
+    public static final RegistryObject<Item> XTROTOST_SPAWN_EGG = REGISTRY.register("xtrotost_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.XTROTOST, 0xFF00FFFF, 0xFF00008B, new Item.Properties()));
+    public static final RegistryObject<Item> GOD_OF_STORY_SPAWN_EGG = REGISTRY.register("god_of_story_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.GOD_OF_STORY, 0xFF55FF55, 0xFFFFFFAA, new Item.Properties()));
+    public static final RegistryObject<Item> TRANSCENDENT_GOD_SPAWN_EGG = REGISTRY.register("transcendent_god_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.TRANSCENDENT_GOD, 0xFF87CEFA, 0xFFFFFFFF, new Item.Properties()));
+    public static final RegistryObject<Item> STAIRWAY_TO_HEAVEN_FINAL_FORM_SPAWN_EGG = REGISTRY.register("stairway_to_heaven_final_form_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.STAIRWAY_TO_HEAVEN_FINAL_FORM, 0xFFF5F5F5, 0xFFFFC000, new Item.Properties()));
+    public static final RegistryObject<Item> THE_TERMINUS_SPAWN_EGG = REGISTRY.register("the_terminus_spawn_egg", () -> new ForgeSpawnEggItem(TheOmnipotentModModEntities.THE_TERMINUS, 0xFFAA00AA, 0xFF000000, new Item.Properties()));
 }
 

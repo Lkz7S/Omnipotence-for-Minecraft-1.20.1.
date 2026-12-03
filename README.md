@@ -12,6 +12,7 @@ Este branch é um **porte não oficial, só para testes**, do mod **The Omnipote
 - Telas, sobreposições da tela e efeitos usam a API de desenho da 1.20 (`GuiGraphics`).
 - Armaduras usam `ArmorItem.Type`.
 - A dimensão "The Creator Dimension" foi reescrita no formato de geração de mundo da 1.20.1 (mesmo terreno do End, mesmo bioma e mesmas regras de superfície).
+- Ovos novos para os 11 chefes que no original só apareciam com `/summon` (The Creator, The Destroyer, I AM THAT I AM, Error, The Omnipotent God, Hacker324, Xtrotost, God of Story, Transcendent God, Stairway to Heaven Final Form e The Terminus), na aba dos chefes. Os nomes já estavam nas traduções do mod original.
 - O "Dummy" nasce naturalmente no Overworld por um biome modifier (antes era pelo `BiomeLoadingEvent`, que não existe mais).
 
 ## Atenção
