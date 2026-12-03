@@ -1,6 +1,8 @@
 package com.onipotencia.mixin;
 
 import com.onipotencia.Blindagem;
+import com.onipotencia.ServidorTranscendido;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -29,5 +31,12 @@ public abstract class ServerGamePacketListenerImplMixin {
     private void onipotencia$moveu(ServerboundMovePlayerPacket pacote, CallbackInfo ci) {
         ServerPlayer p = ((ServerGamePacketListenerImpl) (Object) this).player;
         Blindagem.moveu(p, pacote.getX(Double.NaN), pacote.getY(Double.NaN), pacote.getZ(Double.NaN));
+    }
+
+    /** Transcender o servidor: o kick não passa (as saídas de verdade passam). */
+    @Inject(method = "disconnect(Lnet/minecraft/network/chat/Component;)V", at = @At("HEAD"), cancellable = true, require = 0)
+    private void onipotencia$kick(Component motivo, CallbackInfo ci) {
+        ServerPlayer p = ((ServerGamePacketListenerImpl) (Object) this).player;
+        if (!ServidorTranscendido.podeDesconectar(p, motivo)) ci.cancel();
     }
 }

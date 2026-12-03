@@ -17,7 +17,12 @@
     "LevelMixin",
     "MinecraftServerMixin",
     "LivingEntityAcesso",
-    "RangedAttributeAcesso"
+    "RangedAttributeAcesso",
+    "ConnectionMixin",
+    "PlayerListMixin",
+    "StoredUserListMixin",
+    "StoredUserEntryAcesso",
+    "EntitySelectorMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -517,6 +517,7 @@
   "onipotencia.msg.lei_indestrutivel": "INDESTRUTÍVEL",
   "onipotencia.msg.lei_inclassificavel": "INCLASSIFICÁVEL",
   "onipotencia.msg.lei_aniquilador": "ANIQUILADOR",
+  "onipotencia.msg.lei_servidor": "acima do servidor",
   "onipotencia.msg.lei_nenhuma": "nada transcendido",
   "onipotencia.msg.transcendeu": "✧ Transcendeu: %s. Agora você é: %s",
   "onipotencia.msg.decreto_feito": "📜 Decreto gravado na realidade: %s. Leis que valem para você: %s",
@@ -526,7 +527,7 @@
   "onipotencia.msg.transcendencia_limpa": "Toda a transcendência foi desfeita.",
   "onipotencia.msg.transcendencia_estado": "✧ %s: %s",
   "onipotencia.msg.transcendencia_sem_vida": "Só criaturas podem transcender.",
-  "onipotencia.msg.transcendencia_lista": "Pode transcender: dano/ataques (adaptação: cada golpe ensina, no fim não faz efeito e volta para quem bateu) · a vida (não morre nem com 0 corações) · eventos · colisão/física (intangível) · o tempo (veneno, fogo, fome e ar não passam) · a dimensão (dimensão nativa + avatar) · tudo. Estados: indestrutível · inclassificável · aniquilador.",
+  "onipotencia.msg.transcendencia_lista": "Pode transcender: dano/ataques (adaptação: cada golpe ensina, no fim não faz efeito e volta para quem bateu) · a vida (não morre nem com 0 corações) · eventos · colisão/física (intangível) · o tempo (veneno, fogo, fome e ar não passam) · a dimensão (dimensão nativa + avatar) · o servidor (kick, ban, ban-ip, whitelist e comandos de outros não te alcançam) · tudo. Estados: indestrutível · inclassificável · aniquilador.",
   "onipotencia.msg.decretos_lista": "Decretos: \"decretar dano = ignorado\" · \"decretar fogo não me afeta\" · \"decretar sem gravidade\" · \"decretar efeitos ignorados\" · \"decretar sem empurrão\" · \"decretar ninguém me mira\" · \"decretar dano refletido\" · \"revogar decreto fogo\" · \"revogar decretos\".",
   "onipotencia.msg.adaptando": "✧ Transcendendo %s: %s%%",
   "onipotencia.msg.adaptado": "✧ %s transcendido: não te afeta mais e volta para quem atacou.",
@@ -547,7 +548,7 @@
   "onipotencia.hud.vivo_sem_vida": "♡ 0 — além da vida",
   "dimension.onipotencia.alem": "Dimensão Nativa",
   "onipotencia.ajuda.transcendencia.nome": "Transcendência",
-  "onipotencia.ajuda.transcendencia.ex": "transcender ataques (adapta e devolve) · transcender a vida · transcender o tempo · transcender colisão · transcender eventos · transcender tudo · me deixe indestrutível · me deixe inclassificável · ser aniquilador · decretar dano = ignorado · revogar decretos · ir para a dimensão nativa · sair da dimensão nativa · crie um zumbi indestrutível e aniquilador · transcendência (ver estado)",
+  "onipotencia.ajuda.transcendencia.ex": "transcender ataques (adapta e devolve) · transcender a vida · transcender o tempo · transcender colisão · transcender eventos · transcender servidor · transcender tudo · me deixe indestrutível · me deixe inclassificável · ser aniquilador · decretar dano = ignorado · revogar decretos · ir para a dimensão nativa · sair da dimensão nativa · crie um zumbi indestrutível e aniquilador · transcendência (ver estado)",
   "onipotencia.msg.transmutando": "✦ Transmutando num raio de %s blocos: %s → %s...",
   "onipotencia.msg.transmutar_tudo": "tudo",
   "onipotencia.msg.transmutado_area": "✦ Transmutação concluída: %s bloco(s) mudaram.",
@@ -876,5 +877,6 @@
   "attribute.name.onipotencia.escala": "Tamanho",
   "attribute.name.onipotencia.queda_segura": "Queda segura",
   "attribute.name.onipotencia.velocidade_quebra": "Velocidade de quebrar",
-  "attribute.name.onipotencia.salto": "Força do pulo"
+  "attribute.name.onipotencia.salto": "Força do pulo",
+  "onipotencia.msg.servidor_barrado": "✧ Você transcendeu o servidor: %s não te alcança."
 }

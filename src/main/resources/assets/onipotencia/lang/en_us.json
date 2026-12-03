@@ -517,6 +517,7 @@
   "onipotencia.msg.lei_indestrutivel": "INDESTRUCTIBLE",
   "onipotencia.msg.lei_inclassificavel": "UNCLASSIFIABLE",
   "onipotencia.msg.lei_aniquilador": "ANNIHILATOR",
+  "onipotencia.msg.lei_servidor": "above the server",
   "onipotencia.msg.lei_nenhuma": "nothing transcended",
   "onipotencia.msg.transcendeu": "✧ Transcended: %s. You are now: %s",
   "onipotencia.msg.decreto_feito": "📜 Decree written into reality: %s. Laws that apply to you: %s",
@@ -526,7 +527,7 @@
   "onipotencia.msg.transcendencia_limpa": "All transcendence was undone.",
   "onipotencia.msg.transcendencia_estado": "✧ %s: %s",
   "onipotencia.msg.transcendencia_sem_vida": "Only creatures can transcend.",
-  "onipotencia.msg.transcendencia_lista": "You can transcend: damage/attacks (adaptation: each hit teaches, in the end it has no effect and goes back to the attacker) · life (never dies, even at 0 hearts) · events · collision/physics (intangible) · time (poison, fire, hunger and air stop) · dimension (native dimension + avatar) · everything. States: indestructible · unclassifiable · annihilator.",
+  "onipotencia.msg.transcendencia_lista": "You can transcend: damage/attacks (adaptation: each hit teaches, in the end it has no effect and goes back to the attacker) · life (never dies, even at 0 hearts) · events · collision/physics (intangible) · time (poison, fire, hunger and air stop) · dimension (native dimension + avatar) · the server (kick, ban, ban-ip, whitelist and other people's commands can't reach you) · everything. States: indestructible · unclassifiable · annihilator.",
   "onipotencia.msg.decretos_lista": "Decrees: \"decree damage = ignored\" · \"decree fire doesn't affect me\" · \"decree no gravity\" · \"decree effects ignored\" · \"decree no knockback\" · \"decree nobody targets me\" · \"decree damage reflected\" · \"revoke decree fire\" · \"revoke decrees\".",
   "onipotencia.msg.adaptando": "✧ Transcending %s: %s%%",
   "onipotencia.msg.adaptado": "✧ %s transcended: it no longer affects you and goes back to the attacker.",
@@ -547,7 +548,7 @@
   "onipotencia.hud.vivo_sem_vida": "♡ 0 — beyond life",
   "dimension.onipotencia.alem": "Native Dimension",
   "onipotencia.ajuda.transcendencia.nome": "Transcendence",
-  "onipotencia.ajuda.transcendencia.ex": "transcend attacks (adapt and reflect) · transcend life · transcend time · transcend collision · transcend events · transcend everything · make me indestructible · make me unclassifiable · be an annihilator · decree damage = ignored · revoke decrees · go to the native dimension · leave the native dimension · create an indestructible annihilator zombie · transcendence (see state)",
+  "onipotencia.ajuda.transcendencia.ex": "transcend attacks (adapt and reflect) · transcend life · transcend time · transcend collision · transcend events · transcend server · transcend everything · make me indestructible · make me unclassifiable · be an annihilator · decree damage = ignored · revoke decrees · go to the native dimension · leave the native dimension · create an indestructible annihilator zombie · transcendence (see state)",
   "onipotencia.msg.transmutando": "✦ Transmuting within a %s-block radius: %s → %s...",
   "onipotencia.msg.transmutar_tudo": "everything",
   "onipotencia.msg.transmutado_area": "✦ Transmutation done: %s block(s) changed.",
@@ -876,5 +877,6 @@
   "attribute.name.onipotencia.escala": "Scale",
   "attribute.name.onipotencia.queda_segura": "Safe Fall Distance",
   "attribute.name.onipotencia.velocidade_quebra": "Block Break Speed",
-  "attribute.name.onipotencia.salto": "Jump Strength"
+  "attribute.name.onipotencia.salto": "Jump Strength",
+  "onipotencia.msg.servidor_barrado": "✧ You transcended the server: %s can't reach you."
 }
