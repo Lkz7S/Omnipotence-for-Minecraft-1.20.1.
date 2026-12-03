@@ -878,5 +878,8 @@
   "attribute.name.onipotencia.queda_segura": "Safe Fall Distance",
   "attribute.name.onipotencia.velocidade_quebra": "Block Break Speed",
   "attribute.name.onipotencia.salto": "Jump Strength",
-  "onipotencia.msg.servidor_barrado": "✧ You transcended the server: %s can't reach you."
+  "onipotencia.msg.servidor_barrado": "✧ You transcended the server: %s can't reach you.",
+  "onipotencia.aviso.ganchos": "⚠ Omnipotence: %1$s had ripped %2$s of Omnipotence's hooks out when the game started. They were put back.",
+  "onipotencia.aviso.eventos": "⚠ Omnipotence: %s unregistered Omnipotence's events (I key, weapon damage, powers). They were registered again right away.",
+  "onipotencia.aviso.outro_mod": "another mod"
 }

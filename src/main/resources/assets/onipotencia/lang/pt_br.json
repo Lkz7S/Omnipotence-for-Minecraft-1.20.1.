@@ -878,5 +878,8 @@
   "attribute.name.onipotencia.queda_segura": "Queda segura",
   "attribute.name.onipotencia.velocidade_quebra": "Velocidade de quebrar",
   "attribute.name.onipotencia.salto": "Força do pulo",
-  "onipotencia.msg.servidor_barrado": "✧ Você transcendeu o servidor: %s não te alcança."
+  "onipotencia.msg.servidor_barrado": "✧ Você transcendeu o servidor: %s não te alcança.",
+  "onipotencia.aviso.ganchos": "⚠ Onipotência: %1$s tinha arrancado %2$s ganchos da Onipotência quando o jogo abriu. Eles foram devolvidos.",
+  "onipotencia.aviso.eventos": "⚠ Onipotência: %s desligou os eventos da Onipotência (tecla I, dano das armas, poderes). Eles foram religados na hora.",
+  "onipotencia.aviso.outro_mod": "outro mod"
 }

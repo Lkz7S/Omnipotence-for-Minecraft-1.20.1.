@@ -266,9 +266,9 @@ public final class Cameras {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         if (Mundos.ehPonto(mc.level)) {
-            if (!NO_PONTO.contains(event.getOverlay().id())) event.setCanceled(true);
+            if (!NO_PONTO.contains(event.getOverlay().id())) Hud.esconder(event);
         } else if (ortografica() && event.getOverlay().id().equals(VanillaGuiOverlay.CROSSHAIR.id())) {
-            event.setCanceled(true); // a mira do meio da tela não faz sentido vista de cima ou de lado
+            Hud.esconder(event); // a mira do meio da tela não faz sentido vista de cima ou de lado
         }
     }
 

@@ -1444,14 +1444,41 @@ public final class Desejos {
     static void comando(ServerPlayer p, String cmd) {
         MinecraftServer server = p.getServer();
         if (server == null) return;
-        CommandSource captor = new CommandSource() {
-            @Override public void sendSystemMessage(Component c) { responder(p, c); }
-            @Override public boolean acceptsSuccess() { return true; }
-            @Override public boolean acceptsFailure() { return true; }
-            @Override public boolean shouldInformAdmins() { return false; }
-        };
-        CommandSourceStack fonte = p.createCommandSourceStack().withSource(captor).withPermission(4);
+        CommandSourceStack fonte = p.createCommandSourceStack().withSource(new Captor(p)).withPermission(4);
         server.getCommands().performPrefixedCommand(fonte, cmd);
+    }
+
+    /** Quem ouve a resposta de um comando de desejo (ela aparece na tela do Infinito). É também a marca de "comando nosso". */
+    static final class Captor implements CommandSource {
+        private final ServerPlayer p;
+
+        Captor(ServerPlayer p) {
+            this.p = p;
+        }
+
+        @Override public void sendSystemMessage(Component c) { responder(p, c); }
+        @Override public boolean acceptsSuccess() { return true; }
+        @Override public boolean acceptsFailure() { return true; }
+        @Override public boolean shouldInformAdmins() { return false; }
+    }
+
+    /**
+     * Um desejo que vira comando não é barrado por outro mod. O pig2mod (Pig2) cancela todo comando que vem do código de
+     * outro mod, e todos os comandos quando um tique do servidor passa de 100 ms; aqui, por último, o comando do desejo
+     * volta a valer. Os comandos dos outros (e os seus digitados) ficam como os outros mods deixaram.
+     */
+    public static final class ComandoProprio {
+        private ComandoProprio() {}
+
+        @net.minecraftforge.eventbus.api.SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = true)
+        public static void aoComando(net.minecraftforge.event.CommandEvent event) {
+            if (!event.isCanceled()) return;
+            try {
+                if (event.getParseResults().getContext().getSource().source instanceof Captor) event.setCanceled(false);
+            } catch (Throwable ignored) {
+                // nada
+            }
+        }
     }
 
     // =====================================================================

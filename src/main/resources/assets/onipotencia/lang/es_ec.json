@@ -878,5 +878,8 @@
   "attribute.name.onipotencia.queda_segura": "Caída segura",
   "attribute.name.onipotencia.velocidade_quebra": "Velocidad de romper",
   "attribute.name.onipotencia.salto": "Fuerza del salto",
-  "onipotencia.msg.servidor_barrado": "✧ Trascendiste el servidor: %s no te alcanza."
+  "onipotencia.msg.servidor_barrado": "✧ Trascendiste el servidor: %s no te alcanza.",
+  "onipotencia.aviso.ganchos": "⚠ Omnipotencia: %1$s había arrancado %2$s ganchos de la Omnipotencia al abrir el juego. Fueron devueltos.",
+  "onipotencia.aviso.eventos": "⚠ Omnipotencia: %s desactivó los eventos de la Omnipotencia (tecla I, daño de las armas, poderes). Se volvieron a activar al instante.",
+  "onipotencia.aviso.outro_mod": "otro mod"
 }

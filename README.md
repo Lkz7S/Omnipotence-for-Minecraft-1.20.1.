@@ -141,6 +141,14 @@ O **Metapotent Flashfur** do mod Omni-Mobs não é uma criatura comum: ele mora 
 - **Azathoth:** se o Flashfur encostar no corpo ou nos tentáculos de Azathoth, é devorado; e o despertar de Azathoth o apaga quando a onda passa por ele. Isso roda direto no tique do servidor, por fora do barramento que o Flashfur sequestra.
 - Quando ele some, o Omni-Mobs devolve o barramento normal e tudo do mod volta a andar.
 
+### 🐷 Contra mods que desligam os outros (Pig2 / pig2mod)
+O **pig2mod** (Pig2) mexe em todos os outros mods quando o jogo abre e durante o jogo. Desde a 1.24 a Onipotência resiste:
+- **Os eventos voltam:** o Pig2 desliga do Forge os eventos de todos os outros mods quando sobra um "pedaço da tela" escondido sem o aviso de fim. A Onipotência esconde os corações quando você está inclassificável (o "transcender tudo"), e era isso que fazia ele desligar a tecla I, o dano das armas pedidas e o resto. Agora a Onipotência manda o aviso de fim junto (as contas dele fecham), e um vigia confere 10 vezes por segundo se os eventos dela continuam lá; se outro mod tirar, eles voltam na hora.
+- **Os ganchos voltam:** na abertura do jogo o Pig2 apaga os ganchos (@Inject) dos mixins dos outros mods. A Onipotência confere os dela logo depois e devolve o que sumiu (vida e morte, transcendência, atravessar paredes, câmeras...).
+- **Os desejos que viram comando não são barrados**, mesmo quando o Pig2 cancela comandos de outros mods ou com o servidor pesado.
+- Os itens e as telas da Onipotência não usam mais o que o Pig2 esvazia (métodos com Runnable, itens filhos diretos de Item).
+- Quando algo assim acontece, aparece um aviso no chat (uma vez por mundo).
+
 ### 🌌 Manipulação de dimensões
 - **Viajar:** "vazio" (Vazio Absoluto), "reino celestial" (ilhas flutuantes), além de nether, end e mundo normal.
 - **Criar:** "criar uma dimensão de ouro", "criar dimensão de água 100" (100 blocos de altura), "criar dimensão vazia". Até 5 dimensões criadas ao mesmo tempo; o terreno vai se formando à sua volta.
@@ -450,7 +458,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.23.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.24.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.

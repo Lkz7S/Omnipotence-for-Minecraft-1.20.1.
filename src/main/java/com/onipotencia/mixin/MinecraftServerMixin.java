@@ -24,6 +24,8 @@ import java.util.function.BooleanSupplier;
 public abstract class MinecraftServerMixin {
     @ModifyConstant(method = "runServer()V", constant = @Constant(longValue = 50L), require = 0)
     private long onipotencia$tique(long ms) {
+        // gancho que nenhum "arrancador de @Inject" tira: aqui o vigia devolve os eventos da Onipotência se outro mod tirou
+        com.onipotencia.Vigia.conferir();
         return Relogio.msPorTique();
     }
 

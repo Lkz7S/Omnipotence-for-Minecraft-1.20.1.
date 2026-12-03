@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class TimerMixin {
     @Redirect(method = "advanceTime(J)I", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Timer;msPerTick:F", opcode = 180), require = 0)
     private float onipotencia$ritmo(Timer eu) {
+        com.onipotencia.Vigia.conferir(); // a cada quadro (ver Vigia): os eventos do cliente também voltam
         return Relogio.msPorTiqueCliente();
     }
 }
