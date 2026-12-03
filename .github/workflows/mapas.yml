@@ -1,0 +1,19 @@
+name: Mapas (SRG para nomes oficiais)
+
+on:
+  push:
+    paths:
+      - 'ferramentas/**'
+      - '.github/workflows/mapas.yml'
+
+jobs:
+  mapas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar o MCPConfig
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/MinecraftForge/MCPConfig mcp
+          cd mcp && git sparse-checkout set versions/release/1.18.2 versions/release/1.20.1
+      - name: Gerar a tabela
+        run: python3 ferramentas/mapear.py mcp ferramentas/precisa.txt 1.18.2 1.20.1
