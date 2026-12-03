@@ -47,6 +47,42 @@ public class TheStrongestModTabs {
             TheStrongestModItems.CURSED_BLADE_OF_SHI,
             TheStrongestModItems.BLESSED_SWORD_OF_INOCHI
                )) saida.accept(i.get());
+               // os ovos também ficam aqui (além da aba "Ovos geradores" do jogo)
+               for (RegistryObject<Item> i : List.of(
+                  TheStrongestModItems.THE_GALACTIC_GUARD_SPAWN_EGG,
+                  TheStrongestModItems.SPIDER_QUEEN_SPAWN_EGG,
+                  TheStrongestModItems.THE_DIMENSIONAL_GUARD_SPAWN_EGG,
+                  TheStrongestModItems.NETHER_DRAGON_SPAWN_EGG,
+                  TheStrongestModItems.THE_COSMIC_GUARD_SPAWN_EGG,
+                  TheStrongestModItems.SUPERGIANT_SLIME_SPAWN_EGG,
+                  TheStrongestModItems.ICE_ELEMENTAL_SPAWN_EGG,
+                  TheStrongestModItems.LIGHTNING_ELEMENTAL_SPAWN_EGG,
+                  TheStrongestModItems.WATER_ELEMENTAL_SPAWN_EGG,
+                  TheStrongestModItems.FIRE_ELEMENTAL_SPAWN_EGG,
+                  TheStrongestModItems.EARTH_ELEMENTAL_SPAWN_EGG,
+                  TheStrongestModItems.THE_LOST_SOUL_SPAWN_EGG,
+                  TheStrongestModItems.THE_ELEMENTAL_SPAWN_EGG,
+                  TheStrongestModItems.SKY_DRAGON_SPAWN_EGG,
+                  TheStrongestModItems.ULTRA_BLAZE_SPAWN_EGG,
+                  TheStrongestModItems.ULTRA_SOUL_BLAZE_SPAWN_EGG,
+                  TheStrongestModItems.SEA_KING_SPAWN_EGG,
+                  TheStrongestModItems.HUGE_ENDERMITE_SPAWN_EGG,
+                  TheStrongestModItems.GARGANTUAN_SILVERFISH_SPAWN_EGG,
+                  TheStrongestModItems.TREMENDOUS_ZOMBIE_SPAWN_EGG,
+                  TheStrongestModItems.STORM_CREEPER_SPAWN_EGG,
+                  TheStrongestModItems.HELLISH_BLAZE_SPAWN_EGG,
+                  TheStrongestModItems.HYPERGIANT_SLIME_SPAWN_EGG,
+                  TheStrongestModItems.OMEGA_IRON_GOLEM_SPAWN_EGG,
+                  TheStrongestModItems.DIMENSIONAL_SEALER_SPAWN_EGG,
+                  TheStrongestModItems.THE_COSMIC_RULER_SPAWN_EGG,
+                  TheStrongestModItems.GOD_SPAWN_EGG,
+                  TheStrongestModItems.OMNIPOTENT_QUEEN_SPAWN_EGG,
+                  TheStrongestModItems.OMNIPOTENT_KING_SPAWN_EGG,
+                  TheStrongestModItems.MONUMENTAL_ENDERMAN_SPAWN_EGG,
+                  TheStrongestModItems.GIANT_DRAGON_SPAWN_EGG,
+                  TheStrongestModItems.THE_ENCHANTER_SPAWN_EGG,
+                  TheStrongestModItems.RED_BEAST_SPAWN_EGG
+               )) saida.accept(i.get());
             })
             .build()
    );
