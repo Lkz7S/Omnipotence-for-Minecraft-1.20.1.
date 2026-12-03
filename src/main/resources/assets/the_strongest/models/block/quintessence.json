@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "the_strongest:blocks/quintessencenew",
+    "particle": "the_strongest:blocks/quintessencenew"
+  }
+}

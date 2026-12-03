@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "3 5",
+    "6 8"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:godly"
+    },
+    "1": {
+      "item": "the_strongest:godly"
+    },
+    "2": {
+      "item": "the_strongest:godly"
+    },
+    "3": {
+      "item": "the_strongest:godly"
+    },
+    "5": {
+      "item": "the_strongest:godly"
+    },
+    "6": {
+      "item": "the_strongest:godly"
+    },
+    "8": {
+      "item": "the_strongest:godly"
+    }
+  },
+  "result": {
+    "item": "the_strongest:godly_armor_leggings",
+    "count": 1
+  }
+}

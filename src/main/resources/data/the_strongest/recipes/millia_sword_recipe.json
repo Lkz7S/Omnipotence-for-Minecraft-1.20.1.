@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "the_strongest:giant_sword"
+    },
+    {
+      "item": "the_strongest:transcendent_shard"
+    },
+    {
+      "item": "the_strongest:gravitational_orb"
+    },
+    {
+      "item": "the_strongest:cosmic_sword"
+    },
+    {
+      "item": "the_strongest:infinity_sword"
+    },
+    {
+      "item": "the_strongest:omega_sword"
+    },
+    {
+      "item": "the_strongest:seal_of_unimaginable_power"
+    },
+    {
+      "item": "the_strongest:beyond_infinity_blade"
+    },
+    {
+      "item": "the_strongest:omniversal_blade"
+    }
+  ],
+  "result": {
+    "item": "the_strongest:millia_sword",
+    "count": 1
+  }
+}

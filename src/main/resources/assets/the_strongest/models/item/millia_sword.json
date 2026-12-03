@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/millia_blade",
+  "textures": {
+    "0": "the_strongest:blocks/millasword",
+    "particle": "the_strongest:items/millasword"
+  }
+}

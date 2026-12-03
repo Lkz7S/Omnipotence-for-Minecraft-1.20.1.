@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 2,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "minecraft:obsidian"
+        },
+        "state": {
+          "Name": "the_strongest:abyssal_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "minecraft:crying_obsidian"
+        },
+        "state": {
+          "Name": "the_strongest:abyssal_ore"
+        }
+      }
+    ]
+  }
+}

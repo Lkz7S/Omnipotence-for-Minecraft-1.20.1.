@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "the_strongest:blocks/mythicalleavesoffire",
+    "particle": "the_strongest:blocks/mythicalleavesoffire"
+  }
+}

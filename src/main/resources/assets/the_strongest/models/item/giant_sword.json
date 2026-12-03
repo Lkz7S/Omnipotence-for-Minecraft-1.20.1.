@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/giantsword",
+  "textures": {
+    "0": "the_strongest:blocks/giantswordtexture",
+    "particle": "the_strongest:items/giantswordtexture"
+  }
+}

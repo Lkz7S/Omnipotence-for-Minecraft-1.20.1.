@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0",
+    "1",
+    "2"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:ultra_flames"
+    },
+    "1": {
+      "item": "the_strongest:ultra_flames"
+    },
+    "2": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "the_strongest:flaming_sword",
+    "count": 1
+  }
+}

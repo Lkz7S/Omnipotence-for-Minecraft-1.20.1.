@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "the_strongest:omega_block"
+    }
+  ],
+  "result": {
+    "item": "the_strongest:omega",
+    "count": 9
+  }
+}

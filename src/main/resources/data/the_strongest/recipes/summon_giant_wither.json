@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:nether_star"
+    },
+    "1": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "2": {
+      "item": "the_strongest:star_cluster"
+    },
+    "3": {
+      "item": "minecraft:soul_sand"
+    },
+    "4": {
+      "item": "minecraft:soul_sand"
+    },
+    "5": {
+      "item": "minecraft:soul_sand"
+    },
+    "6": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "7": {
+      "item": "minecraft:soul_sand"
+    },
+    "8": {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  },
+  "result": {
+    "item": "the_strongest:giant_wither_summoner",
+    "count": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seaking_ambient": {
+    "category": "voice",
+    "sounds": [
+      {
+        "name": "the_strongest:alien-creak1",
+        "stream": false
+      }
+    ]
+  },
+  "sea_king_hurt": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "the_strongest:low-whoosh",
+        "stream": false
+      }
+    ]
+  },
+  "sea_king_death": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "the_strongest:chill",
+        "stream": false
+      }
+    ]
+  },
+  "celestial": {
+    "category": "music",
+    "subtitle": "subtitles.celestial",
+    "sounds": [
+      {
+        "name": "the_strongest:twilight-_-relaxing-soundscape-generator-google-chrome-2022-06-25-09-55-50",
+        "stream": true
+      }
+    ]
+  }
+}

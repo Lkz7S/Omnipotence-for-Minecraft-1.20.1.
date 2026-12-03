@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "the_strongest:cosmic_biome"
+  ],
+  "features": "the_strongest:cosmic_guard_island",
+  "step": "underground_structures"
+}

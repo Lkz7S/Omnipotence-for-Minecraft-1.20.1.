@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "3 5"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:ultra_ice"
+    },
+    "2": {
+      "item": "the_strongest:ultra_ice"
+    },
+    "3": {
+      "item": "the_strongest:ultra_ice"
+    },
+    "5": {
+      "item": "the_strongest:ultra_ice"
+    }
+  },
+  "result": {
+    "item": "the_strongest:icy_armor_boots",
+    "count": 1
+  }
+}

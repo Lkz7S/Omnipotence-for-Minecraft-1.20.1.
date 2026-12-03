@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "the_strongest:godly_block"
+    }
+  ],
+  "result": {
+    "item": "the_strongest:godly",
+    "count": 9
+  }
+}

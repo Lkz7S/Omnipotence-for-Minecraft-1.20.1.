@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "3 5"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:godly"
+    },
+    "1": {
+      "item": "the_strongest:godly"
+    },
+    "2": {
+      "item": "the_strongest:godly"
+    },
+    "3": {
+      "item": "the_strongest:godly"
+    },
+    "5": {
+      "item": "the_strongest:godly"
+    }
+  },
+  "result": {
+    "item": "the_strongest:godly_armor_helmet",
+    "count": 1
+  }
+}

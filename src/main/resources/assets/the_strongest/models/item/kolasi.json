@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/kolasi",
+  "textures": {
+    "0": "the_strongest:blocks/kolasi",
+    "particle": "the_strongest:items/swordabyss"
+  }
+}

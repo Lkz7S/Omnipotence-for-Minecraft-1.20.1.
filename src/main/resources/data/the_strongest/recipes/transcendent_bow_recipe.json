@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:star_cluster"
+    },
+    "1": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "2": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "3": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "4": {
+      "item": "minecraft:bow"
+    },
+    "5": {
+      "item": "minecraft:string"
+    },
+    "6": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "7": {
+      "item": "minecraft:string"
+    },
+    "8": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "the_strongest:transcendent_bow",
+    "count": 1
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "display": {
+    "background": "the_strongest:textures/screens/cosmicguard.png",
+    "icon": {
+      "item": "the_strongest:transcendent_orb"
+    },
+    "title": {
+      "translate": "advancements.the_strongest.title"
+    },
+    "description": {
+      "translate": "advancements.the_strongest.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "the_strongest": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 64000,
+    "recipes": [
+      "the_strongest:transcendent_shard_recipe",
+      "the_strongest:omnipotent_armor_helmet_recipe",
+      "the_strongest:omnipotent_armor_body_recipe",
+      "the_strongest:omnipotent_armor_leggings_recipe",
+      "the_strongest:omnipotent_armor_boots_recipe",
+      "the_strongest:infinity_pickaxe_recipe",
+      "the_strongest:infinity_axe_recipe",
+      "the_strongest:infinity_sword_recipe",
+      "the_strongest:infinity_shovel_recipe",
+      "the_strongest:infinity_hoe_recipe",
+      "the_strongest:cosmsic_pickaxe_recipe",
+      "the_strongest:cosmsic_axe_recipe",
+      "the_strongest:cosmsic_sword_recipe",
+      "the_strongest:cosmsic_shovel_recipe",
+      "the_strongest:cosmsic_hoe_recipe",
+      "the_strongest:star_armor_helmet_recipe",
+      "the_strongest:star_armor_body_recipe",
+      "the_strongest:star_armor_leggings_recipe",
+      "the_strongest:star_armor_boots_recipe",
+      "the_strongest:cosmic_armor_helmet_recipe",
+      "the_strongest:cosmic_armor_body_recipe",
+      "the_strongest:cosmic_armor_leggings_recipe",
+      "the_strongest:cosmic_armor_boots_recipe",
+      "the_strongest:omega_ore_block_recipe",
+      "the_strongest:omega_block_ore_recipe",
+      "the_strongest:omega_ore_smelting",
+      "the_strongest:omega_pickaxe_recipe",
+      "the_strongest:omega_axe_recipe",
+      "the_strongest:omega_sword_recipe",
+      "the_strongest:omega_shovel_recipe",
+      "the_strongest:omega_hoe_recipe",
+      "the_strongest:omega_armor_helmet_recipe",
+      "the_strongest:omega_armor_body_recipe",
+      "the_strongest:omega_armor_leggings_recipe",
+      "the_strongest:omega_armor_boots_recipe",
+      "the_strongest:transcendent_bow_recipe",
+      "the_strongest:transcendent_arrow_recipe",
+      "the_strongest:summon_giant_wither",
+      "the_strongest:summon_ancient_guardian",
+      "the_strongest:cosmic_pickaxe_recipe",
+      "the_strongest:cosmic_axe_recipe",
+      "the_strongest:cosmic_sword_recipe",
+      "the_strongest:cosmic_shovel_recipe",
+      "the_strongest:cosmic_hoe_recipe",
+      "the_strongest:seal_of_unimaginable_power_recipe",
+      "the_strongest:gravitational_orb_recipe",
+      "the_strongest:omniversal_blade_recipe",
+      "the_strongest:millia_sword_recipe",
+      "the_strongest:abyssal_ore_block_recipe",
+      "the_strongest:abyssal_block_ore_recipe",
+      "the_strongest:abyssal_ore_smelting",
+      "the_strongest:abyssal_pickaxe_recipe",
+      "the_strongest:abyssal_axe_recipe",
+      "the_strongest:abyssal_sword_recipe",
+      "the_strongest:abyssal_shovel_recipe",
+      "the_strongest:abyssal_hoe_recipe",
+      "the_strongest:abyssal_armor_helmet_recipe",
+      "the_strongest:abyssal_armor_body_recipe",
+      "the_strongest:abyssal_armor_leggings_recipe",
+      "the_strongest:abyssal_armor_boots_recipe",
+      "the_strongest:godly_ore_block_recipe",
+      "the_strongest:godly_block_ore_recipe",
+      "the_strongest:godly_ore_smelting",
+      "the_strongest:godly_pickaxe_recipe",
+      "the_strongest:godly_axe_recipe",
+      "the_strongest:godly_sword_recipe",
+      "the_strongest:godly_shovel_recipe",
+      "the_strongest:godly_hoe_recipe",
+      "the_strongest:godly_armor_helmet_recipe",
+      "the_strongest:godly_armor_body_recipe",
+      "the_strongest:godly_armor_leggings_recipe",
+      "the_strongest:godly_armor_boots_recipe",
+      "the_strongest:millia_metal_recipe",
+      "the_strongest:millia_stick_recipe",
+      "the_strongest:final_recipe"
+    ]
+  }
+}

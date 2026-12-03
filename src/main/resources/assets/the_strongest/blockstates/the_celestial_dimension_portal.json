@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "the_strongest:block/the_celestial_dimension_portal_ew"
+    },
+    "axis=x": {
+      "model": "the_strongest:block/the_celestial_dimension_portal_ns"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:abyssal"
+    },
+    "2": {
+      "item": "the_strongest:abyssal"
+    },
+    "3": {
+      "item": "the_strongest:abyssal"
+    },
+    "4": {
+      "item": "the_strongest:abyssal"
+    },
+    "5": {
+      "item": "the_strongest:abyssal"
+    },
+    "6": {
+      "item": "the_strongest:abyssal"
+    },
+    "7": {
+      "item": "the_strongest:abyssal"
+    },
+    "8": {
+      "item": "the_strongest:abyssal"
+    }
+  },
+  "result": {
+    "item": "the_strongest:abyssal_armor_chestplate",
+    "count": 1
+  }
+}

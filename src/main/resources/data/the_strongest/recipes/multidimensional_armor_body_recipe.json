@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:multi_dimensional_matter"
+    },
+    "2": {
+      "item": "the_strongest:multi_dimensional_matter"
+    },
+    "3": {
+      "item": "the_strongest:multi_dimensional_matter"
+    },
+    "4": {
+      "item": "the_strongest:multi_dimensional_matter"
+    },
+    "5": {
+      "item": "the_strongest:multi_dimensional_matter"
+    },
+    "6": {
+      "item": "the_strongest:multi_dimensional_matter"
+    },
+    "7": {
+      "item": "the_strongest:multi_dimensional_matter"
+    },
+    "8": {
+      "item": "the_strongest:multi_dimensional_matter"
+    }
+  },
+  "result": {
+    "item": "the_strongest:multidimensional_armor_chestplate",
+    "count": 1
+  }
+}

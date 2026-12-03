@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "the_strongest:obsidian_biome",
+    "the_strongest:bedrock_biome"
+  ],
+  "features": "the_strongest:bedrock_tower",
+  "step": "surface_structures"
+}

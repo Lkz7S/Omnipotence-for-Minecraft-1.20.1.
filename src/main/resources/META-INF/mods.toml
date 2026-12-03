@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Academic Free License v3.0"
+
+[[mods]]
+modId="the_strongest"
+version="1.0.0-1.20.1"
+displayName="TheStrongestBosses"
+credits="Created using mod maker MCreator - https://mcreator.net/about. Unofficial port from 1.18.2 to 1.20.1, for personal testing."
+displayURL="https://mcreator.net"
+logoFile="logo.png"
+authors="RandomDude, MCreator"
+description='''
+The new age of minecraft... With bosses stronger than you could ever imagine. Good luck.
+(Unofficial port of the discontinued final version, from Minecraft 1.18.2 to 1.20.1.)
+'''
+
+[[dependencies.the_strongest]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.the_strongest]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"

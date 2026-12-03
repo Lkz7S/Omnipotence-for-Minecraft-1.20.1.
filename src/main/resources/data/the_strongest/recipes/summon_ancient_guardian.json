@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "1": {
+      "item": "the_strongest:star_cluster"
+    },
+    "2": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "3": {
+      "item": "the_strongest:star_cluster"
+    },
+    "4": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "5": {
+      "item": "the_strongest:star_cluster"
+    },
+    "6": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "7": {
+      "item": "the_strongest:star_cluster"
+    },
+    "8": {
+      "item": "minecraft:prismarine_shard"
+    }
+  },
+  "result": {
+    "item": "the_strongest:ancient_guardian_summoner",
+    "count": 1
+  }
+}

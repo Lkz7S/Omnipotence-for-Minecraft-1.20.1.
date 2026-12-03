@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:spectral_arrow"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "the_strongest:transcendent_shard"
+    }
+  ],
+  "result": {
+    "item": "the_strongest:transcendent_arrow",
+    "count": 1
+  }
+}

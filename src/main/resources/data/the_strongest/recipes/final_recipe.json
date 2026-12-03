@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0",
+    "1",
+    "2"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:millia_metal"
+    },
+    "1": {
+      "item": "the_strongest:millia_metal"
+    },
+    "2": {
+      "item": "the_strongest:millia_stick"
+    }
+  },
+  "result": {
+    "item": "the_strongest:millia_sword",
+    "count": 1
+  }
+}

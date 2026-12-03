@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "the_strongest:heavenly_hills",
+    "the_strongest:heavenly_mountains"
+  ],
+  "features": "the_strongest:godly_ore",
+  "step": "underground_ores"
+}

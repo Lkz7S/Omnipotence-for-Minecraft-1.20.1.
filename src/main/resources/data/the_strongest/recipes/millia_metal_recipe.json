@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "the_strongest:infinity_axe"
+    },
+    {
+      "item": "the_strongest:giant_sword"
+    },
+    {
+      "item": "the_strongest:omniversal_blade"
+    },
+    {
+      "item": "the_strongest:godly_sword"
+    },
+    {
+      "item": "the_strongest:infinity_sword"
+    },
+    {
+      "item": "the_strongest:beyond_infinity_blade"
+    },
+    {
+      "item": "the_strongest:godly_axe"
+    },
+    {
+      "item": "the_strongest:abyssal_axe"
+    },
+    {
+      "item": "the_strongest:abyssal_sword"
+    }
+  ],
+  "result": {
+    "item": "the_strongest:millia_metal",
+    "count": 2
+  }
+}

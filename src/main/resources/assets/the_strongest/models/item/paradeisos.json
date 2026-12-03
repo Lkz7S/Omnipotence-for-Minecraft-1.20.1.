@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/paradeisos",
+  "textures": {
+    "0": "the_strongest:blocks/paradeisos",
+    "particle": "the_strongest:items/godly_sword"
+  }
+}

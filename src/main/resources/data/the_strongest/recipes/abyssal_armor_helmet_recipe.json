@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "3 5"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:abyssal"
+    },
+    "1": {
+      "item": "the_strongest:abyssal"
+    },
+    "2": {
+      "item": "the_strongest:abyssal"
+    },
+    "3": {
+      "item": "the_strongest:abyssal"
+    },
+    "5": {
+      "item": "the_strongest:abyssal"
+    }
+  },
+  "result": {
+    "item": "the_strongest:abyssal_armor_helmet",
+    "count": 1
+  }
+}

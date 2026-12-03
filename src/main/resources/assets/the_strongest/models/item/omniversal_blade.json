@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/omniversalblade",
+  "textures": {
+    "0": "the_strongest:blocks/texture",
+    "particle": "the_strongest:items/texture"
+  }
+}

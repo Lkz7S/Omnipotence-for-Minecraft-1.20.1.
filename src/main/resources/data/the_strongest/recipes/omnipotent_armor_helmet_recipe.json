@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "3 5"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "1": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "2": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "3": {
+      "item": "the_strongest:transcendent_shard"
+    },
+    "5": {
+      "item": "the_strongest:transcendent_shard"
+    }
+  },
+  "result": {
+    "item": "the_strongest:omnipotent_armor_helmet",
+    "count": 1
+  }
+}

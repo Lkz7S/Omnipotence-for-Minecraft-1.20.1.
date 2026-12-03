@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:star_cluster"
+    },
+    "2": {
+      "item": "the_strongest:star_cluster"
+    },
+    "3": {
+      "item": "the_strongest:star_cluster"
+    },
+    "4": {
+      "item": "the_strongest:star_cluster"
+    },
+    "5": {
+      "item": "the_strongest:star_cluster"
+    },
+    "6": {
+      "item": "the_strongest:star_cluster"
+    },
+    "7": {
+      "item": "the_strongest:star_cluster"
+    },
+    "8": {
+      "item": "the_strongest:star_cluster"
+    }
+  },
+  "result": {
+    "item": "the_strongest:deleted_mod_element_chestplate",
+    "count": 1
+  }
+}

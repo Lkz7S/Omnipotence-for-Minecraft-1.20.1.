@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "the_strongest:obsidian_biome",
+    "the_strongest:bedrock_biome"
+  ],
+  "features": "the_strongest:abyssal_ore",
+  "step": "underground_ores"
+}

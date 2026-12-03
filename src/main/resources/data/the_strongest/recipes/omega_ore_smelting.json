@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 7,
+  "cookingtime": 200,
+  "ingredient": {
+    "item": "the_strongest:omega_ore"
+  },
+  "result": "the_strongest:omega"
+}

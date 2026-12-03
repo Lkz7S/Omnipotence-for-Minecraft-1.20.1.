@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "the_strongest:transcendent_arrow"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "the_strongest:transcendent_orb"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:spectral_arrow"
+    },
+    {
+      "item": "the_strongest:godly_block"
+    },
+    {
+      "item": "the_strongest:omega_axe"
+    },
+    {
+      "item": "the_strongest:omega_sword"
+    }
+  ],
+  "result": {
+    "item": "the_strongest:millia_stick",
+    "count": 2
+  }
+}

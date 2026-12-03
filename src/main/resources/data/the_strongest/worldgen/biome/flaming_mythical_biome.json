@@ -1,0 +1,56 @@
+{
+  "has_precipitation": false,
+  "temperature": 2.0,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 3378,
+    "water_color": 6094848,
+    "water_fog_color": 6094848,
+    "sky_color": 3378,
+    "foliage_color": 5570560,
+    "grass_color": 6094848,
+    "music": {
+      "sound": "the_strongest:celestial",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": true
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground",
+      "minecraft:lake_lava_surface"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "the_strongest:tree_flaming_mythical_biome",
+      "the_strongest:grass_flaming_mythical_biome"
+    ],
+    []
+  ]
+}

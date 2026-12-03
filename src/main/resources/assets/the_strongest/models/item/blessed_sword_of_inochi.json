@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/blessedswordofinochi",
+  "textures": {
+    "0": "the_strongest:blocks/blessedsword",
+    "particle": "the_strongest:items/godly_sword"
+  }
+}

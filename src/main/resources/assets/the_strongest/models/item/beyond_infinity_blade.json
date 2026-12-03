@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/boundlessblade",
+  "textures": {
+    "1": "the_strongest:blocks/star_cluster_new",
+    "particle": "the_strongest:items/cosmicruler"
+  }
+}

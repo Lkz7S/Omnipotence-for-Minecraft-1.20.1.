@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "3 5"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:omega"
+    },
+    "2": {
+      "item": "the_strongest:omega"
+    },
+    "3": {
+      "item": "the_strongest:omega"
+    },
+    "5": {
+      "item": "the_strongest:omega"
+    }
+  },
+  "result": {
+    "item": "the_strongest:omega_armor_boots",
+    "count": 1
+  }
+}

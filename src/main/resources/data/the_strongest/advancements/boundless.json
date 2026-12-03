@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "the_strongest:beyond_infinity_blade"
+    },
+    "title": {
+      "translate": "advancements.boundless.title"
+    },
+    "description": {
+      "translate": "advancements.boundless.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "boundless": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "the_strongest:beyond_infinity_blade"
+            ],
+            "count": {
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "the_strongest:the_ultimate_sword"
+}

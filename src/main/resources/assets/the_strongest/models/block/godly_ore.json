@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "the_strongest:blocks/godlyore",
+    "particle": "the_strongest:blocks/godlyore"
+  }
+}

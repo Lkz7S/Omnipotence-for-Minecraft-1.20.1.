@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "0 2",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "the_strongest:godly"
+    },
+    "2": {
+      "item": "the_strongest:godly"
+    },
+    "3": {
+      "item": "the_strongest:godly"
+    },
+    "4": {
+      "item": "the_strongest:godly"
+    },
+    "5": {
+      "item": "the_strongest:godly"
+    },
+    "6": {
+      "item": "the_strongest:godly"
+    },
+    "7": {
+      "item": "the_strongest:godly"
+    },
+    "8": {
+      "item": "the_strongest:godly"
+    }
+  },
+  "result": {
+    "item": "the_strongest:godly_armor_chestplate",
+    "count": 1
+  }
+}

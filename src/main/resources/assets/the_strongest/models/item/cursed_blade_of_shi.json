@@ -1,0 +1,7 @@
+{
+  "parent": "the_strongest:custom/cursedbladeofshi",
+  "textures": {
+    "0": "the_strongest:blocks/cursedbladeofshi",
+    "particle": "the_strongest:items/swordabyss"
+  }
+}
