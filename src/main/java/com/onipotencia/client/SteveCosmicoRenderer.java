@@ -58,7 +58,7 @@ public class SteveCosmicoRenderer extends HumanoidMobRenderer<SteveCosmico, Mode
             float k = Mth.clamp(0.4F + 0.2F * Mth.sin(idade * 0.1F) + (e.acao() != SteveCosmico.NADA ? 0.3F : 0), 0, 1);
             if (v != null) {
                 v.desenhar(pose, buf.getBuffer(RenderType.entityCutoutNoCull(tex)), pecas, 15728880, 1.0F, 0);
-                v.desenhar(pose, buf.getBuffer(RenderType.eyes(tex)), pecas, 15728880, k, 150.0F);
+                v.desenhar(pose, buf.getBuffer(RenderType.eyes(tex)), pecas, 15728880, k, 205.0F);
             } else {
                 m.renderToBuffer(pose, buf.getBuffer(RenderType.eyes(tex)), 15728880, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, k, k, k, 1.0F);
             }

@@ -141,13 +141,13 @@ final class TexturasExtras {
                 else if (olho) cor = new int[]{120, 240, 255};
                 else if (k[0] >= 150 && k[0] < 205 && k[1] > 0.25F) cor = grad(k[2], new int[]{10, 40, 75}, new int[]{100, 235, 255});
                 else if (k[0] >= 205 && k[0] < 280 && k[1] > 0.25F) cor = grad(k[2], new int[]{12, 10, 52}, new int[]{115, 100, 245});
-                else if (k[0] >= 10 && k[0] < 50 && k[2] > 0.45F) cor = grad(k[2], new int[]{110, 80, 170}, new int[]{235, 205, 255});
+                else if (k[0] >= 10 && k[0] < 50 && k[2] > 0.45F) cor = grad(k[2], new int[]{85, 60, 150}, new int[]{190, 160, 238});
                 else cor = grad(k[2] * 1.5F, new int[]{14, 8, 32}, new int[]{80, 45, 125});
                 cor = grad(neb * 0.3F, cor, new int[]{200, 80, 230});
                 if (!olho && k[2] < 0.7F && s < 30) cor = new int[]{240, 240, 255};
                 else if (!olho && k[2] < 0.7F && s < 40) cor = new int[]{150, 230, 255};
                 img.setPixelRGBA(x, y, abgr(a, cor));
-                if (x < 64 && y < 64) relevo[y][x] = (int) Mth.clamp((0.3F * cor[0] + 0.59F * cor[1] + 0.11F * cor[2]) * 1.2F, 0, 255);
+                if (x < 64 && y < 64) relevo[y][x] = (int) Mth.clamp((0.3F * cor[0] + 0.59F * cor[1] + 0.11F * cor[2]) * 1.05F, 0, 255);
             }
         }
     }
