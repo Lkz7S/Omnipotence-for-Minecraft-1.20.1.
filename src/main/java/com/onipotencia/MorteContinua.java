@@ -335,7 +335,23 @@ public final class MorteContinua {
     // =====================================================================
 
     public static Set<String> apagadas(ServerPlayer sp) {
-        return APAGADAS.computeIfAbsent(sp.getUUID(), k -> Collections.synchronizedSet(new LinkedHashSet<>(ler(sp))));
+        return APAGADAS.computeIfAbsent(sp.getUUID(), k -> Collections.synchronizedSet(new LinkedHashSet<>(completar(ler(sp)))));
+    }
+
+    /** Marcas antigas (só a classe): acrescenta o mod inteiro dela, como o Yog-Sothoth faz agora. */
+    private static List<String> completar(List<String> marcas) {
+        List<String> l = new ArrayList<>(marcas);
+        for (String m : marcas) {
+            if (!m.startsWith("codigo:")) continue;
+            try {
+                Class<?> c = Class.forName(m.substring(7), false, MorteContinua.class.getClassLoader());
+                String mod = modulo(c);
+                if (mod != null && !l.contains("mod:" + mod)) l.add("mod:" + mod);
+            } catch (Throwable ignored) {
+                // a classe não existe mais (o mod saiu): fica só a marca dela
+            }
+        }
+        return l;
     }
 
     /** Apaga as causas do laço e guarda no jogador. */
@@ -407,7 +423,7 @@ public final class MorteContinua {
     public static void aoEntrar(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         APAGADAS.remove(sp.getUUID());
-        apagadas(sp);
+        if (apagadas(sp).size() != ler(sp).size()) gravar(sp); // marcas antigas completadas
         sincronizar(sp);
     }
 
