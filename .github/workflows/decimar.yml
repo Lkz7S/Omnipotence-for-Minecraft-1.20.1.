@@ -1,0 +1,24 @@
+name: Reduzir modelo com textura
+on:
+  push:
+    branches: [modelo-yog]
+    paths: [decimar.py, .github/workflows/decimar.yml]
+permissions:
+  contents: write
+jobs:
+  reduzir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libgl1 libglu1-mesa libopengl0 libegl1 || true
+      - run: pip install pymeshlab numpy scipy
+      - run: python decimar.py 60000 90000
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add dec_*.npz
+          git commit -m "Modelo reduzido com textura"
+          git push
