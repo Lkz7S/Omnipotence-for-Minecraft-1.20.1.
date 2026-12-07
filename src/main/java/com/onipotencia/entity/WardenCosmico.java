@@ -75,10 +75,57 @@ public class WardenCosmico extends ChefeCosmico {
     private final EfeitoCosmico[] sonicos = new EfeitoCosmico[3];
     private final Vec3[] dirSonico = new Vec3[3];
 
+    /** Pernas, corpo, cabeça e braços (para os golpes acharem o gigante em qualquer lugar do corpo). */
+    private final ParteWarden[] partes;
+
     public WardenCosmico(EntityType<? extends WardenCosmico> tipo, Level level) {
         super(tipo, level, BossEvent.BossBarColor.BLUE);
         this.noPhysics = true;
         this.setNoGravity(true);
+        float px = ESCALA / 16.0F;
+        this.partes = new ParteWarden[]{
+                new ParteWarden(this, 6 * px, 13 * px), new ParteWarden(this, 6 * px, 13 * px),
+                new ParteWarden(this, 15 * px, 21 * px), new ParteWarden(this, 14 * px, 16 * px),
+                new ParteWarden(this, 7 * px, 28 * px), new ParteWarden(this, 7 * px, 28 * px)};
+        this.setId(ENTITY_COUNTER.getAndAdd(this.partes.length + 1) + 1);
+        posicionarPartes();
+    }
+
+    @Override
+    public boolean isMultipartEntity() {
+        return true;
+    }
+
+    @Override
+    public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+        return partes;
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (partes != null) for (int i = 0; i < partes.length; i++) partes[i].setId(id + i + 1);
+    }
+
+    /** Onde cada parte fica (segue a direção do corpo). */
+    private void posicionarPartes() {
+        if (partes == null) return;
+        float px = ESCALA / 16.0F;
+        float r = this.yBodyRot * Mth.DEG_TO_RAD;
+        double fx = -Mth.sin(r), fz = Mth.cos(r), lx = -fz, lz = fx;
+        double[][] onde = {
+                {-5.9 * px, 0}, {5.9 * px, 0}, {0, 13 * px}, {0, 34 * px}, {-13 * px, 6 * px}, {13 * px, 6 * px}};
+        for (int i = 0; i < partes.length; i++) {
+            ParteWarden p = partes[i];
+            double x = getX() - lx * onde[i][0], z = getZ() - lz * onde[i][0];
+            p.xo = p.getX();
+            p.yo = p.getY();
+            p.zo = p.getZ();
+            p.xOld = p.getX();
+            p.yOld = p.getY();
+            p.zOld = p.getZ();
+            p.setPos(x + fx * px, getY() + onde[i][1], z + fz * px);
+        }
     }
 
     public static AttributeSupplier.Builder atributos() {
@@ -172,6 +219,7 @@ public class WardenCosmico extends ChefeCosmico {
     @Override
     public void tick() {
         super.tick();
+        posicionarPartes();
         if (this.level().isClientSide()) animacoes();
     }
 
