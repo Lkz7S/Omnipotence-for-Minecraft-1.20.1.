@@ -51,6 +51,17 @@ public final class AbismoCliente {
     private static ModeloYog modelo;
     private static boolean tentouModelo = false;
 
+    /** As texturas do Yog-Sothoth com mipmaps (registradas antes do primeiro uso; o F3+T recarrega pela própria classe). */
+    static void texturas() {
+        try {
+            net.minecraft.client.renderer.texture.TextureManager tm = Minecraft.getInstance().getTextureManager();
+            if (!(tm.getTexture(TEXTURA_YOG, null) instanceof TexturaMipmap)) tm.register(TEXTURA_YOG, new TexturaMipmap(TEXTURA_YOG, 4, true));
+            if (!(tm.getTexture(TEX_TENTACULO, null) instanceof TexturaMipmap)) tm.register(TEX_TENTACULO, new TexturaMipmap(TEX_TENTACULO, 4, false));
+        } catch (Throwable t) {
+            LOGGER.warn("[Onipotência] Texturas do Yog-Sothoth sem mipmaps: {}", t.toString());
+        }
+    }
+
     /** O modelo 3D do Yog-Sothoth (lido uma vez); null se não deu para ler (aí ele é desenhado sem o modelo). */
     static ModeloYog modelo() {
         if (!tentouModelo) {

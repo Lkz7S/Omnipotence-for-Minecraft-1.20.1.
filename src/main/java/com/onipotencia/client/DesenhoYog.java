@@ -341,6 +341,7 @@ final class DesenhoYog {
     static void ser(Matrix4f m, MultiBufferSource.BufferSource buf, double cx, double cy, double cz, Vector3f esq, Vector3f cima,
                     double tempo) {
         ModeloYog modelo = AbismoCliente.modelo();
+        AbismoCliente.texturas();
         // brilho de fogo atrás do corpo (somado no céu escuro)
         VertexConsumer brilho = buf.getBuffer(TiposDesenho.BRILHO);
         brilhoRedondo(brilho, m, BX, BY, BZ - 90, 620, 0xff4a10, 26, esq, cima);

@@ -10,7 +10,7 @@ import java.io.InputStream;
 import java.util.zip.GZIPInputStream;
 
 /**
- * O modelo 3D do Yog-Sothoth (o kraken.glb do usuário, sem o pedaço de céu e reduzido para ~43 mil triângulos).
+ * O modelo 3D do Yog-Sothoth (o kraken.glb do usuário, sem o pedaço de céu e reduzido para 60 mil triângulos pelo MeshLab, preservando a textura).
  *
  * Arquivo assets/onipotencia/modelos/yog_sothoth.bin (gzip): "YOG2", nV, nT, posições (3 floats por vértice, já
  * centradas), peso de movimento (1 byte por vértice: 0 no corpo e na esfera, 255 nas pontas dos tentáculos),

@@ -69,7 +69,7 @@ public final class TiposDesenho extends RenderType {
                 VertexFormat.Mode.TRIANGLES, 262144, false, false,
                 CompositeState.builder()
                         .setShaderState(POSITION_COLOR_TEX_SHADER)
-                        .setTextureState(new TextureStateShard(t, true, false))
+                        .setTextureState(new TextureStateShard(t, true, true))
                         .setTransparencyState(NO_TRANSPARENCY)
                         .setCullState(NO_CULL)
                         .setWriteMaskState(COLOR_DEPTH_WRITE)

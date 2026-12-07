@@ -11,7 +11,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 @Mod(Onipotencia.MODID)
 public class Onipotencia {
     public static final String MODID = "onipotencia";
-    public static final String VERSAO = "1.27";
+    public static final String VERSAO = "1.28";
 
     public Onipotencia() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
