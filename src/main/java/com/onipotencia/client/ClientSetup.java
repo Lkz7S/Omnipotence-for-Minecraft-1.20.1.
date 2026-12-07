@@ -97,6 +97,7 @@ public final class ClientSetup {
         com.onipotencia.Vigia.registrar(Metamorfoses.class);
         com.onipotencia.Vigia.registrar(EscalaCliente.class);
         com.onipotencia.Vigia.registrar(AbismoCliente.class);
+        com.onipotencia.Vigia.registrar(BarraChefe.class);
         ClienteHiper.instalar();
     }
 
@@ -174,7 +175,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.ESTRELA.get(), EstrelaRenderer::new);
         event.registerEntityRenderer(ModEntities.AZATHOTH.get(), CoracaoRenderer::new);
         event.registerEntityRenderer(ModEntities.FILHO.get(), FilhoRenderer::new);
-        event.registerEntityRenderer(ModEntities.COSMICA.get(), EntidadeCosmicaRenderer::new);
+        event.registerEntityRenderer(ModEntities.HEROBRINE.get(), HerobrineCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.WARDEN.get(), WardenCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.EFEITO_COSMICO.get(), EfeitoCosmicoRenderer::new);
     }
 
     /** O portal é tingido com a cor escolhida (a textura é cinza). */

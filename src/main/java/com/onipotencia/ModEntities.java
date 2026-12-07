@@ -85,17 +85,41 @@ public final class ModEntities {
                     .clientTrackingRange(12)
                     .build("filho_azathoth"));
 
-    /** A Entidade Cósmica (chefe de 87 octilhões de vida, com a skin de galáxia). */
-    public static final RegistryObject<EntityType<com.onipotencia.entity.EntidadeCosmica>> COSMICA =
-            ENTIDADES.register("entidade_cosmica", () -> EntityType.Builder.<com.onipotencia.entity.EntidadeCosmica>of(
-                            com.onipotencia.entity.EntidadeCosmica::new, MobCategory.MONSTER)
-                    .sized(com.onipotencia.entity.EntidadeCosmica.LARGURA, com.onipotencia.entity.EntidadeCosmica.ALTURA)
+    /** O Herobrine Cósmico (chefe de 87 octilhões de vida, com a skin de galáxia em 3D). */
+    public static final RegistryObject<EntityType<com.onipotencia.entity.HerobrineCosmico>> HEROBRINE =
+            ENTIDADES.register("herobrine_cosmico", () -> EntityType.Builder.<com.onipotencia.entity.HerobrineCosmico>of(
+                            com.onipotencia.entity.HerobrineCosmico::new, MobCategory.MONSTER)
+                    .sized(com.onipotencia.entity.HerobrineCosmico.LARGURA, com.onipotencia.entity.HerobrineCosmico.ALTURA)
                     .fireImmune()
                     .clientTrackingRange(16)
-                    .build("entidade_cosmica"));
+                    .updateInterval(1)
+                    .build("herobrine_cosmico"));
+
+    /** O Warden Cósmico (chefe de 55 octilhões de vida, uns 140 blocos de altura). */
+    public static final RegistryObject<EntityType<com.onipotencia.entity.WardenCosmico>> WARDEN =
+            ENTIDADES.register("warden_cosmico", () -> EntityType.Builder.<com.onipotencia.entity.WardenCosmico>of(
+                            com.onipotencia.entity.WardenCosmico::new, MobCategory.MONSTER)
+                    .sized(com.onipotencia.entity.WardenCosmico.LARGURA, com.onipotencia.entity.WardenCosmico.ALTURA)
+                    .fireImmune()
+                    .clientTrackingRange(32)
+                    .updateInterval(2)
+                    .build("warden_cosmico"));
+
+    /** O que os chefes cósmicos põem no mundo para ser visto (meteoros, buraco negro, feixes, ondas...). */
+    public static final RegistryObject<EntityType<com.onipotencia.entity.EfeitoCosmico>> EFEITO_COSMICO =
+            ENTIDADES.register("efeito_cosmico", () -> EntityType.Builder.<com.onipotencia.entity.EfeitoCosmico>of(
+                            com.onipotencia.entity.EfeitoCosmico::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .fireImmune()
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(24)
+                    .updateInterval(1)
+                    .build("efeito_cosmico"));
 
     public static void atributos(EntityAttributeCreationEvent event) {
-        event.put(COSMICA.get(), com.onipotencia.entity.EntidadeCosmica.atributos().build());
+        event.put(HEROBRINE.get(), com.onipotencia.entity.HerobrineCosmico.atributos().build());
+        event.put(WARDEN.get(), com.onipotencia.entity.WardenCosmico.atributos().build());
         event.put(CLONE.get(), Corpo.atributos().build());
         event.put(FILHO.get(), com.onipotencia.entity.FilhoAzathoth.atributos().build());
     }

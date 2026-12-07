@@ -1,18 +1,18 @@
 package com.onipotencia.client;
 
-import com.onipotencia.entity.EntidadeCosmica;
+import com.onipotencia.entity.HerobrineCosmico;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** O corpo da Entidade Cósmica: o corpo de jogador, flutuando (pernas soltas) e com os braços que conjuram. */
-public class ModeloCosmico extends PlayerModel<EntidadeCosmica> {
+/** O corpo do Herobrine Cósmico: o corpo de jogador, flutuando (pernas soltas) e com os braços que conjuram. */
+public class ModeloCosmico extends PlayerModel<HerobrineCosmico> {
     public ModeloCosmico(ModelPart raiz) {
         super(raiz, false);
     }
 
     @Override
-    public void setupAnim(EntidadeCosmica e, float passo, float quanto, float idade, float yaw, float pitch) {
+    public void setupAnim(HerobrineCosmico e, float passo, float quanto, float idade, float yaw, float pitch) {
         super.setupAnim(e, passo, quanto, idade, yaw, pitch);
         float pt = idade - e.tickCount;
         float lento = Mth.sin(idade * 0.05F);
@@ -26,20 +26,20 @@ public class ModeloCosmico extends PlayerModel<EntidadeCosmica> {
 
         int a = e.acao();
         float f = e.faseDaAcao(pt);
-        if (a == EntidadeCosmica.NADA) {
+        if (a == HerobrineCosmico.NADA) {
             // braços abertos, como quem segura o espaço
             this.rightArm.xRot = -0.15F + Mth.sin(idade * 0.06F) * 0.08F;
             this.leftArm.xRot = -0.15F - Mth.sin(idade * 0.06F) * 0.08F;
             this.rightArm.zRot = 0.45F + lento * 0.08F;
             this.leftArm.zRot = -0.45F - lento * 0.08F;
-        } else if (a == EntidadeCosmica.GOLPE || a == EntidadeCosmica.MINHOCA) {
+        } else if (a == HerobrineCosmico.GOLPE || a == HerobrineCosmico.MINHOCA) {
             // o soco: o braço direito sobe e desce
             float s = f < 0.5F ? f * 2 : 1 - (f - 0.5F) * 2;
             this.rightArm.xRot = -0.3F - 2.4F * s;
             this.rightArm.zRot = 0.1F;
             this.leftArm.xRot = -0.4F;
             this.leftArm.zRot = -0.5F;
-        } else if (a == EntidadeCosmica.QUASAR) {
+        } else if (a == HerobrineCosmico.QUASAR) {
             // os dois braços para a frente: o feixe sai das mãos
             float sobe = Mth.clamp(f * 5, 0, 1);
             this.rightArm.xRot = Mth.lerp(sobe, -0.15F, -1.57F) + this.head.xRot;
@@ -59,11 +59,12 @@ public class ModeloCosmico extends PlayerModel<EntidadeCosmica> {
             this.rightArm.yRot = 0.0F;
             this.leftArm.yRot = 0.0F;
         }
-        this.rightSleeve.copyFrom(this.rightArm);
-        this.leftSleeve.copyFrom(this.leftArm);
-        this.rightPants.copyFrom(this.rightLeg);
-        this.leftPants.copyFrom(this.leftLeg);
-        this.jacket.copyFrom(this.body);
-        this.hat.copyFrom(this.head);
+        // a camada de fora é desenhada em 3D (voxels, Camada3D): as caixas planas dela ficam escondidas
+        this.hat.visible = false;
+        this.jacket.visible = false;
+        this.leftSleeve.visible = false;
+        this.rightSleeve.visible = false;
+        this.leftPants.visible = false;
+        this.rightPants.visible = false;
     }
 }

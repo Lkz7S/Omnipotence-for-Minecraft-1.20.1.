@@ -52,9 +52,11 @@ public final class ModItems {
                             .alwaysEat()
                             .build())));
 
-    /** Ovo da Entidade Cósmica (fundo quase preto, pintas roxas). */
-    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_COSMICO = ITEMS.register("entidade_cosmica_spawn_egg",
-            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.COSMICA, 0x0b0626, 0x8a4dff, new Item.Properties()));
+    /** Ovos dos chefes cósmicos. */
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_HEROBRINE = ITEMS.register("herobrine_cosmico_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.HEROBRINE, 0x0b0626, 0x8a4dff, new Item.Properties()));
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_WARDEN = ITEMS.register("warden_cosmico_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.WARDEN, 0x03161a, 0x2fe0d0, new Item.Properties()));
 
     private ModItems() {}
 }

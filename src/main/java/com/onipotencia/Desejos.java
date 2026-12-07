@@ -1120,11 +1120,12 @@ public final class Desejos {
                 "cria do azathoth", "praga de azathoth", "praga do azathoth", "son of azathoth", "azathoth s son", "azathoths son",
                 "spawn of azathoth", "child of azathoth", "hijo de azathoth", "hijos de azathoth", "cria de azatoth",
                 "filho de azatoth", "filho do azatoth", "son of azatoth", "hijo de azatoth");
-        // a Entidade Cósmica (antes de "estrela", "meteoro", "buraco negro"...)
-        prioridade(def("entidade_cosmica", true, EntidadeCosmicaComando::comando),
-                "entidade cosmica", "entidades cosmicas", "cosmic entity", "cosmic entities", "entidad cosmica",
-                "ser cosmico", "seres cosmicos", "cosmic being", "cosmic beings", "chefe cosmico", "boss cosmico", "cosmic boss",
-                "jefe cosmico");
+        // os chefes cósmicos (antes de "estrela", "meteoro", "buraco negro", "warden"...)
+        prioridade(def("herobrine_cosmico", true, HerobrineCosmicoComando::comando),
+                "herobrine cosmico", "herobrines cosmicos", "cosmic herobrine", "cosmic herobrines",
+                "entidade cosmica", "entidades cosmicas", "cosmic entity", "cosmic entities", "entidad cosmica");
+        prioridade(def("warden_cosmico", true, WardenCosmicoComando::comando),
+                "warden cosmico", "wardens cosmicos", "cosmic warden", "cosmic wardens");
         // raio X antes de "raio" (o raio que cai do céu)
         prioridade(def("xray", true, RaioX::comando),
                 "xray", "x-ray", "raio-x", "raiox", "raio x", "raios x", "x ray", "rayos x", "rayo x", "rayos-x", "visao de raio x",
@@ -2540,7 +2541,7 @@ public final class Desejos {
     private static final String[] TOPICOS_AJUDA = {
             "poderes", "numeros", "corpo", "efeitos", "itens", "mao", "criaturas", "matar", "alma", "existencia",
             "elementos", "tempo", "mundo", "regras", "destruicao", "viagem", "dimensoes", "quarta", "comportamento", "clones",
-            "controle", "golpe", "niveis", "velocidades", "telecinese", "transcendencia", "transmutacao", "leis", "planos", "hiperespaco", "axiomas", "observatorio", "azathoth", "filho", "cosmico", "visao_raiox", "metamorfose", "portais", "estruturas", "catastrofes", "espaco", "fim", "comandos", "varios", "outros"};
+            "controle", "golpe", "niveis", "velocidades", "telecinese", "transcendencia", "transmutacao", "leis", "planos", "hiperespaco", "axiomas", "observatorio", "azathoth", "filho", "herobrine", "warden_cosmico", "visao_raiox", "metamorfose", "portais", "estruturas", "catastrofes", "espaco", "fim", "comandos", "varios", "outros"};
 
     private static void ajuda(ServerPlayer p, Pedido d) {
         responder(p, Component.translatable("onipotencia.ajuda.titulo").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));

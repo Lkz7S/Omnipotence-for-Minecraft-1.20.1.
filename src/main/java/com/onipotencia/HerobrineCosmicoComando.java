@@ -1,6 +1,6 @@
 package com.onipotencia;
 
-import com.onipotencia.entity.EntidadeCosmica;
+import com.onipotencia.entity.HerobrineCosmico;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,22 +15,22 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** "invocar a entidade cósmica" (ou "2 entidades cósmicas"), "matar a entidade cósmica". */
-public final class EntidadeCosmicaComando {
-    private EntidadeCosmicaComando() {}
+/** "invocar o herobrine cósmico" (ou "2 herobrines cósmicos"), "matar o herobrine cósmico". */
+public final class HerobrineCosmicoComando {
+    private HerobrineCosmicoComando() {}
 
     static void comando(ServerPlayer p, Desejos.Pedido d) {
         ServerLevel nivel = p.serverLevel();
         if (!d.ligar() || d.tem(" mat", " kill", " apag", " dispens", " remov", " banir", " bana ", " destru", " elimin", " sumir",
                 " some ", " suma ", " mande ", " embora", " dismiss", " banish", " despawn", " desterr", " despid", " desped", " borra")) {
-            List<EntidadeCosmica> l = nivel.getEntitiesOfClass(EntidadeCosmica.class, p.getBoundingBox().inflate(4096.0, 2048.0, 4096.0));
-            for (EntidadeCosmica c : l) {
+            List<HerobrineCosmico> l = nivel.getEntitiesOfClass(HerobrineCosmico.class, p.getBoundingBox().inflate(4096.0, 2048.0, 4096.0));
+            for (HerobrineCosmico c : l) {
                 nivel.sendParticles(ParticleTypes.REVERSE_PORTAL, c.getX(), c.getY() + 2, c.getZ(), 200, 1, 2, 1, 0.2);
                 nivel.sendParticles(ParticleTypes.END_ROD, c.getX(), c.getY() + 2, c.getZ(), 80, 0.5, 1, 0.5, 0.3);
                 c.discard();
             }
-            if (l.isEmpty()) Desejos.erro(p, "cosmico_nenhum");
-            else Desejos.ok(p, "cosmico_sumiu", l.size());
+            if (l.isEmpty()) Desejos.erro(p, "herobrine_nenhum");
+            else Desejos.ok(p, "herobrine_sumiu", l.size());
             return;
         }
         int quantos = 1;
@@ -43,7 +43,7 @@ public final class EntidadeCosmicaComando {
         int feitos = 0;
         for (int i = 0; i < quantos; i++) {
             Vec3 onde = p.position().add(dir.scale(16)).add(lado.scale((i - (quantos - 1) / 2.0) * 8.0)).add(0, 5, 0);
-            EntidadeCosmica c = ModEntities.COSMICA.get().create(nivel);
+            HerobrineCosmico c = ModEntities.HEROBRINE.get().create(nivel);
             if (c == null) continue;
             float yaw = (float) (Mth.atan2(-dir.x, dir.z) * Mth.RAD_TO_DEG) + 180.0F;
             c.moveTo(onde.x, onde.y, onde.z, yaw, 0.0F);
@@ -61,6 +61,6 @@ public final class EntidadeCosmicaComando {
         for (Player q : nivel.getEntitiesOfClass(Player.class, new AABB(p.blockPosition()).inflate(64.0))) {
             q.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
         }
-        Desejos.ok(p, "cosmico_invocado", feitos);
+        Desejos.ok(p, "herobrine_invocado", feitos);
     }
 }

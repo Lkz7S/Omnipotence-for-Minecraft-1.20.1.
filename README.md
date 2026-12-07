@@ -163,13 +163,24 @@ O **Yog-Sothoth** não pode ser invocado, nem apagado, nem nada (pedir isso ao I
   - **Nível 5 em diante:** a dor cai pela metade a cada visita (6,25%, 3,125%...) e **nenhum dano vindo do código de outro mod** te toca.
   - O nível fica guardado no jogador para sempre e aparece no fim da conversa. A onipotência em si não muda: os níveis só se somam a ela.
 
-### ✦ Entidade Cósmica (chefe de 87 octilhões de vida)
-"invocar a entidade cósmica" (ou "2 entidades cósmicas", ou o **ovo** no inventário criativo, ou `/summon onipotencia:entidade_cosmica`) abre um portal na sua frente e ela sai flutuando: um ser feito do próprio espaço, com a **skin de galáxia** (roxa de um lado, azul do outro, uma galáxia no peito), **o dobro do tamanho de um jogador**, sempre acesa e brilhando, com poeira de estrelas e um anel que gira em volta da cintura.
-- **87 octilhões de vida** (87 × 10²⁷). A barra de chefe mostra quanto resta ("86,99 octilhões de vida") e muda de cor nas fases (roxa, azul, branca). Todo dano tira o valor exato. O golpe de um Onipotente só a derruba de uma vez se o dano da arma passar de toda a vida que ela ainda tem (então "dano 1e29" ou "dano infinito" derrubam; "dano 1e20" tira só um pedaço).
-- **Caça todo mundo** (inclusive o Onipotente, que continua imortal), flutuando em volta do alvo. O nome de cada ataque aparece na tela quando ela o usa. **Nenhum ataque quebra blocos.**
-  - ✦ **Punho Estelar** (de perto) · ☄ **Chuva de Meteoros** (meteoros caem em volta do alvo e explodem) · ⚫ **Singularidade** (um buraco negro com disco de acreção puxa tudo por 5 s, corrói quem chega no centro e colapsa) · ✷ **Supernova** (ela junta a luz em volta de si e explode, queimando e jogando longe) · ✧ **Constelação** (sete estrelas aparecem em volta do alvo, as linhas acendem e prendem quem está dentro) · ⚡ **Raio de Quasar** (um feixe sai das mãos e varre o chão) · ⇅ **Colapso Gravitacional** (tudo em volta sobe e é jogado no chão) · ◎ **Buraco de Minhoca** (ela some num portal e sai atrás de você) · ☁ **Nebulosa** (uma nuvem colorida que cega, enfraquece e corrói).
-  - **Abaixo da metade da vida:** ✺ **Big Bang**: tudo escurece, a luz converge num ponto e uma onda de luz varre 40 blocos em volta. Abaixo de 15% ela fica ainda mais rápida.
-- Ao morrer, colapsa numa última estrela e deixa 8 estrelas do Nether, 4 cristais do End e ametistas. "matar a entidade cósmica" a manda de volta ao vazio.
+### ✦ Herobrine Cósmico (chefe de 87 octilhões de vida)
+"invocar o herobrine cósmico" (ou "2 herobrines cósmicos", ou o **ovo** no inventário criativo, ou `/summon onipotencia:herobrine_cosmico`) abre um portal na sua frente e ele sai flutuando: o dobro do tamanho de um jogador, sempre aceso, com poeira de estrelas e um anel girando na cintura.
+- **A skin é a da imagem, em alta e em 3D:** a skin tem 512×512 (8× a normal), com a frente e as costas tiradas direto da imagem (a galáxia no peito, os olhos acesos, as estrelas, os punhos claros), e **cada pixel é um cubinho saltado** (como as camadas 3D das skins): o que brilha mais (estrelas, galáxia) salta mais e brilha por cima.
+- **87 octilhões de vida** (87 × 10²⁷). Todo dano tira o valor exato. O golpe de um Onipotente só o derruba de uma vez se o dano da arma passar de toda a vida que ele ainda tem ("dano 1e29" ou "dano infinito" derrubam; "dano 1e20" tira só um pedaço).
+- **Super agressivo:** quase não descansa entre um poder e outro, **repete o mesmo poder em sequência** (dois ou três buracos de minhoca seguidos, várias chuvas de meteoros...) e, na última fase, solta uma leva de meteoros junto com cada poder. Dano alto (300 por golpe, e os poderes passam disso).
+- **Poderes de verdade no mundo** (nenhum quebra blocos): ✦ **Punho Estelar** · ☄ **Chuva de Meteoros** (rochas em brasa com cauda de fogo, mirando onde você vai estar, explodindo no chão) · ⚫ **Singularidade** (um buraco negro com disco de acreção e anel de fótons, puxando tudo por 5 s e colapsando) · ✷ **Supernova** (uma estrela cresce na frente dele, fica vermelha e explode numa casca de luz) · ✧ **Constelação** (sete estrelas ligadas por linhas que acendem e prendem quem está dentro; duas de uma vez nas fases finais) · ⚡ **Raio de Quasar** (um feixe de luz de verdade que varre o chão; dois feixes cruzando nas fases finais) · ⇅ **Colapso Gravitacional** · ◎ **Buraco de Minhoca** (portais de verdade; ele some e aparece atrás de você, várias vezes seguidas) · ☁ **Nebulosa** (uma nuvem colorida que cega e corrói) · ✺ **Big Bang** (abaixo da metade: tudo escurece, a estrela encolhe até um ponto e uma casca de luz varre 70 blocos).
+
+### ◉ Warden Cósmico (chefe de 55 octilhões de vida, uns 140 blocos de altura)
+"invocar o warden cósmico" (ou o **ovo**, ou `/summon onipotencia:warden_cosmico`): o chão treme e ele **sai da terra** uns 90 blocos à sua frente, com a animação do Warden emergindo, em tamanho gigante (o corpo do Warden em 48×: **uns 140 blocos de altura**).
+- **A pele é de espaço:** feita na hora a partir das texturas do próprio Warden do jogo (azul-noite, violeta, nebulosas e estrelas), com as veias acesas em ciano e violeta, as pintas pulsando e o coração batendo.
+- **55 octilhões de vida**, com a mesma regra do dano exato e do golpe onipotente.
+- **Anda por cima de tudo** (passa pelos morros e pelas construções sem quebrar nada) e **cada passo treme o chão** e joga para cima quem estiver perto do pé.
+- **Os golpes do Warden, gigantes:** ◉ **Esmagar** (os braços descem e o chão explode em volta do alvo) · ◉ **Estrondo Sônico** (carrega no peito e solta um feixe de anéis que atravessa até 240 blocos, ignorando armadura; **três de uma vez** nas fases finais) · ◉ **Rugido** (ondas que derrubam e escurecem tudo).
+- **E os novos:** ◉ **Pisão** (a onda corre 60 blocos pelo chão e joga tudo para cima) · ◉ **Chuva de Almas** (rochas de fogo de alma caindo do céu) · ◉ **Espinhos de Sculk** (saem do chão em fila até cada jogador e um enorme embaixo dele) · ◉ **Fome do Vazio** (as costelas se abrem e um buraco negro no peito puxa tudo num raio de 90 blocos, depois explode) · ◉ **Agarrar** (pega você na mão, aperta e arremessa longe) · e, da metade da vida para baixo, **o coração bate**: cada batida escurece o mundo e uma onda fere em volta.
+- Ao morrer, cai e deixa 16 estrelas do Nether, fragmentos de eco e catalisadores de sculk. "matar o warden cósmico" o manda de volta ao vazio.
+
+### 📊 Barras de vida dos chefes
+As barras do Herobrine Cósmico e do Warden Cósmico são desenhadas do nosso jeito (a barra normal some só para eles): raios de luz girando atrás, o nome em negrito com as cores correndo letra por letra, a barra larga com moldura, degradê, estrelas e um brilho que passa, o **rastro branco do dano** (o pedaço que acabou de ser tirado some devagar), a vida exata em cima ("86,99 octilhões / 87,00 octilhões") e a fase embaixo. A do Warden pulsa no ritmo do coração dele.
 
 ### 🌌 Manipulação de dimensões
 - **Viajar:** "vazio" (Vazio Absoluto), "reino celestial" (ilhas flutuantes), além de nether, end e mundo normal.
@@ -480,7 +491,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.29.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.30.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.
