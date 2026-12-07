@@ -56,6 +56,12 @@ final class DesenhoYog {
     // os tentáculos
     private static final int NT = 14, TS = 40, TM = 10;
     private static final double[][] TP = new double[NT][]; // raiz xyz, direção xyz, eixo xyz, comprimento, raio, curva, ponta, torção, fase
+    // o modelo 3D: tamanho (blocos por unidade do modelo) e lugar (relativo ao centro do domínio)
+    // longe e grande (pouca perspectiva, como na imagem): ~1100 blocos de largura, a ~800 blocos de quem chega, na altura
+    // dos olhos; a profundidade é achatada (de frente ninguém vê, e o tentáculo da frente não fica desproporcional)
+    static final float ESCALA = 560.0F, MX = 0.0F, MY = -58.0F, MZ = -500.0F, ACHATAR = 0.6F;
+    private static final int NTM = 16;
+    private static final double[][] TPM;
 
     // os universos
     private static final int NU = 460, NE = 1300, NN = 22;
@@ -129,39 +135,11 @@ final class DesenhoYog {
         BNZ = bnz;
         VENTOSA = ven;
         // tentáculos: saem de um anel em volta da esfera de vidro, para fora e para a frente, e se enrolam
-        for (int k = 0; k < NT; k++) {
-            double ang = 2 * Math.PI * k / NT + (r.nextDouble() - 0.5) * 0.35;
-            double ux = Math.cos(ang) * 0.97, uy = Math.sin(ang) * 0.85 - 0.15, uz = 0.22;
-            double ul = Math.sqrt(ux * ux + uy * uy + uz * uz);
-            ux /= ul;
-            uy /= ul;
-            uz /= ul;
-            double rx = BX + RA * ux * 0.9, ry = BY + RB * uy * 0.9, rz = BZ + RC * uz * 0.9;
-            double dx = ux, dy = uy - 0.15, dz = 0.22;
-            double dl = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            dx /= dl;
-            dy /= dl;
-            dz /= dl;
-            // eixo de enrolar: quase o eixo Z (de frente para você), então a espiral aparece inteira, de lado
-            double sinal = r.nextBoolean() ? 1 : -1;
-            double ax = (r.nextDouble() - 0.5) * 0.3, ay = (r.nextDouble() - 0.5) * 0.3, az = sinal;
-            // tira a parte paralela à direção e normaliza
-            double pd = ax * dx + ay * dy + az * dz;
-            ax -= pd * dx;
-            ay -= pd * dy;
-            az -= pd * dz;
-            double al = Math.sqrt(ax * ax + ay * ay + az * az);
-            ax /= al;
-            ay /= al;
-            az /= al;
-            TP[k] = new double[]{rx, ry, rz, dx, dy, dz, ax, ay, az,
-                    280 + 220 * r.nextDouble(),            // comprimento
-                    17 + 11 * r.nextDouble(),              // raio na raiz (grossos)
-                    0.002 + 0.0035 * r.nextDouble(),       // curva
-                    0.022 + 0.022 * r.nextDouble(),        // curva da ponta (espiral)
-                    (r.nextDouble() - 0.5) * 0.004,        // torção
-                    r.nextDouble() * Math.PI * 2};         // fase
-        }
+        double[][] tp = gerarTentaculos(r, NT, BX, BY, BZ, RA, RB, RC, 0.22, 280, 220, 17, 11);
+        System.arraycopy(tp, 0, TP, 0, NT);
+        // com o modelo 3D: mais tentáculos, saindo de trás da massa do corpo e abrindo em volta dele (sem tampar a frente)
+        double f = ESCALA / 230.0;
+        TPM = gerarTentaculos(new Random(77), NTM, MX + 4 * f, MY - 28 * f, MZ - 60 * f, 82 * f, 65 * f, 82 * f, -0.35, 320 * f, 240 * f, 15 * f, 11 * f);
         // universos
         Random u = new Random(4242);
         // aglomerados: o multiverso parece uma espuma de universos, com nuvens fracas onde eles se juntam
@@ -190,6 +168,9 @@ final class DesenhoYog {
             double raioAng = q < 0.8 ? Math.exp(Math.log(0.18) + (Math.log(2.2) - Math.log(0.18)) * u.nextDouble())
                     : q < 0.975 ? 2.2 + 5.0 * u.nextDouble() : 9.0 + 13.0 * u.nextDouble();
             double[] tom = tons[u.nextInt(tons.length)];
+            // a direção dele (de quem chega, olhando para o norte): ali o céu fica mais discreto
+            double atras = d[2] * -1.0;
+            if (atras > 0.8) raioAng = Math.min(raioAng, 1.6) * 0.6;
             UNI[i] = new double[]{d[0], d[1], d[2], 2400 + 1100 * u.nextDouble(), Math.toRadians(raioAng),
                     (u.nextDouble() - 0.5) * 0.06, u.nextDouble() * Math.PI * 2, 0.4 + 0.35 * u.nextDouble(), tom[0], tom[1], tom[2]};
         }
@@ -205,6 +186,45 @@ final class DesenhoYog {
     // =====================================================================
     // Ajudantes
     // =====================================================================
+
+    /** Tentáculos saindo de um elipsoide (centro, raios), para fora no plano da frente e com "frente" de Z. */
+    private static double[][] gerarTentaculos(Random r, int n, double bx, double by, double bz, double ra, double rb, double rc,
+                                              double frente, double comp, double compVar, double raio, double raioVar) {
+        double[][] tp = new double[n][];
+        for (int k = 0; k < n; k++) {
+            double ang = 2 * Math.PI * k / n + (r.nextDouble() - 0.5) * 0.35;
+            double ux = Math.cos(ang) * 0.97, uy = Math.sin(ang) * 0.85 - 0.15, uz = Math.abs(frente);
+            double ul = Math.sqrt(ux * ux + uy * uy + uz * uz);
+            ux /= ul;
+            uy /= ul;
+            uz /= ul;
+            double rx = bx + ra * ux * 0.9, ry = by + rb * uy * 0.9, rz = bz + rc * uz * 0.9 * Math.signum(frente);
+            double dx = ux, dy = uy - 0.15, dz = frente;
+            double dl = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            dx /= dl;
+            dy /= dl;
+            dz /= dl;
+            // eixo de enrolar: quase o eixo Z (de frente para você), então a espiral aparece inteira, de lado
+            double sinal = r.nextBoolean() ? 1 : -1;
+            double ax = (r.nextDouble() - 0.5) * 0.3, ay = (r.nextDouble() - 0.5) * 0.3, az = sinal;
+            double pd = ax * dx + ay * dy + az * dz;
+            ax -= pd * dx;
+            ay -= pd * dy;
+            az -= pd * dz;
+            double al = Math.sqrt(ax * ax + ay * ay + az * az);
+            ax /= al;
+            ay /= al;
+            az /= al;
+            tp[k] = new double[]{rx, ry, rz, dx, dy, dz, ax, ay, az,
+                    comp + compVar * r.nextDouble(),        // comprimento
+                    raio + raioVar * r.nextDouble(),        // raio na raiz
+                    0.002 + 0.0035 * r.nextDouble(),       // curva
+                    0.022 + 0.022 * r.nextDouble(),        // curva da ponta (espiral)
+                    (r.nextDouble() - 0.5) * 0.004,        // torção
+                    r.nextDouble() * Math.PI * 2};         // fase
+        }
+        return tp;
+    }
 
     private static double[] direcao(Random u) {
         double z = u.nextDouble() * 2 - 1, a = u.nextDouble() * Math.PI * 2, s = Math.sqrt(1 - z * z);
@@ -320,29 +340,48 @@ final class DesenhoYog {
     /** m já está no centro dele; (cx, cy, cz) é a câmera em coordenadas locais. */
     static void ser(Matrix4f m, MultiBufferSource.BufferSource buf, double cx, double cy, double cz, Vector3f esq, Vector3f cima,
                     double tempo) {
+        ModeloYog modelo = AbismoCliente.modelo();
         // brilho de fogo atrás do corpo (somado no céu escuro)
         VertexConsumer brilho = buf.getBuffer(TiposDesenho.BRILHO);
         brilhoRedondo(brilho, m, BX, BY, BZ - 90, 620, 0xff4a10, 26, esq, cima);
         brilhoRedondo(brilho, m, BX - 40, BY - 60, BZ - 60, 360, 0xff6a20, 20, esq, cima);
         buf.endBatch(TiposDesenho.BRILHO);
 
-        VertexConsumer solido = buf.getBuffer(TiposDesenho.SOLIDO);
-        corpo(m, solido, cx, cy, cz);
-        bolhas(m, solido, cx, cy, cz, tempo);
-        double[][][] tent = tentaculos(tempo);
-        for (int k = 0; k < NT; k++) tubo(m, solido, tent[k], TP[k], cx, cy, cz);
-        buf.endBatch(TiposDesenho.SOLIDO);
+        double[][] params = modelo != null ? TPM : TP;
+        double[][][] tent = tentaculos(params, tempo);
+        if (modelo == null) {
+            VertexConsumer solido = buf.getBuffer(TiposDesenho.SOLIDO);
+            corpo(m, solido, cx, cy, cz);
+            bolhas(m, solido, cx, cy, cz, tempo);
+            for (int k = 0; k < params.length; k++) tubo(m, solido, tent[k], params[k], cx, cy, cz, TENTACULO);
+            buf.endBatch(TiposDesenho.SOLIDO);
+        } else {
+            // os tentáculos a mais, com a pele do modelo (faixa acesa e ventosas sempre do lado de dentro da curva)
+            RenderType pele = TiposDesenho.texturaSolida(AbismoCliente.TEX_TENTACULO);
+            VertexConsumer vt = buf.getBuffer(pele);
+            for (int k = 0; k < params.length; k++) tuboComPele(m, vt, tent[k], params[k], cx, cy, cz);
+            buf.endBatch(pele);
+        }
 
-        // ventosas acesas
-        brilho = buf.getBuffer(TiposDesenho.BRILHO);
-        for (int k = 0; k < NT; k++) ventosas(m, brilho, tent[k], TP[k], tempo, k);
-        buf.endBatch(TiposDesenho.BRILHO);
+        if (modelo != null) {
+            RenderType tipo = TiposDesenho.texturaSolida(AbismoCliente.TEXTURA_YOG);
+            VertexConsumer vc = buf.getBuffer(tipo);
+            modelo.desenhar(m, vc, tempo, ESCALA, ACHATAR, MX, MY, MZ, 0xffffff);
+            buf.endBatch(tipo);
+        }
 
-        esfera(m, buf, cx, cy, cz, esq, cima, tempo);
+        // ventosas acesas (com o modelo, elas já estão na pele)
+        if (modelo == null) {
+            brilho = buf.getBuffer(TiposDesenho.BRILHO);
+            for (int k = 0; k < params.length; k++) ventosas(m, brilho, tent[k], params[k], tempo, k);
+            buf.endBatch(TiposDesenho.BRILHO);
+        }
+
+        if (modelo == null) esfera(m, buf, cx, cy, cz, esq, cima, tempo);
 
         // fogo embaixo, por cima de tudo (como o clarão da imagem)
         brilho = buf.getBuffer(TiposDesenho.BRILHO);
-        brilhoRedondo(brilho, m, -170, -240, 150, 320, 0xff9a3c, 55, esq, cima);
+        brilhoRedondo(brilho, m, -170, -240, 150, 320, 0xff9a3c, modelo != null ? 40 : 55, esq, cima);
         brilhoRedondo(brilho, m, 120, -260, 120, 220, 0xff6a20, 28, esq, cima);
         buf.endBatch(TiposDesenho.BRILHO);
     }
@@ -444,10 +483,11 @@ final class DesenhoYog {
     /**
      * O caminho de cada tentáculo: [segmento] -> {x, y, z, dx, dy, dz, nx, ny, nz (normal), ix, iy, iz (lado de dentro), raio}.
      */
-    private static double[][][] tentaculos(double tempo) {
-        double[][][] r = new double[NT][TS + 1][13];
-        for (int k = 0; k < NT; k++) {
-            double[] t = TP[k];
+    private static double[][][] tentaculos(double[][] params, double tempo) {
+        int nt = params.length;
+        double[][][] r = new double[nt][TS + 1][13];
+        for (int k = 0; k < nt; k++) {
+            double[] t = params[k];
             double px = t[0], py = t[1], pz = t[2], dx = t[3], dy = t[4], dz = t[5], ax = t[6], ay = t[7], az = t[8];
             double comp = t[9], r0 = t[10], curva = t[11], ponta = t[12], torcao = t[13], fase = t[14];
             double ds = comp / TS;
@@ -486,7 +526,7 @@ final class DesenhoYog {
                 q[12] = raio;
                 if (s == TS) break;
                 // ondular devagar (ele não sai do lugar; só os tentáculos se mexem)
-                double onda = 0.006 * Math.sin(tempo * 0.35 + fase + s * 0.25) + 0.003 * Math.sin(tempo * 0.21 + fase * 1.7 + s * 0.11);
+                double onda = 0.009 * Math.sin(tempo * 0.4 + fase + s * 0.25) + 0.004 * Math.sin(tempo * 0.23 + fase * 1.7 + s * 0.11);
                 double ang = (curva + ponta * f * f) * ds + onda;
                 double[] d2 = girar(dx, dy, dz, ax, ay, az, ang);
                 // a curva vai torcendo (o eixo gira em volta da direção): vira espiral
@@ -525,7 +565,7 @@ final class DesenhoYog {
         return new double[]{rx / l, ry / l, rz / l};
     }
 
-    private static void tubo(Matrix4f m, VertexConsumer vc, double[][] cam, double[] t, double cx, double cy, double cz) {
+    private static void tubo(Matrix4f m, VertexConsumer vc, double[][] cam, double[] t, double cx, double cy, double cz, int base) {
         double[][] x = new double[TS + 1][TM + 1], y = new double[TS + 1][TM + 1], z = new double[TS + 1][TM + 1];
         int[][] cor = new int[TS + 1][TM + 1];
         for (int s = 0; s <= TS; s++) {
@@ -538,7 +578,7 @@ final class DesenhoYog {
                 x[s][j] = q[0] + ox * q[12];
                 y[s][j] = q[1] + oy * q[12];
                 z[s][j] = q[2] + oz * q[12];
-                cor[s][j] = luz(ox, oy, oz, x[s][j], y[s][j], z[s][j], cx, cy, cz, TENTACULO, 0);
+                cor[s][j] = luz(ox, oy, oz, x[s][j], y[s][j], z[s][j], cx, cy, cz, base, 0);
             }
         }
         for (int s = 0; s < TS; s++) {
@@ -547,6 +587,55 @@ final class DesenhoYog {
                 v(vc, m, x[s + 1][j], y[s + 1][j], z[s + 1][j], cor[s + 1][j], 255);
                 v(vc, m, x[s + 1][j + 1], y[s + 1][j + 1], z[s + 1][j + 1], cor[s + 1][j + 1], 255);
                 v(vc, m, x[s][j + 1], y[s][j + 1], z[s][j + 1], cor[s][j + 1], 255);
+            }
+        }
+    }
+
+    /** Um tentáculo com textura (triângulos): u dá a volta (0.5 = lado de dentro), v anda ao longo (ventosas redondas). */
+    private static void tuboComPele(Matrix4f m, VertexConsumer vc, double[][] cam, double[] t, double cx, double cy, double cz) {
+        double ds = t[9] / TS;
+        double[][] x = new double[TS + 1][TM + 1], y = new double[TS + 1][TM + 1], z = new double[TS + 1][TM + 1];
+        float[][] u = new float[TS + 1][TM + 1];
+        float[] w = new float[TS + 1];
+        int[][] cor = new int[TS + 1][TM + 1];
+        double vAcum = 0, aiAntes = 0;
+        for (int s = 0; s <= TS; s++) {
+            double[] q = cam[s];
+            double dx = q[3], dy = q[4], dz = q[5], nx = q[6], ny = q[7], nz = q[8];
+            double bx = dy * nz - dz * ny, by = dz * nx - dx * nz, bz = dx * ny - dy * nx;
+            // onde está o lado de dentro neste anel (sem saltos de uma volta inteira entre anéis)
+            double ai = Math.atan2(q[9] * bx + q[10] * by + q[11] * bz, q[9] * nx + q[10] * ny + q[11] * nz);
+            if (s > 0) {
+                while (ai - aiAntes > Math.PI) ai -= 2 * Math.PI;
+                while (ai - aiAntes < -Math.PI) ai += 2 * Math.PI;
+                double rm = Math.max(1.0, (cam[s - 1][12] + q[12]) / 2);
+                vAcum += ds / (4 * Math.PI * rm);
+            }
+            aiAntes = ai;
+            w[s] = (float) vAcum;
+            for (int j = 0; j <= TM; j++) {
+                double a = 2 * Math.PI * j / TM, co = Math.cos(a), si = Math.sin(a);
+                double ox = nx * co + bx * si, oy = ny * co + by * si, oz = nz * co + bz * si;
+                x[s][j] = q[0] + ox * q[12];
+                y[s][j] = q[1] + oy * q[12];
+                z[s][j] = q[2] + oz * q[12];
+                u[s][j] = (float) ((a - ai) / (2 * Math.PI) + 0.5);
+                double vx = cx - x[s][j], vy = cy - y[s][j], vz = cz - z[s][j], vl = Math.sqrt(vx * vx + vy * vy + vz * vz);
+                double borda = 1 - Math.abs((ox * vx + oy * vy + oz * vz) / Math.max(vl, 1e-6));
+                borda = borda * borda * borda;
+                double l = Math.max(0, ox * LX + oy * LY + oz * LZ);
+                int c = mix(0x8a8a8a, 0xffffff, Math.pow(l, 1.5) * 0.6);
+                cor[s][j] = mix(c, 0xffc890, borda * 0.8);
+            }
+        }
+        for (int s = 0; s < TS; s++) {
+            for (int j = 0; j < TM; j++) {
+                vt(vc, m, x[s][j], y[s][j], z[s][j], cor[s][j], 255, u[s][j], w[s]);
+                vt(vc, m, x[s + 1][j], y[s + 1][j], z[s + 1][j], cor[s + 1][j], 255, u[s + 1][j], w[s + 1]);
+                vt(vc, m, x[s + 1][j + 1], y[s + 1][j + 1], z[s + 1][j + 1], cor[s + 1][j + 1], 255, u[s + 1][j + 1], w[s + 1]);
+                vt(vc, m, x[s][j], y[s][j], z[s][j], cor[s][j], 255, u[s][j], w[s]);
+                vt(vc, m, x[s + 1][j + 1], y[s + 1][j + 1], z[s + 1][j + 1], cor[s + 1][j + 1], 255, u[s + 1][j + 1], w[s + 1]);
+                vt(vc, m, x[s][j + 1], y[s][j + 1], z[s][j + 1], cor[s][j + 1], 255, u[s][j + 1], w[s]);
             }
         }
     }

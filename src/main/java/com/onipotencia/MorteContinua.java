@@ -69,7 +69,7 @@ public final class MorteContinua {
     public record Origem(String classe, String modulo) {}
 
     /** O que foi apagado numa chamada: as marcas e as descrições (para a fala). */
-    public record Apagamento(int mortes, List<Component> causas, List<String> linhas, List<String> marcas) {}
+    public record Apagamento(int mortes, List<Component> causas, List<String> linhas, List<String> marcas, int nivel) {}
 
     private static final class Ciclo {
         final List<Morte> mortes = new ArrayList<>();
@@ -381,7 +381,7 @@ public final class MorteContinua {
         }
         gravar(sp);
         sincronizar(sp);
-        return new Apagamento(laco.size(), causas, linhas, novas);
+        return new Apagamento(laco.size(), causas, linhas, novas, nivel(sp) + 1);
     }
 
     private static List<String> ler(ServerPlayer sp) {
@@ -416,6 +416,7 @@ public final class MorteContinua {
         synchronized (apagadas(sp)) {
             l = new ArrayList<>(apagadas(sp));
         }
+        l.add("nivel:" + nivel(sp));
         Rede.sendToPlayer(sp, new ApagadasPayload(l));
     }
 
@@ -432,6 +433,7 @@ public final class MorteContinua {
         CICLOS.remove(event.getEntity().getUUID());
         APAGADAS.remove(event.getEntity().getUUID());
         MORRENDO.remove(event.getEntity().getUUID());
+        NIVEL.remove(event.getEntity().getUUID());
     }
 
     // =====================================================================
@@ -450,7 +452,19 @@ public final class MorteContinua {
     public static boolean vidaApagada(ServerPlayer sp) {
         Set<String> marcas = APAGADAS.get(sp.getUUID());
         if (marcas == null || marcas.isEmpty() || !onipotente(sp)) return false;
-        return codigoNaPilha(marcas);
+        return codigoNaPilha(marcas) || (nivel(sp) >= 2 && outroModNaPilha());
+    }
+
+    /** Esta morte vem de algo apagado, ou (nível 3+) do código de outro mod? */
+    public static boolean morteApagada(ServerPlayer sp, DamageSource s) {
+        if (apagada(sp, s)) return true;
+        return APAGADAS.containsKey(sp.getUUID()) && nivel(sp) >= 3 && onipotente(sp) && outroModNaPilha();
+    }
+
+    /** Este dano vem de algo apagado, ou (nível 5+) do código de outro mod? */
+    public static boolean danoApagado(ServerPlayer sp, DamageSource s) {
+        if (apagada(sp, s)) return true;
+        return APAGADAS.containsKey(sp.getUUID()) && nivel(sp) >= 5 && onipotente(sp) && outroModNaPilha();
     }
 
     private static final ThreadLocal<Boolean> CONSERTANDO = ThreadLocal.withInitial(() -> false);
@@ -473,7 +487,8 @@ public final class MorteContinua {
             return;
         }
         if (v != null && !v.isNaN() && v > 0.0F) return;
-        if (MORRENDO.contains(sp.getUUID()) || !onipotente(sp) || !codigoNaPilha(marcas)) return;
+        if (MORRENDO.contains(sp.getUUID()) || !onipotente(sp)) return;
+        if (!codigoNaPilha(marcas) && !(nivel(sp) >= 2 && outroModNaPilha())) return;
         CONSERTANDO.set(true);
         try {
             sp.getEntityData().set(vida, sp.getMaxHealth());
@@ -482,6 +497,55 @@ public final class MorteContinua {
         } finally {
             CONSERTANDO.set(false);
         }
+    }
+
+    // =====================================================================
+    // Resistência do Abismo: cada visita ao Yog-Sothoth é um nível
+    //   1: a causa é apagada
+    //   2: só metade da dor passa; nenhum outro mod zera sua vida por fora (sem dano)
+    //   3: só 1/4 da dor passa; nenhuma morte escrita por outro mod vale
+    //   4: só 1/8 da dor passa; nenhuma tela de morte aberta por outro mod aparece
+    //   5+: a dor cai pela metade a cada visita; nenhum dano vindo do código de outro mod te toca
+    // =====================================================================
+
+    private static final Map<UUID, Integer> NIVEL = new ConcurrentHashMap<>();
+
+    public static int nivel(ServerPlayer sp) {
+        Integer n = NIVEL.get(sp.getUUID());
+        if (n != null) return n;
+        int lido = sp.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getInt(Abismo.VISITAS);
+        NIVEL.put(sp.getUUID(), lido);
+        return lido;
+    }
+
+    static void definirNivel(ServerPlayer sp, int nivel) {
+        NIVEL.put(sp.getUUID(), nivel);
+        sincronizar(sp);
+    }
+
+    /** Quanto da dor ainda passa no nível n (1 = tudo). */
+    public static double fatorDaDor(int nivel) {
+        return nivel <= 1 ? 1.0 : Math.pow(0.5, nivel - 1);
+    }
+
+    public static String porcentagemDaDor(int nivel) {
+        double p = fatorDaDor(nivel) * 100.0;
+        String s = p >= 1 ? String.format(java.util.Locale.ROOT, "%.1f", p) : String.format(java.util.Locale.ROOT, "%.4f", p);
+        if (s.contains(".")) s = s.replaceAll("0+$", "").replaceAll("\\.$", "");
+        return s + "%";
+    }
+
+    /** Há código de outro mod na pilha agora? (a resistência dos níveis 2, 3 e 5) */
+    private static boolean outroModNaPilha() {
+        return origem() != null;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void reduzirDor(LivingDamageEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp) || event.isCanceled()) return;
+        int n = nivel(sp);
+        if (n < 2 || !onipotente(sp)) return;
+        event.setAmount((float) (event.getAmount() * fatorDaDor(n)));
     }
 
     /** Volta inteiro. */
@@ -494,17 +558,17 @@ public final class MorteContinua {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void aoSerAtacado(LivingAttackEvent event) {
-        if (event.getEntity() instanceof ServerPlayer sp && apagada(sp, event.getSource())) event.setCanceled(true);
+        if (event.getEntity() instanceof ServerPlayer sp && danoApagado(sp, event.getSource())) event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void aoLevarDano(LivingDamageEvent event) {
-        if (event.getEntity() instanceof ServerPlayer sp && apagada(sp, event.getSource())) event.setCanceled(true);
+        if (event.getEntity() instanceof ServerPlayer sp && danoApagado(sp, event.getSource())) event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void antesDeMorrer(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer sp && apagada(sp, event.getSource())) {
+        if (event.getEntity() instanceof ServerPlayer sp && morteApagada(sp, event.getSource())) {
             event.setCanceled(true);
             salvar(sp);
         }

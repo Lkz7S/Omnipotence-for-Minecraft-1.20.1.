@@ -20,7 +20,7 @@ public abstract class ServerPlayerMixin {
         }
         // o que o Yog-Sothoth apagou (ou o próprio domínio dele) não mata o onipotente
         ServerPlayer eu = (ServerPlayer) (Object) this;
-        if (com.onipotencia.Abismo.noDominio(eu.level()) || com.onipotencia.MorteContinua.apagada(eu, fonte)) {
+        if (com.onipotencia.Abismo.noDominio(eu.level()) || com.onipotencia.MorteContinua.morteApagada(eu, fonte)) {
             ci.cancel();
             com.onipotencia.MorteContinua.salvar(eu);
         }

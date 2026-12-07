@@ -45,6 +45,25 @@ public final class AbismoCliente {
     static final ResourceLocation UNIVERSO = new ResourceLocation(Onipotencia.MODID, "textures/environment/universo.png");
     static final ResourceLocation ESTRELAS = new ResourceLocation(Onipotencia.MODID, "textures/environment/estrelas.png");
     static final ResourceLocation GALAXIA = new ResourceLocation(Onipotencia.MODID, "textures/environment/galaxia.png");
+    static final ResourceLocation TEXTURA_YOG = new ResourceLocation(Onipotencia.MODID, "textures/entity/yog_sothoth.png");
+    static final ResourceLocation TEX_TENTACULO = new ResourceLocation(Onipotencia.MODID, "textures/entity/yog_tentaculo.png");
+    private static final ResourceLocation MODELO = new ResourceLocation(Onipotencia.MODID, "modelos/yog_sothoth.bin");
+    private static ModeloYog modelo;
+    private static boolean tentouModelo = false;
+
+    /** O modelo 3D do Yog-Sothoth (lido uma vez); null se não deu para ler (aí ele é desenhado sem o modelo). */
+    static ModeloYog modelo() {
+        if (!tentouModelo) {
+            tentouModelo = true;
+            try (java.io.InputStream in = Minecraft.getInstance().getResourceManager().open(MODELO)) {
+                modelo = ModeloYog.ler(in);
+                LOGGER.info("[Onipotência] Modelo do Yog-Sothoth: {} vértices, {} triângulos.", modelo.nv, modelo.nt);
+            } catch (Throwable t) {
+                LOGGER.warn("[Onipotência] Não deu para ler o modelo do Yog-Sothoth: {}", t.toString());
+            }
+        }
+        return modelo;
+    }
 
     /** Sem céu do jogo, sem nuvens, sem sol: o fundo é preto (os universos são desenhados por nós). */
     public static class EfeitoAbismo extends DimensionSpecialEffects {
@@ -160,9 +179,24 @@ public final class AbismoCliente {
     private static int segurada = 0;
     private static int vivoNaTela = 0, mortoNaTela = 0;
 
+    /** O nível da Resistência do Abismo (vem do servidor junto com as marcas). */
+    private static int nivel = 0;
+
     public static void apagadas(List<String> lista) {
         APAGADAS.clear();
-        APAGADAS.addAll(lista);
+        int n = 0;
+        for (String s : lista) {
+            if (s.startsWith("nivel:")) {
+                try {
+                    n = Integer.parseInt(s.substring(6));
+                } catch (NumberFormatException ignored) {
+                    // nada
+                }
+            } else {
+                APAGADAS.add(s);
+            }
+        }
+        nivel = n;
     }
 
     public static void receber(AbismoPayload p) {
@@ -212,6 +246,10 @@ public final class AbismoCliente {
         }
         MorteContinua.Origem o = MorteContinua.origem();
         if (o == null || servidor) return; // o próprio jogo abriu (morte de verdade): o servidor já conta
+        if (nivel >= 4) {
+            event.setCanceled(true); // nível 4 da Resistência do Abismo: tela de morte aberta por outro mod não aparece
+            return;
+        }
         forcada = o.classe() + "@" + (o.modulo() == null ? "" : o.modulo());
         tiquesForcada = 0;
         Rede.sendToServer(new TelaDeMortePayload(forcada));
@@ -254,6 +292,7 @@ public final class AbismoCliente {
     @SubscribeEvent
     public static void aoSair(ClientPlayerNetworkEvent.LoggingOut event) {
         APAGADAS.clear();
+        nivel = 0;
         resgate = 0;
         forcada = null;
         segurada = 0;

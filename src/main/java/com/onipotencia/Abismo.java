@@ -61,6 +61,7 @@ public final class Abismo {
 
     static final String VOLTA = "onipotencia_abismo_volta";
     static final String VISITAS = "onipotencia_abismo_visitas";
+    static final String MORTES = "onipotencia_abismo_mortes";
 
     /** Tiques até a primeira fala, entre as falas e depois da última. */
     private static final int PRIMEIRA = 50, ENTRE = 110, DEPOIS = 90;
@@ -146,9 +147,13 @@ public final class Abismo {
         CompoundTag dados = sp.getPersistentData();
         CompoundTag pers = dados.getCompound(Player.PERSISTED_NBT_TAG);
         int vez = pers.getInt(VISITAS) + 1;
+        int total = pers.getInt(MORTES) + ap.mortes();
         pers.putInt(VISITAS, vez);
+        pers.putInt(MORTES, total);
         dados.put(Player.PERSISTED_NBT_TAG, pers);
-        VISITAS_ATIVAS.put(sp.getUUID(), new Visita(server.getTickCount(), falas(vez, ap), ap));
+        // a resistência sobe já na chegada (cada visita é um nível)
+        MorteContinua.definirNivel(sp, vez);
+        VISITAS_ATIVAS.put(sp.getUUID(), new Visita(server.getTickCount(), falas(vez, ap, total), ap));
         LOGGER.info("[Onipotência] {} está no domínio do Yog-Sothoth (visita {}).", sp.getGameProfile().getName(), vez);
     }
 
@@ -171,12 +176,53 @@ public final class Abismo {
     // As falas
     // =====================================================================
 
-    private static List<Component> falas(int vez, MorteContinua.Apagamento ap) {
+    private static List<Component> falas(int vez, MorteContinua.Apagamento ap, int total) {
         Component n = Component.literal(String.valueOf(ap.mortes())).withStyle(ChatFormatting.GOLD);
+        Component t = Component.literal(String.valueOf(total)).withStyle(ChatFormatting.GOLD);
         Component causas = MorteContinua.juntar(ap.causas(), Component.translatable("onipotencia.yog.causa_desconhecida"));
         Component linhas = MorteContinua.linhas(ap.linhas());
+        Component dor = Component.literal(MorteContinua.porcentagemDaDor(vez)).withStyle(ChatFormatting.GOLD);
         List<Component> l = new ArrayList<>();
-        if (vez <= 1) {
+        if (vez == 2) {
+            l.add(fala("onipotencia.yog.v2.1", n));
+            l.add(fala("onipotencia.yog.v2.2", t));
+            l.add(fala("onipotencia.yog.v2.3", causas));
+            l.add(fala("onipotencia.yog.v2.4", linhas));
+            l.add(fala("onipotencia.yog.v2.5"));
+            l.add(fala("onipotencia.yog.v2.6", dor));
+            l.add(fala("onipotencia.yog.v2.7"));
+            return l;
+        }
+        if (vez == 3) {
+            l.add(fala("onipotencia.yog.v3.1"));
+            l.add(fala("onipotencia.yog.v3.2", n, t));
+            l.add(fala("onipotencia.yog.v3.3", causas, linhas));
+            l.add(fala("onipotencia.yog.v3.4", dor));
+            l.add(fala("onipotencia.yog.v3.5"));
+            l.add(fala("onipotencia.yog.v3.6"));
+            l.add(fala("onipotencia.yog.v3.7"));
+            return l;
+        }
+        if (vez == 4) {
+            l.add(fala("onipotencia.yog.v4.1"));
+            l.add(fala("onipotencia.yog.v4.2", n, causas));
+            l.add(fala("onipotencia.yog.v4.3", linhas));
+            l.add(fala("onipotencia.yog.v4.4", dor));
+            l.add(fala("onipotencia.yog.v4.5"));
+            l.add(fala("onipotencia.yog.v4.6"));
+            l.add(fala("onipotencia.yog.v4.7"));
+            return l;
+        }
+        if (vez >= 5) {
+            l.add(fala("onipotencia.yog.v5.1"));
+            l.add(fala("onipotencia.yog.v5.2", n, t, causas));
+            l.add(fala("onipotencia.yog.v5.3", linhas));
+            l.add(fala("onipotencia.yog.v5.4", dor));
+            l.add(fala("onipotencia.yog.v5.5"));
+            l.add(fala("onipotencia.yog.v5.6"));
+            return l;
+        }
+        {
             l.add(fala("onipotencia.yog.1"));
             l.add(fala("onipotencia.yog.2"));
             l.add(fala("onipotencia.yog.3", n));
@@ -186,12 +232,6 @@ public final class Abismo {
             l.add(fala("onipotencia.yog.7"));
             l.add(fala("onipotencia.yog.8"));
             l.add(fala("onipotencia.yog.9"));
-        } else {
-            l.add(fala("onipotencia.yog.r1"));
-            l.add(fala("onipotencia.yog.r2", n, causas));
-            l.add(fala("onipotencia.yog.r3", linhas));
-            l.add(fala("onipotencia.yog.r4"));
-            l.add(fala("onipotencia.yog.r5"));
         }
         return l;
     }
@@ -204,8 +244,14 @@ public final class Abismo {
     }
 
     private static Component fim(MorteContinua.Apagamento ap) {
-        return Component.translatable("onipotencia.yog.fim", MorteContinua.linhas(ap.linhas()))
+        MutableComponent c = Component.translatable("onipotencia.yog.fim", MorteContinua.linhas(ap.linhas()))
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+        int nivel = ap.nivel();
+        if (nivel >= 2) {
+            c.append(Component.literal("\n")).append(Component.translatable("onipotencia.yog.resistencia", nivel,
+                    MorteContinua.porcentagemDaDor(nivel)).withStyle(ChatFormatting.DARK_PURPLE));
+        }
+        return c;
     }
 
     // =====================================================================

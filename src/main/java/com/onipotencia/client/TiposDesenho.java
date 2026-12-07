@@ -61,6 +61,21 @@ public final class TiposDesenho extends RenderType {
                         .createCompositeState(false)));
     }
 
+    private static final java.util.Map<net.minecraft.resources.ResourceLocation, RenderType> TEX_SOLIDA = new java.util.HashMap<>();
+
+    /** Triângulos com textura, sólidos (escondem o que está atrás): o modelo 3D do Yog-Sothoth. */
+    public static RenderType texturaSolida(net.minecraft.resources.ResourceLocation tex) {
+        return TEX_SOLIDA.computeIfAbsent(tex, t -> create("onipotencia_modelo_" + t.getPath(), DefaultVertexFormat.POSITION_COLOR_TEX,
+                VertexFormat.Mode.TRIANGLES, 262144, false, false,
+                CompositeState.builder()
+                        .setShaderState(POSITION_COLOR_TEX_SHADER)
+                        .setTextureState(new TextureStateShard(t, true, false))
+                        .setTransparencyState(NO_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setWriteMaskState(COLOR_DEPTH_WRITE)
+                        .createCompositeState(false)));
+    }
+
     /** Textura com transparência normal (o alfa da imagem): os universos. */
     public static RenderType texturaTranslucida(net.minecraft.resources.ResourceLocation tex) {
         return TEX_TRANSLUCIDA.computeIfAbsent(tex, t -> create("onipotencia_textura_" + t.getPath(), DefaultVertexFormat.POSITION_COLOR_TEX,
