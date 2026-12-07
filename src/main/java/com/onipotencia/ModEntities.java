@@ -85,7 +85,17 @@ public final class ModEntities {
                     .clientTrackingRange(12)
                     .build("filho_azathoth"));
 
+    /** A Entidade Cósmica (chefe de 87 octilhões de vida, com a skin de galáxia). */
+    public static final RegistryObject<EntityType<com.onipotencia.entity.EntidadeCosmica>> COSMICA =
+            ENTIDADES.register("entidade_cosmica", () -> EntityType.Builder.<com.onipotencia.entity.EntidadeCosmica>of(
+                            com.onipotencia.entity.EntidadeCosmica::new, MobCategory.MONSTER)
+                    .sized(com.onipotencia.entity.EntidadeCosmica.LARGURA, com.onipotencia.entity.EntidadeCosmica.ALTURA)
+                    .fireImmune()
+                    .clientTrackingRange(16)
+                    .build("entidade_cosmica"));
+
     public static void atributos(EntityAttributeCreationEvent event) {
+        event.put(COSMICA.get(), com.onipotencia.entity.EntidadeCosmica.atributos().build());
         event.put(CLONE.get(), Corpo.atributos().build());
         event.put(FILHO.get(), com.onipotencia.entity.FilhoAzathoth.atributos().build());
     }

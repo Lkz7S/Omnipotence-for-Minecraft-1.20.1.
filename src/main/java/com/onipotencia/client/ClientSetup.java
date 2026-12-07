@@ -174,6 +174,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.ESTRELA.get(), EstrelaRenderer::new);
         event.registerEntityRenderer(ModEntities.AZATHOTH.get(), CoracaoRenderer::new);
         event.registerEntityRenderer(ModEntities.FILHO.get(), FilhoRenderer::new);
+        event.registerEntityRenderer(ModEntities.COSMICA.get(), EntidadeCosmicaRenderer::new);
     }
 
     /** O portal é tingido com a cor escolhida (a textura é cinza). */

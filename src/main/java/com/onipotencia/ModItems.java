@@ -52,5 +52,9 @@ public final class ModItems {
                             .alwaysEat()
                             .build())));
 
+    /** Ovo da Entidade Cósmica (fundo quase preto, pintas roxas). */
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_COSMICO = ITEMS.register("entidade_cosmica_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.COSMICA, 0x0b0626, 0x8a4dff, new Item.Properties()));
+
     private ModItems() {}
 }

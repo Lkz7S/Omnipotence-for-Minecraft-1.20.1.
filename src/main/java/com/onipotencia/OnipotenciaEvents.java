@@ -193,6 +193,11 @@ public final class OnipotenciaEvents {
         if (dano < 0) return;
         double r = Poderes.resistencia(alvo);
         double efetivo = r <= 1.0 ? dano : (Double.isInfinite(r) ? 0.0 : dano / r);
+        // a Entidade Cósmica tem a vida de verdade fora do float do jogo (87 octilhões): compara com ela
+        if (alvo instanceof com.onipotencia.entity.EntidadeCosmica cosmica) {
+            cosmica.danoOnipotente(efetivo);
+            return;
+        }
         if (efetivo <= 0 || efetivo < alvo.getHealth() + alvo.getAbsorptionAmount()) return;
         alvo.setAbsorptionAmount(0.0F);
         alvo.setHealth(0.0F);

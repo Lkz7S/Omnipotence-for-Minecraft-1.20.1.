@@ -59,7 +59,7 @@ final class DesenhoYog {
     // o modelo 3D: tamanho (blocos por unidade do modelo) e lugar (relativo ao centro do domínio)
     // longe e grande (pouca perspectiva, como na imagem): ~1100 blocos de largura, a ~800 blocos de quem chega, na altura
     // dos olhos; a profundidade é achatada (de frente ninguém vê, e o tentáculo da frente não fica desproporcional)
-    static final float ESCALA = 560.0F, MX = 0.0F, MY = -58.0F, MZ = -500.0F, ACHATAR = 0.6F;
+    static final float ESCALA = 560.0F, MX = 0.0F, MY = 40.0F, MZ = -500.0F, ACHATAR = 0.6F;
     private static final int NTM = 16;
     private static final double[][] TPM;
 
@@ -348,6 +348,21 @@ final class DesenhoYog {
         brilhoRedondo(brilho, m, BX - 40, BY - 60, BZ - 60, 360, 0xff6a20, 20, esq, cima);
         buf.endBatch(TiposDesenho.BRILHO);
 
+        // com o modelo, ele olha para quem está no domínio (o modelo e os tentáculos a mais vão juntos)
+        // (os tentáculos a mais só giram junto; a inclinação do olho é só do modelo)
+        Matrix4f mm = m, mt = m;
+        double tx = cx, ty = cy, tz = cz;
+        if (modelo != null) {
+            Matrix4f mira = olhar(cx, cy, cz, tempo);
+            Matrix4f local = new Matrix4f(mira).translate(MX, MY, MZ).scale(1.0F, 1.0F, ACHATAR).rotateX(INCLINAR).translate(-MX, -MY, -MZ);
+            mm = new Matrix4f(m).mul(local);
+            mt = new Matrix4f(m).mul(mira);
+            Vector3f c = mira.invert(new Matrix4f()).transformPosition(new Vector3f((float) cx, (float) cy, (float) cz));
+            tx = c.x;
+            ty = c.y;
+            tz = c.z;
+        }
+
         double[][] params = modelo != null ? TPM : TP;
         double[][][] tent = tentaculos(params, tempo);
         if (modelo == null) {
@@ -360,14 +375,14 @@ final class DesenhoYog {
             // os tentáculos a mais, com a pele do modelo (faixa acesa e ventosas sempre do lado de dentro da curva)
             RenderType pele = TiposDesenho.texturaSolida(AbismoCliente.TEX_TENTACULO);
             VertexConsumer vt = buf.getBuffer(pele);
-            for (int k = 0; k < params.length; k++) tuboComPele(m, vt, tent[k], params[k], cx, cy, cz);
+            for (int k = 0; k < params.length; k++) tuboComPele(mt, vt, tent[k], params[k], tx, ty, tz);
             buf.endBatch(pele);
         }
 
         if (modelo != null) {
             RenderType tipo = TiposDesenho.texturaSolida(AbismoCliente.TEXTURA_YOG);
             VertexConsumer vc = buf.getBuffer(tipo);
-            modelo.desenhar(m, vc, tempo, ESCALA, ACHATAR, MX, MY, MZ, 0xffffff);
+            modelo.desenhar(mm, vc, tempo, ESCALA, 1.0F, MX, MY, MZ, 0xffffff);
             buf.endBatch(tipo);
         }
 
@@ -385,6 +400,36 @@ final class DesenhoYog {
         brilhoRedondo(brilho, m, -170, -240, 150, 320, 0xff9a3c, modelo != null ? 40 : 55, esq, cima);
         brilhoRedondo(brilho, m, 120, -260, 120, 220, 0xff6a20, 28, esq, cima);
         buf.endBatch(TiposDesenho.BRILHO);
+    }
+
+    // ---------------------------------------------------------------------
+    // Para onde ele olha. O "rosto" do modelo é a esfera de vidro (o olho), e ela apontava 42° para baixo: ele
+    // parecia olhar para o chão na frente de quem chega. Então o modelo é inclinado até a esfera ficar de frente e
+    // depois virado para a câmera, girando em volta do próprio olho (se você andar, ele te acompanha devagar).
+    // ---------------------------------------------------------------------
+    static final float INCLINAR = (float) Math.toRadians(-42.2);
+    static final float OLHO_X = 0.042F, OLHO_Y = -0.361F, OLHO_Z = 0.076F; // frente da esfera, no modelo
+    private static double olharYaw = Double.NaN, olharPitch, olharTempo;
+
+    private static Matrix4f olhar(double cx, double cy, double cz, double tempo) {
+        float ci = (float) Math.cos(INCLINAR), si = (float) Math.sin(INCLINAR);
+        float oy = OLHO_Y * ci - OLHO_Z * si, oz = OLHO_Y * si + OLHO_Z * ci;
+        float px = MX + OLHO_X * ESCALA, py = MY + oy * ESCALA, pz = MZ + oz * ESCALA * ACHATAR;
+        double dx = cx - px, dy = cy - py, dz = cz - pz;
+        double yaw = Math.atan2(dx, dz), pitch = -Math.atan2(dy, Math.sqrt(dx * dx + dz * dz));
+        if (Double.isNaN(olharYaw) || Math.abs(tempo - olharTempo) > 5) {
+            olharYaw = yaw;
+            olharPitch = pitch;
+        } else {
+            double k = 1 - Math.exp(-Math.max(0, tempo - olharTempo) * 1.2);
+            double dYaw = yaw - olharYaw;
+            while (dYaw > Math.PI) dYaw -= 2 * Math.PI;
+            while (dYaw < -Math.PI) dYaw += 2 * Math.PI;
+            olharYaw += dYaw * k;
+            olharPitch += (pitch - olharPitch) * k;
+        }
+        olharTempo = tempo;
+        return new Matrix4f().translate(px, py, pz).rotateY((float) olharYaw).rotateX((float) olharPitch).translate(-px, -py, -pz);
     }
 
     private static void corpo(Matrix4f m, VertexConsumer vc, double cx, double cy, double cz) {
