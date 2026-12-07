@@ -9,14 +9,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.entity.PartEntity;
 
 /**
- * Uma parte do Warden Cósmico (pernas, corpo, cabeça, braços). O jogo só procura entidades perto do centro delas; num
+ * Uma parte de um chefe gigante (pernas, corpo, cabeça, braços). O jogo só procura entidades perto do centro delas; num
  * gigante de 35 blocos de largura, um golpe na perna podia não "achar" o Warden. As partes são sempre conferidas (como as
- * do Ender Dragon), e todo dano nelas vai para o Warden.
+ * do Ender Dragon), e todo dano nelas vai para o chefe.
  */
-public class ParteWarden extends PartEntity<WardenCosmico> {
+public class ParteChefe extends PartEntity<ChefeCosmico> {
     private final EntityDimensions tamanho;
 
-    public ParteWarden(WardenCosmico pai, float largura, float altura) {
+    public ParteChefe(ChefeCosmico pai, float largura, float altura) {
         super(pai);
         this.tamanho = EntityDimensions.scalable(largura, altura);
         this.refreshDimensions();

@@ -53,6 +53,8 @@ public final class Aniquilacao {
     public static final ResourceKey<DamageType> AZATHOTH = chave("azathoth");
     /** Deixou de existir quando Azathoth acordou (o Fim). */
     public static final ResourceKey<DamageType> DESPERTAR = chave("despertar");
+    /** Aniquilado pelo Steve Cósmico (passa pelo criativo, pela armadura e pelas resistências). */
+    public static final ResourceKey<DamageType> COSMICA = chave("aniquilacao_cosmica");
 
     private static ResourceKey<DamageType> chave(String nome) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Onipotencia.MODID, nome));

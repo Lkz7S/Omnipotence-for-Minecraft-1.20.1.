@@ -57,6 +57,18 @@ public final class ModItems {
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.HEROBRINE, 0x0b0626, 0x8a4dff, new Item.Properties()));
     public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_WARDEN = ITEMS.register("warden_cosmico_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.WARDEN, 0x03161a, 0x2fe0d0, new Item.Properties()));
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_STEVE_COSMICO = ITEMS.register("steve_cosmico_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.STEVE_COSMICO, 0x0a1a40, 0xffd24a, new Item.Properties()));
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_GALINHA_COSMICA = ITEMS.register("galinha_cosmica_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.GALINHA_COSMICA, 0x8a6cff, 0xff6fc0, new Item.Properties()));
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_GALINHA_CORROMPIDA = ITEMS.register("galinha_corrompida_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.GALINHA_CORROMPIDA, 0x3a0408, 0xff2020, new Item.Properties()));
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_HEROBRINE_NORMAL = ITEMS.register("herobrine_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.HEROBRINE_NORMAL, 0x00a8a8, 0xffffff, new Item.Properties()));
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_STEVE_NORMAL = ITEMS.register("steve_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.STEVE_NORMAL, 0x00a8a8, 0x463aa5, new Item.Properties()));
+    /** O ovo cósmico (o que a Galinha Cósmica taca). */
+    public static final RegistryObject<Item> OVO_COSMICO = ITEMS.register("ovo_cosmico", () -> new Item(new Item.Properties()));
 
     private ModItems() {}
 }

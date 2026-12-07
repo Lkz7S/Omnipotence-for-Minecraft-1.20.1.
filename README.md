@@ -163,6 +163,12 @@ O **Yog-Sothoth** não pode ser invocado, nem apagado, nem nada (pedir isso ao I
   - **Nível 5 em diante:** a dor cai pela metade a cada visita (6,25%, 3,125%...) e **nenhum dano vindo do código de outro mod** te toca.
   - O nível fica guardado no jogador para sempre e aparece no fim da conversa. A onipotência em si não muda: os níveis só se somam a ela.
 
+### 🌌 Os Cósmicos (regras de todos)
+- **Hostis com tudo:** caçam jogadores **e mobs** (animais, monstros, aldeões...) para matar; só não atacam os outros cósmicos nem os servos deles.
+- **O dano de cada ataque é a própria vida do chefe** (87 octilhões o Herobrine, 55 o Warden, 585 o Steve, 1 a Galinha): finito, mas mata qualquer coisa normal de uma vez. O Onipotente continua imortal.
+- **Buraco negro (todos):** cada um cria um buraco negro com disco de acreção que puxa tudo por **10 segundos**, corrói quem chega no centro (com o dano finito do chefe) e colapsa no fim.
+- **Invocações:** o Warden Cósmico chama **Wardens normais** (saem do chão já com raiva do alvo), o Herobrine Cósmico invoca o **Herobrine normal** (o Steve de olhos brancos acesos, rápido, que some e aparece atrás de você) e o Steve Cósmico invoca **dois Steves do tamanho de um jogador a cada dois minutos**. Os servos não atacam os cósmicos.
+
 ### ✦ Herobrine Cósmico (chefe de 87 octilhões de vida)
 "invocar o herobrine cósmico" (ou "2 herobrines cósmicos", ou o **ovo** no inventário criativo, ou `/summon onipotencia:herobrine_cosmico`) abre um portal na sua frente e ele sai flutuando: o dobro do tamanho de um jogador, sempre aceso, com poeira de estrelas e um anel girando na cintura.
 - **A skin é a da imagem, em alta e em 3D:** a skin tem 512×512 (8× a normal), com a frente e as costas tiradas direto da imagem (a galáxia no peito, os olhos acesos, as estrelas, os punhos claros), e **cada pixel é um cubinho saltado** (como as camadas 3D das skins): o que brilha mais (estrelas, galáxia) salta mais e brilha por cima.
@@ -179,8 +185,18 @@ O **Yog-Sothoth** não pode ser invocado, nem apagado, nem nada (pedir isso ao I
 - **E os novos:** ◉ **Pisão** (a onda corre 60 blocos pelo chão e joga tudo para cima) · ◉ **Chuva de Almas** (rochas de fogo de alma caindo do céu) · ◉ **Espinhos de Sculk** (saem do chão em fila até cada jogador e um enorme embaixo dele) · ◉ **Fome do Vazio** (as costelas se abrem e um buraco negro no peito puxa tudo num raio de 90 blocos, depois explode) · ◉ **Agarrar** (pega você na mão, aperta e arremessa longe) · e, da metade da vida para baixo, **o coração bate**: cada batida escurece o mundo e uma onda fere em volta.
 - Ao morrer, cai e deixa 16 estrelas do Nether, fragmentos de eco e catalisadores de sculk. "matar o warden cósmico" o manda de volta ao vazio.
 
+### ⚡ Steve Cósmico (chefe de 585 octilhões de vida, 50 blocos de altura)
+"invocar o steve cósmico" (ou o **ovo**, ou `/summon onipotencia:steve_cosmico`): um raio cai e ele se ergue, o Steve com **50 blocos de altura**, feito de espaço (a pele do Steve virada em cosmos na hora: camisa de nebulosa ciano, calça índigo, estrelas, olhos acesos) e **em 3D** (cada pixel um cubinho).
+- **585 octilhões de vida** e o dano de cada golpe é essa vida inteira. **O golpe dele passa até pelo modo criativo** (mata no criativo sem precisar de /kill), e ele **resiste ao /kill**.
+- ⚡ **Soco** · ⚡ **Investida** (três avanços seguidos, rapidíssimos, atropelando tudo) · ⚡ **Chuva de Raios** (dezenas de raios caindo em quem estiver em volta, sem pôr fogo no mundo) · ⚡ **Feixes de Luz** (dos olhos; dos olhos e das mãos nas fases finais) · ⚡ **Explosões Cósmicas** (estrelas que nascem no ar e explodem em cascas de luz) · ⚡ **Buraco Negro** · ⚡ **Invocar Steves** (dois a cada dois minutos).
+
+### 🥚 Galinha Cósmica (chefe de 1 octilhão de vida)
+"invocar a galinha cósmica" (ou "2 galinhas cósmicas", ou o **ovo**): uma galinha de uns 4 blocos feita de nebulosa e estrelas, com a crista magenta e o bico dourado acesos.
+- **Taca ovos cósmicos:** se o ovo **acerta**, o dano é a vida dela inteira (1 octilhão); se **erra** (cai no chão), nasce ali uma **Galinha Corrompida** (vermelho-escuro e preto, olhos vermelhos acesos, 60 de vida) que sai **bicando o jogador**.
+- 🥚 **Bicada** · 🥚 **Ovos Cósmicos** (rajadas de três; mais nas fases finais) · 🥚 **Chuva de Ovos** (ovos jogados para o alto caindo em volta do alvo) · 🥚 **Ovo-Buraco-Negro** (vira um buraco negro de 10 s onde cair).
+
 ### 📊 Barras de vida dos chefes
-As barras do Herobrine Cósmico e do Warden Cósmico são desenhadas do nosso jeito (a barra normal some só para eles): raios de luz girando atrás, o nome em negrito com as cores correndo letra por letra, a barra larga com moldura, degradê, estrelas e um brilho que passa, o **rastro branco do dano** (o pedaço que acabou de ser tirado some devagar), a vida exata em cima ("86,99 octilhões / 87,00 octilhões") e a fase embaixo. A do Warden pulsa no ritmo do coração dele.
+As barras do Herobrine Cósmico, do Warden Cósmico, do Steve Cósmico e da Galinha Cósmica são desenhadas do nosso jeito (a barra normal some só para eles): raios de luz girando atrás, o nome em negrito com as cores correndo letra por letra, a barra larga com moldura, degradê, estrelas e um brilho que passa, o **rastro branco do dano** (o pedaço que acabou de ser tirado some devagar), a vida exata em cima ("86,99 octilhões / 87,00 octilhões") e a fase embaixo. A do Herobrine é violeta e azul, a do Warden ciano (pulsando no ritmo do coração), a do Steve azul e dourada, e a da Galinha rosa e violeta.
 
 ### 🌌 Manipulação de dimensões
 - **Viajar:** "vazio" (Vazio Absoluto), "reino celestial" (ilhas flutuantes), além de nether, end e mundo normal.
@@ -491,7 +507,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.30.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.31.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.

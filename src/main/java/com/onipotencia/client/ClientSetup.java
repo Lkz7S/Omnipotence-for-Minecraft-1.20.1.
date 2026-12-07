@@ -178,6 +178,12 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.HEROBRINE.get(), HerobrineCosmicoRenderer::new);
         event.registerEntityRenderer(ModEntities.WARDEN.get(), WardenCosmicoRenderer::new);
         event.registerEntityRenderer(ModEntities.EFEITO_COSMICO.get(), EfeitoCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.STEVE_COSMICO.get(), SteveCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.GALINHA_COSMICA.get(), GalinhasRenderer.Cosmica::new);
+        event.registerEntityRenderer(ModEntities.GALINHA_CORROMPIDA.get(), GalinhasRenderer.Corrompida::new);
+        event.registerEntityRenderer(ModEntities.OVO_COSMICO.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.HEROBRINE_NORMAL.get(), ServoHumanoRenderer::new);
+        event.registerEntityRenderer(ModEntities.STEVE_NORMAL.get(), ServoHumanoRenderer::new);
     }
 
     /** O portal é tingido com a cor escolhida (a textura é cinza). */

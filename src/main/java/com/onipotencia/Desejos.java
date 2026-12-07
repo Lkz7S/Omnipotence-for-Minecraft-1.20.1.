@@ -1126,6 +1126,10 @@ public final class Desejos {
                 "entidade cosmica", "entidades cosmicas", "cosmic entity", "cosmic entities", "entidad cosmica");
         prioridade(def("warden_cosmico", true, WardenCosmicoComando::comando),
                 "warden cosmico", "wardens cosmicos", "cosmic warden", "cosmic wardens");
+        prioridade(def("steve_cosmico", true, ChefeComando::steve),
+                "steve cosmico", "steves cosmicos", "cosmic steve", "cosmic steves");
+        prioridade(def("galinha_cosmica", true, ChefeComando::galinha),
+                "galinha cosmica", "galinhas cosmicas", "cosmic chicken", "cosmic chickens", "gallina cosmica", "gallinas cosmicas");
         // raio X antes de "raio" (o raio que cai do céu)
         prioridade(def("xray", true, RaioX::comando),
                 "xray", "x-ray", "raio-x", "raiox", "raio x", "raios x", "x ray", "rayos x", "rayo x", "rayos-x", "visao de raio x",
@@ -2541,7 +2545,7 @@ public final class Desejos {
     private static final String[] TOPICOS_AJUDA = {
             "poderes", "numeros", "corpo", "efeitos", "itens", "mao", "criaturas", "matar", "alma", "existencia",
             "elementos", "tempo", "mundo", "regras", "destruicao", "viagem", "dimensoes", "quarta", "comportamento", "clones",
-            "controle", "golpe", "niveis", "velocidades", "telecinese", "transcendencia", "transmutacao", "leis", "planos", "hiperespaco", "axiomas", "observatorio", "azathoth", "filho", "herobrine", "warden_cosmico", "visao_raiox", "metamorfose", "portais", "estruturas", "catastrofes", "espaco", "fim", "comandos", "varios", "outros"};
+            "controle", "golpe", "niveis", "velocidades", "telecinese", "transcendencia", "transmutacao", "leis", "planos", "hiperespaco", "axiomas", "observatorio", "azathoth", "filho", "herobrine", "warden_cosmico", "steve_cosmico", "galinha_cosmica", "visao_raiox", "metamorfose", "portais", "estruturas", "catastrofes", "espaco", "fim", "comandos", "varios", "outros"};
 
     private static void ajuda(ServerPlayer p, Pedido d) {
         responder(p, Component.translatable("onipotencia.ajuda.titulo").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));

@@ -85,7 +85,7 @@ public class ModeloWardenCosmico extends HierarchicalModel<WardenCosmico> {
                 bracoD.zRot = 0.5F * sobe;
                 bracoE.zRot = -0.5F * sobe;
             }
-            case WardenCosmico.ALMAS -> {
+            case WardenCosmico.ALMAS, WardenCosmico.BURACO -> {
                 float sobe = Mth.clamp(f * 5, 0, 1) * Mth.clamp((1 - f) * 6, 0, 1);
                 bracoD.xRot = -2.8F * sobe;
                 bracoE.xRot = -2.8F * sobe;

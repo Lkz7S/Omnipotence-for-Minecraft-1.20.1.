@@ -42,12 +42,15 @@ final class Voxels3D {
         for (int i = 0; i < cs.length; i++) partes[i] = construir(cs[i], relevo);
     }
 
-    private static Voxels3D cache;
-    private static boolean tentou;
+    private static final java.util.Map<ResourceLocation, Voxels3D> CACHE = new java.util.HashMap<>();
+
+    /** A partir de um mapa de relevo pronto (64x64, 0..255). */
+    static Voxels3D de(int[][] relevo) {
+        return new Voxels3D(relevo);
+    }
 
     static Voxels3D obter(ResourceLocation relevo) {
-        if (cache != null || tentou) return cache;
-        tentou = true;
+        if (CACHE.containsKey(relevo)) return CACHE.get(relevo);
         int[][] r = new int[64][64];
         try (InputStream in = Minecraft.getInstance().getResourceManager().open(relevo)) {
             NativeImage img = NativeImage.read(in);
@@ -60,8 +63,9 @@ final class Voxels3D {
         } catch (Exception ex) {
             for (int[] l : r) java.util.Arrays.fill(l, 120);
         }
-        cache = new Voxels3D(r);
-        return cache;
+        Voxels3D v = new Voxels3D(r);
+        CACHE.put(relevo, v);
+        return v;
     }
 
     // =====================================================================

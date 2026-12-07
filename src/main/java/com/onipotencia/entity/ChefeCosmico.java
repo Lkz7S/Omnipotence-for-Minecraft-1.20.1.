@@ -198,26 +198,151 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
     // Quem pode ser atingido
     // =====================================================================
 
-    protected boolean atingivel(LivingEntity e) {
-        if (e == this || !e.isAlive() || e instanceof ChefeCosmico || e instanceof ArmorStand) return false;
-        return !(e instanceof Player p) || (!p.isCreative() && !p.isSpectator());
+    /** Marca dos servos que não são nossos (os Wardens do jogo que o Warden Cósmico chama). */
+    public static final String MARCA_ALIADO = "onipotencia_aliado_cosmico";
+
+    /** Do lado dos cósmicos: os próprios chefes, os servos deles e os Wardens que eles chamaram. */
+    public static boolean aliado(net.minecraft.world.entity.Entity e) {
+        if (e instanceof ParteChefe p) e = p.getParent();
+        return e instanceof ChefeCosmico || e instanceof AliadoCosmico || e.getPersistentData().getBoolean(MARCA_ALIADO);
     }
 
+    /** O Steve Cósmico também pega quem está no criativo. */
+    protected boolean pegaCriativo() {
+        return false;
+    }
+
+    /** Pode ser atingido: todos os vivos (jogadores e mobs), menos os aliados cósmicos e quem só observa. */
+    protected boolean atingivel(LivingEntity e) {
+        if (e == this || !e.isAlive() || aliado(e) || e instanceof ArmorStand) return false;
+        if (e instanceof Player p) return !p.isSpectator() && (pegaCriativo() || !p.isCreative());
+        return true;
+    }
+
+    /** O alvo mais perto: jogador ou mob (os cósmicos caçam tudo; jogadores contam como se estivessem mais perto). */
     protected LivingEntity procurar(double raio) {
         LivingEntity melhor = null;
         double md = Double.MAX_VALUE;
-        for (Player p : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(raio), this::atingivel)) {
-            double d = p.distanceToSqr(this);
+        for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(raio), this::atingivel)) {
+            double d = e.distanceToSqr(this) * (e instanceof Player ? 0.5 : 1.0);
             if (d < md) {
                 md = d;
-                melhor = p;
+                melhor = e;
             }
         }
         return melhor;
     }
 
+    /** O dano de cada ataque é a própria vida do chefe (finito: 87 octilhões, 55 octilhões...). */
     protected float forca() {
-        return (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (vida == null) return (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        return (float) Math.min(Float.MAX_VALUE, Math.max(1.0, vida.doubleValue()));
+    }
+
+    /** O dano dos poderes cósmicos (o do Steve passa até pelo criativo). */
+    protected DamageSource fonteCosmica() {
+        return magia();
+    }
+
+    // =====================================================================
+    // Servos (o que os cósmicos invocam)
+    // =====================================================================
+
+    protected final List<java.util.UUID> servos = new ArrayList<>();
+
+    protected int servosVivos(ServerLevel n) {
+        servos.removeIf(u -> !(n.getEntity(u) instanceof LivingEntity v) || !v.isAlive());
+        return servos.size();
+    }
+
+    protected void novoServo(net.minecraft.world.entity.Mob m, LivingEntity alvo) {
+        m.getPersistentData().putBoolean(MARCA_ALIADO, true);
+        m.setPersistenceRequired();
+        if (alvo != null) m.setTarget(alvo);
+        servos.add(m.getUUID());
+    }
+
+    // =====================================================================
+    // O buraco negro (todos os cósmicos): dano finito (a vida do chefe) e dura 10 segundos
+    // =====================================================================
+
+    protected void buracoNegro(ServerLevel n, Vec3 c, float raio) {
+        efeitos.add(new BuracoNegroCosmico(n, c, raio, 200, raio * 12.0));
+    }
+
+    protected final class BuracoNegroCosmico implements Efeito {
+        private final Vec3 c;
+        private final float raio;
+        private final int vida;
+        private final double puxa;
+        private final EfeitoCosmico ver;
+        private int idade;
+
+        BuracoNegroCosmico(ServerLevel n, Vec3 c, float raio, int vida, double puxa) {
+            this.c = c;
+            this.raio = raio;
+            this.vida = vida;
+            this.puxa = puxa;
+            this.ver = visual(n, EfeitoCosmico.BURACO_NEGRO, c, raio, 0);
+            if (ver != null) ver.forca(0.0F);
+            somEm(n, c, net.minecraft.sounds.SoundEvents.BEACON_DEACTIVATE, 6.0F, 0.4F);
+        }
+
+        @Override
+        public boolean tick(ServerLevel n) {
+            idade++;
+            if (ver != null) ver.forca(Math.min(1.0F, Math.min(idade / 25.0F, (vida - idade) / 15.0F)));
+            for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(puxa), ChefeCosmico.this::atingivel)) {
+                Vec3 d = c.subtract(e.position().add(0, e.getBbHeight() * 0.5, 0));
+                double dist = d.length();
+                if (dist > puxa || dist < 1.0E-3) continue;
+                e.setDeltaMovement(e.getDeltaMovement().scale(0.88).add(d.scale((0.08 + 0.3 * (1.0 - dist / puxa)) / dist)));
+                e.hurtMarked = true;
+                e.fallDistance = 0;
+                if (dist < raio * 1.7 && idade % 10 == 0) {
+                    e.hurt(fonteCosmica(), forca());
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 60, 2));
+                }
+            }
+            if (idade % 20 == 1) somEm(n, c, net.minecraft.sounds.SoundEvents.PORTAL_AMBIENT, 5.0F, 0.5F);
+            if (idade < vida) return true;
+            part(n, net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 2, 1, 1, 1, 0);
+            somEm(n, c, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 8.0F, 0.5F);
+            somEm(n, c, net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 8.0F, 0.7F);
+            ferirEmVolta(n, c, raio * 4.0, forca(), 2.5, fonteCosmica());
+            efeitos.add(new Clarao(n, c, raio * 6.0, 1.6, 0xFFB060));
+            return false;
+        }
+
+        @Override
+        public void fim() {
+            tirar(ver);
+        }
+    }
+
+    /** Só a casca de luz crescendo (sem dano). */
+    protected final class Clarao implements Efeito {
+        private final double max, passo;
+        private final EfeitoCosmico ver;
+        private double r = 0;
+
+        Clarao(ServerLevel n, Vec3 c, double max, double passo, int cor) {
+            this.max = max;
+            this.passo = passo;
+            this.ver = visual(n, EfeitoCosmico.CASCA, c, 0.5F, cor);
+        }
+
+        @Override
+        public boolean tick(ServerLevel n) {
+            r += passo;
+            if (ver != null) ver.raio((float) r).forca((float) Math.max(0, 1 - r / max));
+            return r < max;
+        }
+
+        @Override
+        public void fim() {
+            tirar(ver);
+        }
     }
 
     // =====================================================================
@@ -292,12 +417,12 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
         e.hurtMarked = true;
     }
 
-    /** Fere quem está a até "raio" de "onde" (uma vez), com o dano caindo um pouco com a distância. */
+    /** Fere quem está a até "raio" de "onde". */
     protected void ferirEmVolta(ServerLevel n, Vec3 onde, double raio, float dano, double empurra, DamageSource fonte) {
         for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, new AABB(onde, onde).inflate(raio), this::atingivel)) {
             double d = e.position().add(0, e.getBbHeight() * 0.5, 0).distanceTo(onde);
             if (d > raio + 0.5) continue;
-            e.hurt(fonte, (float) (dano * (1.0 - 0.4 * Mth.clamp(d / raio, 0, 1))));
+            e.hurt(fonte, dano);
             if (empurra > 0) empurrar(e, onde, empurra, 0.4 + empurra * 0.15);
         }
     }
@@ -337,7 +462,7 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
     public boolean hurt(DamageSource fonte, float dano) {
         if (fonte.is(DamageTypes.IN_WALL) || fonte.is(DamageTypes.FALL) || fonte.is(DamageTypes.DROWN) || fonte.is(DamageTypes.CRAMMING)
                 || fonte.is(DamageTypes.FLY_INTO_WALL) || fonte.is(DamageTypes.SONIC_BOOM) && fonte.getEntity() == this) return false;
-        if (fonte.getEntity() == this || fonte.getEntity() instanceof ChefeCosmico) return false;
+        if (fonte.getEntity() == this || (fonte.getEntity() != null && aliado(fonte.getEntity()))) return false;
         boolean r = super.hurt(fonte, dano);
         if (r && fonte.getEntity() instanceof LivingEntity quem && atingivel(quem) && quem != this.getTarget()
                 && (this.getTarget() == null || this.random.nextInt(3) == 0)) this.setTarget(quem);

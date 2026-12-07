@@ -55,9 +55,10 @@ public class WardenCosmico extends ChefeCosmico {
     public static final BigDecimal VIDA_MAX = new BigDecimal("55e27").setScale(0, RoundingMode.UNNECESSARY);
 
     public static final int NADA = 0, EMERGIR = 1, ESMAGAR = 2, SONICO = 3, RUGIDO = 4, PISAO = 5, ALMAS = 6, ESPINHOS = 7, FOME = 8,
-            AGARRAR = 9, FAREJAR = 10;
-    public static final int[] DURACAO = {1, 134, 34, 64, 84, 40, 56, 44, 110, 70, 83};
-    public static final String[] NOMES = {"", "emergir", "esmagar", "sonico", "rugido", "pisao", "almas", "espinhos", "fome", "agarrar", "farejar"};
+            AGARRAR = 9, FAREJAR = 10, BURACO = 11, INVOCAR = 12;
+    public static final int[] DURACAO = {1, 134, 34, 64, 84, 40, 56, 44, 110, 70, 83, 36, 84};
+    public static final String[] NOMES = {"", "emergir", "esmagar", "sonico", "rugido", "pisao", "almas", "espinhos", "fome", "agarrar",
+            "farejar", "buraco", "invocar"};
 
     // as animações do Warden (no cliente)
     public final AnimationState animEmergir = new AnimationState();
@@ -67,7 +68,7 @@ public class WardenCosmico extends ChefeCosmico {
     public final AnimationState animFarejar = new AnimationState();
     private int acaoVista = -1, inicioVisto = -1;
 
-    private int espera = 60, proximaBusca = 0, ultima = NADA, batida = 60;
+    private int espera = 60, proximaBusca = 0, ultima = NADA, batida = 60, esperaInvocar = 200;
     private double andado = 0, chaoY = Double.NaN;
     private boolean pePassoDireito = false;
     private UUID agarrado;
@@ -76,17 +77,17 @@ public class WardenCosmico extends ChefeCosmico {
     private final Vec3[] dirSonico = new Vec3[3];
 
     /** Pernas, corpo, cabeça e braços (para os golpes acharem o gigante em qualquer lugar do corpo). */
-    private final ParteWarden[] partes;
+    private final ParteChefe[] partes;
 
     public WardenCosmico(EntityType<? extends WardenCosmico> tipo, Level level) {
         super(tipo, level, BossEvent.BossBarColor.BLUE);
         this.noPhysics = true;
         this.setNoGravity(true);
         float px = ESCALA / 16.0F;
-        this.partes = new ParteWarden[]{
-                new ParteWarden(this, 6 * px, 13 * px), new ParteWarden(this, 6 * px, 13 * px),
-                new ParteWarden(this, 15 * px, 21 * px), new ParteWarden(this, 14 * px, 16 * px),
-                new ParteWarden(this, 7 * px, 28 * px), new ParteWarden(this, 7 * px, 28 * px)};
+        this.partes = new ParteChefe[]{
+                new ParteChefe(this, 6 * px, 13 * px), new ParteChefe(this, 6 * px, 13 * px),
+                new ParteChefe(this, 15 * px, 21 * px), new ParteChefe(this, 14 * px, 16 * px),
+                new ParteChefe(this, 7 * px, 28 * px), new ParteChefe(this, 7 * px, 28 * px)};
         this.setId(ENTITY_COUNTER.getAndAdd(this.partes.length + 1) + 1);
         posicionarPartes();
     }
@@ -116,7 +117,7 @@ public class WardenCosmico extends ChefeCosmico {
         double[][] onde = {
                 {-5.9 * px, 0}, {5.9 * px, 0}, {0, 13 * px}, {0, 34 * px}, {-13 * px, 6 * px}, {13 * px, 6 * px}};
         for (int i = 0; i < partes.length; i++) {
-            ParteWarden p = partes[i];
+            ParteChefe p = partes[i];
             double x = getX() - lx * onde[i][0], z = getZ() - lz * onde[i][0];
             p.xo = p.getX();
             p.yo = p.getY();
@@ -237,7 +238,7 @@ public class WardenCosmico extends ChefeCosmico {
             case EMERGIR -> animEmergir.start(ini);
             case ESMAGAR, ESPINHOS -> animAtaque.start(ini);
             case SONICO -> animSonico.start(ini);
-            case RUGIDO -> animRugido.start(ini);
+            case RUGIDO, INVOCAR -> animRugido.start(ini);
             case FAREJAR -> animFarejar.start(ini);
             default -> {
             }
@@ -288,6 +289,7 @@ public class WardenCosmico extends ChefeCosmico {
         andar(nivel, alvo, a);
 
         if (espera > 0) espera--;
+        if (esperaInvocar > 0) esperaInvocar--;
         if (a == NADA) {
             if (alvo != null) escolher(nivel, alvo);
             else if (this.tickCount % 240 == 0) {
@@ -380,7 +382,7 @@ public class WardenCosmico extends ChefeCosmico {
         somEm(n, pe, SoundEvents.WARDEN_STEP, 10.0F, 0.3F);
         somEm(n, pe, SoundEvents.GENERIC_EXPLODE, 4.0F, 0.3F);
         poeiraDoChao(n, pe, 8.0, 120);
-        efeitos.add(new Onda(n, pe.add(0, 0.3, 0), 14.0, 1.4, forca() * 0.15F, 0x40E0E0, 0.3, true));
+        efeitos.add(new Onda(n, pe.add(0, 0.3, 0), 14.0, 1.4, forca(), 0x40E0E0, 0.3, true));
     }
 
     private void poeiraDoChao(ServerLevel n, Vec3 p, double r, int qt) {
@@ -398,6 +400,11 @@ public class WardenCosmico extends ChefeCosmico {
                 : new int[]{SONICO, ALMAS, ESPINHOS, RUGIDO, FOME, SONICO};
         int escolha = op[this.random.nextInt(op.length)];
         if (escolha == ultima) escolha = op[this.random.nextInt(op.length)];
+        if (this.random.nextInt(5) == 0) escolha = BURACO;
+        if (esperaInvocar <= 0 && servosVivos(n) < 4) {
+            escolha = INVOCAR;
+            esperaInvocar = 800;
+        }
         ultima = escolha;
         comecar(escolha);
         espera = DURACAO[escolha] + (f == 1 ? 20 + this.random.nextInt(20) : f == 2 ? 10 + this.random.nextInt(15) : 4 + this.random.nextInt(8));
@@ -430,7 +437,7 @@ public class WardenCosmico extends ChefeCosmico {
                     somEm(n, pe, SoundEvents.WARDEN_ATTACK_IMPACT, 20.0F, 0.3F);
                     somEm(n, pe, SoundEvents.GENERIC_EXPLODE, 15.0F, 0.3F);
                     poeiraDoChao(n, pe, 20.0, 400);
-                    efeitos.add(new Onda(n, pe.add(0, 0.3, 0), 60.0, 2.2, forca() * 0.9F, 0x30FFE0, 0.3, true));
+                    efeitos.add(new Onda(n, pe.add(0, 0.3, 0), 60.0, 2.2, forca(), 0x30FFE0, 0.3, true));
                     efeitos.add(new Onda(n, pe.add(0, 0.3, 0), 40.0, 1.5, 0, 0x8060FF, 0.3, true));
                 }
             }
@@ -447,6 +454,33 @@ public class WardenCosmico extends ChefeCosmico {
             case ESPINHOS -> espinhos(n, t, alvo);
             case FOME -> fomeDoVazio(n, t);
             case AGARRAR -> agarrar(n, t, alvo);
+            case BURACO -> {
+                if (t == 0) som(SoundEvents.WARDEN_SONIC_CHARGE, 15.0F, 0.3F);
+                if (t == 20) {
+                    Vec3 base = alvo != null ? alvo.position() : this.position().add(frente().scale(60));
+                    Vec3 meio = this.position().add(base.subtract(this.position()).scale(0.75));
+                    buracoNegro(n, new Vec3(meio.x, Math.max(base.y, meio.y) + 12, meio.z), 6.0F);
+                }
+            }
+            case INVOCAR -> {
+                if (t == 8) som(SoundEvents.WARDEN_ROAR, 25.0F, 0.5F);
+                if (t == 30) {
+                    int qtd = 2 + (fase() >= 2 ? 1 : 0);
+                    Vec3 base = alvo != null ? alvo.position() : this.position().add(frente().scale(40));
+                    for (int i = 0; i < qtd; i++) {
+                        double ang = this.random.nextDouble() * Math.PI * 2;
+                        Vec3 o = noChao(n, base.add(Math.cos(ang) * 10, 0, Math.sin(ang) * 10));
+                        net.minecraft.world.entity.monster.warden.Warden w = EntityType.WARDEN.create(n);
+                        if (w == null) continue;
+                        w.moveTo(o.x, o.y, o.z, this.random.nextFloat() * 360, 0);
+                        w.finalizeSpawn(n, n.getCurrentDifficultyAt(w.blockPosition()), net.minecraft.world.entity.MobSpawnType.TRIGGERED, null, null);
+                        novoServo(w, null);
+                        n.addFreshEntity(w);
+                        if (alvo != null) w.increaseAngerAt(alvo, 150, false);
+                        poeiraDoChao(n, o, 4.0, 80);
+                    }
+                }
+            }
             default -> {
             }
         }
@@ -470,8 +504,8 @@ public class WardenCosmico extends ChefeCosmico {
         somEm(n, p, SoundEvents.GENERIC_EXPLODE, 15.0F, 0.4F);
         part(n, ParticleTypes.EXPLOSION_EMITTER, p.x, p.y + 1, p.z, 4, 6, 1, 6, 0);
         poeiraDoChao(n, p, 18.0, 400);
-        ferirEmVolta(n, p.add(0, 2, 0), 16.0, forca() * 1.2F, 3.0, this.damageSources().mobAttack(this));
-        ferirEmVolta(n, p.add(0, 2, 0), 16.0, forca() * 0.3F, 0, magia());
+        ferirEmVolta(n, p.add(0, 2, 0), 16.0, forca(), 3.0, this.damageSources().mobAttack(this));
+        ferirEmVolta(n, p.add(0, 2, 0), 16.0, forca(), 0, magia());
         efeitos.add(new Onda(n, p.add(0, 0.3, 0), 30.0, 2.0, 0, 0x30FFE0, 0.3, true));
     }
 
@@ -508,7 +542,7 @@ public class WardenCosmico extends ChefeCosmico {
                 AABB caixa = new AABB(o, fim).inflate(7.0);
                 for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, caixa, this::atingivel)) {
                     if (e.getBoundingBox().inflate(6.0).clip(o, fim).isEmpty()) continue;
-                    e.hurt(this.damageSources().sonicBoom(this), forca() * 1.5F);
+                    e.hurt(this.damageSources().sonicBoom(this), forca());
                     e.setDeltaMovement(e.getDeltaMovement().add(d.x * 4.0, 1.0 + d.y * 2, d.z * 4.0));
                     e.hurtMarked = true;
                 }
@@ -539,7 +573,7 @@ public class WardenCosmico extends ChefeCosmico {
         }
         if (t >= 16 && t <= 56 && t % 10 == 6) {
             Vec3 b = boca();
-            efeitos.add(new Onda(n, b, 70.0, 2.6, forca() * 0.3F, 0x60FFF0, b.y - this.getY(), false));
+            efeitos.add(new Onda(n, b, 70.0, 2.6, forca(), 0x60FFF0, b.y - this.getY(), false));
             for (int i = 0; i < 6; i++) {
                 Vec3 q = b.add(frente().scale(10 + this.random.nextDouble() * 40)).add((this.random.nextDouble() - 0.5) * 30, -this.random.nextDouble() * 40, (this.random.nextDouble() - 0.5) * 30);
                 part(n, ParticleTypes.SONIC_BOOM, q.x, q.y, q.z, 1, 0, 0, 0, 0);
@@ -560,9 +594,9 @@ public class WardenCosmico extends ChefeCosmico {
             int qtd = (int) Math.min(12, comp / 7);
             for (int i = 1; i <= qtd; i++) {
                 Vec3 q = noChao(n, maos.add(d.scale(i / (double) (qtd + 1))));
-                efeitos.add(new Espinho(n, q, i * 2, 2.2F + this.random.nextFloat(), 9.0F + this.random.nextFloat() * 5, forca() * 0.6F));
+                efeitos.add(new Espinho(n, q, i * 2, 2.2F + this.random.nextFloat(), 9.0F + this.random.nextFloat() * 5, forca()));
             }
-            efeitos.add(new Espinho(n, alvoP, qtd * 2 + 2, 4.0F, 22.0F, forca() * 1.0F));
+            efeitos.add(new Espinho(n, alvoP, qtd * 2 + 2, 4.0F, 22.0F, forca()));
         }
     }
 
@@ -584,7 +618,7 @@ public class WardenCosmico extends ChefeCosmico {
                 e.hurtMarked = true;
                 e.fallDistance = 0;
                 if (dist < 10 && t % 5 == 0) {
-                    e.hurt(magia(), forca() * 0.5F);
+                    e.hurt(magia(), forca());
                     e.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 2));
                     e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
                 }
@@ -623,7 +657,7 @@ public class WardenCosmico extends ChefeCosmico {
             vivo.hurtMarked = true;
             vivo.fallDistance = 0;
             if (t % 10 == 2) {
-                vivo.hurt(this.damageSources().mobAttack(this), forca() * 0.3F);
+                vivo.hurt(this.damageSources().mobAttack(this), forca());
                 part(n, ParticleTypes.SCULK_SOUL, mao.x, mao.y, mao.z, 10, 1, 1, 1, 0.05);
             }
             return;
@@ -632,7 +666,7 @@ public class WardenCosmico extends ChefeCosmico {
             Vec3 f = frente();
             vivo.setDeltaMovement(f.x * 5.0, 1.8, f.z * 5.0);
             vivo.hurtMarked = true;
-            vivo.hurt(this.damageSources().mobAttack(this), forca() * 0.6F);
+            vivo.hurt(this.damageSources().mobAttack(this), forca());
             som(SoundEvents.WARDEN_ROAR, 15.0F, 0.6F);
             agarrado = null;
         }
@@ -644,7 +678,7 @@ public class WardenCosmico extends ChefeCosmico {
         for (Player p : n.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(160.0), this::atingivel)) {
             p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0));
         }
-        efeitos.add(new Onda(n, c, 50.0, 2.5, forca() * 0.15F, 0x2090A0, c.y - this.getY(), false));
+        efeitos.add(new Onda(n, c, 50.0, 2.5, forca(), 0x2090A0, c.y - this.getY(), false));
     }
 
     // =====================================================================
@@ -678,7 +712,7 @@ public class WardenCosmico extends ChefeCosmico {
             if (ver != null) ver.mover(pos).dir(vel);
             if (!bateu && idade < 120) return true;
             n.explode(WardenCosmico.this, pos.x, pos.y + 0.3, pos.z, 4.5F, false, Level.ExplosionInteraction.NONE);
-            ferirEmVolta(n, pos, 6.0, forca() * 0.6F, 1.0, explosao());
+            ferirEmVolta(n, pos, 6.0, forca(), 1.0, explosao());
             efeitos.add(new Onda(n, pos.add(0, 0.3, 0), 9.0, 1.0, 0, 0x40E0FF, 0.2, false));
             part(n, ParticleTypes.SCULK_SOUL, pos.x, pos.y + 0.5, pos.z, 20, 1.0, 0.5, 1.0, 0.05);
             part(n, ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y + 0.5, pos.z, 30, 1.0, 0.5, 1.0, 0.1);

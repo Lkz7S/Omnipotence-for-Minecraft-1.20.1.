@@ -48,12 +48,12 @@ public class HerobrineCosmico extends ChefeCosmico {
     public static final BigDecimal VIDA_MAX = new BigDecimal("87e27").setScale(0, RoundingMode.UNNECESSARY);
 
     public static final int NADA = 0, GOLPE = 1, METEOROS = 2, SINGULARIDADE = 3, SUPERNOVA = 4, CONSTELACAO = 5, QUASAR = 6,
-            GRAVIDADE = 7, MINHOCA = 8, NEBULOSA = 9, BIG_BANG = 10;
-    public static final int[] DURACAO = {1, 10, 40, 30, 50, 40, 46, 50, 18, 20, 110};
+            GRAVIDADE = 7, MINHOCA = 8, NEBULOSA = 9, BIG_BANG = 10, INVOCAR = 11;
+    public static final int[] DURACAO = {1, 10, 40, 30, 50, 40, 46, 50, 18, 20, 110, 24};
     public static final String[] NOMES = {"", "golpe", "meteoros", "singularidade", "supernova", "constelacao", "quasar",
-            "gravidade", "minhoca", "nebulosa", "big_bang"};
+            "gravidade", "minhoca", "nebulosa", "big_bang", "invocar"};
 
-    private int espera = 40, esperaGolpe = 0, esperaBigBang = 200, proximaBusca = 0, ultima = NADA, repetir = 0;
+    private int espera = 40, esperaGolpe = 0, esperaBigBang = 200, esperaInvocar = 100, proximaBusca = 0, ultima = NADA, repetir = 0;
     private Vec3 ancora, destinoMinhoca;
     private double angOrbita;
     private final double[] yawQuasar = new double[2];
@@ -173,6 +173,7 @@ public class HerobrineCosmico extends ChefeCosmico {
         if (esperaGolpe > 0) esperaGolpe--;
         if (espera > 0) espera--;
         if (esperaBigBang > 0) esperaBigBang--;
+        if (esperaInvocar > 0) esperaInvocar--;
         if (alvo != null && a == NADA) escolher(nivel, alvo);
         if (this.tickCount % 120 == 0) som(SoundEvents.BEACON_AMBIENT, 3.0F, 0.5F);
     }
@@ -252,6 +253,10 @@ public class HerobrineCosmico extends ChefeCosmico {
             escolha = BIG_BANG;
             esperaBigBang = f >= 3 ? 260 : 420;
             repetir = 0;
+        } else if (esperaInvocar <= 0 && servosVivos(n) < 3) {
+            escolha = INVOCAR;
+            esperaInvocar = 600;
+            repetir = 0;
         } else {
             int[] op = d > 30 ? new int[]{MINHOCA, METEOROS, QUASAR, MINHOCA, CONSTELACAO}
                     : new int[]{METEOROS, SINGULARIDADE, SUPERNOVA, CONSTELACAO, QUASAR, GRAVIDADE, MINHOCA, NEBULOSA, METEOROS, QUASAR};
@@ -285,8 +290,8 @@ public class HerobrineCosmico extends ChefeCosmico {
         switch (a) {
             case GOLPE -> {
                 if (t == 5 && alvo != null && alvo.distanceTo(this) < 7.5) {
-                    alvo.hurt(this.damageSources().mobAttack(this), forca() * 1.2F);
-                    alvo.hurt(magia(), forca() * 0.3F);
+                    alvo.hurt(this.damageSources().mobAttack(this), forca());
+                    alvo.hurt(magia(), forca());
                     empurrar(alvo, this.position(), 3.0, 0.7);
                     Vec3 q = alvo.position().add(0, 1, 0);
                     efeitos.add(new Onda(n, q, 5.0, 0.9, 0, 0xD0A0FF, 0));
@@ -308,7 +313,7 @@ public class HerobrineCosmico extends ChefeCosmico {
                     som(SoundEvents.BEACON_DEACTIVATE, 5.0F, 0.5F);
                     som(SoundEvents.PORTAL_TRIGGER, 4.0F, 0.6F);
                 }
-                if (t == 8) efeitos.add(new Singularidade(n, p.add(0, 2.0, 0), 110));
+                if (t == 8) buracoNegro(n, p.add(0, 2.0, 0), 2.4F);
             }
             case SUPERNOVA -> supernova(n, t);
             case CONSTELACAO -> {
@@ -328,6 +333,29 @@ public class HerobrineCosmico extends ChefeCosmico {
                 if (t == 4) efeitos.add(new Nebulosa(n, p.add(0, 1.5, 0), 11.0F, 140));
             }
             case BIG_BANG -> bigBang(n, t);
+            case INVOCAR -> {
+                if (t == 0) som(SoundEvents.EVOKER_PREPARE_SUMMON, 5.0F, 0.5F);
+                if (t == 14) {
+                    int qtd = fase() >= 2 ? 2 : 1;
+                    for (int i = 0; i < qtd; i++) {
+                        ServoHumano h = com.onipotencia.ModEntities.HEROBRINE_NORMAL.get().create(n);
+                        if (h == null) continue;
+                        Vec3 o = p.add((this.random.nextDouble() - 0.5) * 8, 0, (this.random.nextDouble() - 0.5) * 8);
+                        int y = n.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(o.x), Mth.floor(o.z));
+                        h.moveTo(o.x, y, o.z, this.random.nextFloat() * 360, 0);
+                        novoServo(h, alvo);
+                        n.addFreshEntity(h);
+                        net.minecraft.world.entity.LightningBolt raio = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(n);
+                        if (raio != null) {
+                            raio.moveTo(o.x, y, o.z);
+                            raio.setVisualOnly(true);
+                            n.addFreshEntity(raio);
+                        }
+                        part(n, ParticleTypes.LARGE_SMOKE, o.x, y + 1, o.z, 40, 0.4, 1.0, 0.4, 0.02);
+                    }
+                    som(SoundEvents.EVOKER_CAST_SPELL, 5.0F, 0.5F);
+                }
+            }
             default -> {
             }
         }
@@ -384,7 +412,7 @@ public class HerobrineCosmico extends ChefeCosmico {
         for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(32.0), this::atingivel)) {
             e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0));
         }
-        efeitos.add(new Onda(n, c, 32.0, 2.0, forca() * 2.5F, 0xFFFFFF, c.y - this.getY() + 0.1));
+        efeitos.add(new Onda(n, c, 32.0, 2.0, forca(), 0xFFFFFF, c.y - this.getY() + 0.1));
         efeitos.add(new Onda(n, c, 26.0, 1.5, 0, 0xFF7040, c.y - this.getY() + 0.1));
     }
 
@@ -436,7 +464,7 @@ public class HerobrineCosmico extends ChefeCosmico {
             AABB caixa = new AABB(mao, fim).inflate(2.0);
             for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, caixa, this::atingivel)) {
                 if (e.getBoundingBox().inflate(0.9).clip(mao, fim).isEmpty()) continue;
-                e.hurt(magia(), forca() * 0.6F);
+                e.hurt(magia(), forca());
                 e.setSecondsOnFire(5);
             }
         }
@@ -513,8 +541,8 @@ public class HerobrineCosmico extends ChefeCosmico {
             if (portalB != null) portalB.forca(f);
         }
         if (t != 9 || alvo == null || alvo.distanceTo(this) > 7.5) return;
-        alvo.hurt(this.damageSources().mobAttack(this), forca() * 1.5F);
-        alvo.hurt(magia(), forca() * 0.4F);
+        alvo.hurt(this.damageSources().mobAttack(this), forca());
+        alvo.hurt(magia(), forca());
         alvo.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
         empurrar(alvo, this.position(), 2.2, 0.6);
         somEm(n, alvo.position(), SoundEvents.PLAYER_ATTACK_CRIT, 3.0F, 0.6F);
@@ -554,7 +582,7 @@ public class HerobrineCosmico extends ChefeCosmico {
         som(SoundEvents.GENERIC_EXPLODE, 12.0F, 0.3F);
         som(SoundEvents.LIGHTNING_BOLT_THUNDER, 12.0F, 0.4F);
         som(SoundEvents.WITHER_SPAWN, 8.0F, 0.6F);
-        efeitos.add(new Onda(n, c, 70.0, 2.4, forca() * 4.0F, 0xFFFFFF, c.y - this.getY() + 0.1));
+        efeitos.add(new Onda(n, c, 70.0, 2.4, forca(), 0xFFFFFF, c.y - this.getY() + 0.1));
         efeitos.add(new Onda(n, c, 55.0, 1.8, 0, 0xB070FF, c.y - this.getY() + 0.1));
         efeitos.add(new Nebulosa(n, c, 26.0F, 120, false));
     }
@@ -590,55 +618,10 @@ public class HerobrineCosmico extends ChefeCosmico {
             if (ver != null) ver.mover(pos).dir(vel);
             if (!bateu && idade < 100) return true;
             n.explode(HerobrineCosmico.this, pos.x, pos.y + 0.3, pos.z, 3.5F, false, Level.ExplosionInteraction.NONE);
-            ferirEmVolta(n, pos, 4.5, forca() * 0.8F, 0.8, explosao());
+            ferirEmVolta(n, pos, 4.5, forca(), 0.8, explosao());
             efeitos.add(new Onda(n, pos.add(0, 0.3, 0), 7.0, 0.9, 0, 0xFF8030, 0.2));
             part(n, ParticleTypes.LAVA, pos.x, pos.y + 0.5, pos.z, 14, 0.8, 0.4, 0.8, 0);
             part(n, ParticleTypes.LARGE_SMOKE, pos.x, pos.y + 0.5, pos.z, 12, 0.8, 0.6, 0.8, 0.05);
-            return false;
-        }
-
-        @Override
-        public void fim() {
-            tirar(ver);
-        }
-    }
-
-    /** O buraco negro: a sombra com o disco de acreção, puxando tudo; corrói quem chega no centro e no fim colapsa. */
-    private final class Singularidade implements Efeito {
-        private final Vec3 c;
-        private final int vida;
-        private final EfeitoCosmico ver;
-        private int idade;
-
-        Singularidade(ServerLevel n, Vec3 c, int vida) {
-            this.c = c;
-            this.vida = vida;
-            this.ver = visual(n, EfeitoCosmico.BURACO_NEGRO, c, 2.2F, 0).forca(0.0F);
-        }
-
-        @Override
-        public boolean tick(ServerLevel n) {
-            idade++;
-            if (ver != null) ver.forca(Math.min(1.0F, idade / 25.0F));
-            for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(26.0), HerobrineCosmico.this::atingivel)) {
-                Vec3 d = c.subtract(e.position().add(0, e.getBbHeight() * 0.5, 0));
-                double dist = d.length();
-                if (dist > 26.0 || dist < 1.0E-3) continue;
-                e.setDeltaMovement(e.getDeltaMovement().scale(0.88).add(d.scale((0.08 + 0.24 * (1.0 - dist / 26.0)) / dist)));
-                e.hurtMarked = true;
-                e.fallDistance = 0;
-                if (dist < 3.2 && idade % 5 == 0) {
-                    e.hurt(magia(), forca() * 0.35F);
-                    e.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 2));
-                }
-            }
-            if (idade % 20 == 1) somEm(n, c, SoundEvents.PORTAL_AMBIENT, 4.0F, 0.5F);
-            if (idade < vida) return true;
-            part(n, ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 1, 0, 0, 0, 0);
-            somEm(n, c, SoundEvents.GENERIC_EXPLODE, 6.0F, 0.6F);
-            somEm(n, c, SoundEvents.WARDEN_SONIC_BOOM, 6.0F, 0.8F);
-            ferirEmVolta(n, c, 8.0, forca(), 2.5, magia());
-            efeitos.add(new Onda(n, c, 14.0, 1.4, 0, 0xFFB060, 0));
             return false;
         }
 
@@ -701,7 +684,7 @@ public class HerobrineCosmico extends ChefeCosmico {
                         naLinha = distanciaAoSegmento(meio, estrelas[i], estrelas[(i + 1) % estrelas.length]) < 1.6;
                     }
                     if (!dentro && !naLinha) continue;
-                    e.hurt(magia(), forca() * (dentro ? 1.5F : 1.0F));
+                    e.hurt(magia(), forca());
                     e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 4));
                     if (dentro) e.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 25, 1));
                 }
@@ -753,7 +736,7 @@ public class HerobrineCosmico extends ChefeCosmico {
                 somEm(n, c, SoundEvents.AMETHYST_BLOCK_RESONATE, 4.0F, 0.5F);
                 for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(raio), HerobrineCosmico.this::atingivel)) {
                     if (e.position().distanceTo(c) > raio + 1) continue;
-                    e.hurt(magia(), forca() * 0.25F);
+                    e.hurt(magia(), forca());
                     e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
                     e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 2));
                     e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 50, 2));

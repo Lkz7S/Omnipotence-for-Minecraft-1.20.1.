@@ -41,7 +41,12 @@ public final class BarraChefe {
     private static final int LARGURA = 240;
     private static final int[][] CORES = {
             {0xC9A0FF, 0x8A63FF, 0x5AA8FF, 0xFFFFFF, 0xE58CFF},
-            {0x3FF2DD, 0x1FA7B8, 0x9AF6FF, 0xFFFFFF, 0xA58CFF}};
+            {0x3FF2DD, 0x1FA7B8, 0x9AF6FF, 0xFFFFFF, 0xA58CFF},
+            {0xFFE680, 0x7FF0FF, 0x4A9CFF, 0xFFFFFF, 0xFFB84D},
+            {0xFFB0E8, 0xC98CFF, 0xFFFFFF, 0xFFE07A, 0xFF6FC0}};
+    private static final int[][] PREENCHE = {{0x7A2CFF, 0x3A8BFF}, {0x0E6A7E, 0x2FE8D6}, {0x2A6BFF, 0xFFD24A}, {0xB04CFF, 0xFF7AD0}};
+    private static final int[] FUNDO = {0xFF0B0620, 0xFF03161A, 0xFF0A0F24, 0xFF1A0820};
+    private static final String[] SUB = {"herobrine", "warden", "steve", "galinha"};
     private static final Map<UUID, Float> RASTRO = new HashMap<>();
 
     private BarraChefe() {}
@@ -53,6 +58,8 @@ public final class BarraChefe {
         int estilo = switch (tc.getKey()) {
             case "onipotencia.chefe.barra.herobrine" -> 0;
             case "onipotencia.chefe.barra.warden" -> 1;
+            case "onipotencia.chefe.barra.steve" -> 2;
+            case "onipotencia.chefe.barra.galinha" -> 3;
             default -> -1;
         };
         if (estilo < 0) return;
@@ -74,7 +81,12 @@ public final class BarraChefe {
         Object[] args = tc.getArgs();
         Component nome = args.length > 0 && args[0] instanceof Component c ? c : Component.literal(args.length > 0 ? String.valueOf(args[0]) : "?");
         Component vida = args.length > 1 && args[1] instanceof Component c2 ? c2 : Component.literal(args.length > 1 ? String.valueOf(args[1]) : "?");
-        Component max = ChefeCosmico.vidaTexto(estilo == 0 ? HerobrineCosmico.VIDA_MAX : WardenCosmico.VIDA_MAX);
+        Component max = ChefeCosmico.vidaTexto(switch (estilo) {
+            case 0 -> HerobrineCosmico.VIDA_MAX;
+            case 1 -> WardenCosmico.VIDA_MAX;
+            case 2 -> com.onipotencia.entity.SteveCosmico.VIDA_MAX;
+            default -> com.onipotencia.entity.GalinhaCosmica.VIDA_MAX;
+        });
         float prog = Mth.clamp(b.getProgress(), 0.0F, 1.0F);
         int fase = prog > 0.5F ? 1 : prog > 0.15F ? 2 : 3;
         // o coração do Warden: a barra pulsa a cada batida
@@ -99,7 +111,7 @@ public final class BarraChefe {
         int moldura = misturar(cores[0], 0xFFFFFF, 0.3F + 0.3F * (0.5F + 0.5F * Mth.sin(tempo * 0.1F)) + pulso * 0.4F);
         g.fill(x0 - 2, yb - 2, x1 + 2, yb + alturaBarra + 2, 0xFF000000 | escurecer(moldura, 0.35F));
         g.fill(x0 - 1, yb - 1, x1 + 1, yb + alturaBarra + 1, 0xFF000000 | moldura);
-        g.fill(x0, yb, x1, yb + alturaBarra, estilo == 0 ? 0xFF0B0620 : 0xFF03161A);
+        g.fill(x0, yb, x1, yb + alturaBarra, FUNDO[estilo]);
         g.flush();
 
         // rastro do dano
@@ -112,7 +124,7 @@ public final class BarraChefe {
 
         // preenchimento: degradê, estrelas e o brilho que passa
         if (xp > x0) {
-            int ce = estilo == 0 ? 0x7A2CFF : 0x0E6A7E, cd = estilo == 0 ? 0x3A8BFF : 0x2FE8D6;
+            int ce = PREENCHE[estilo][0], cd = PREENCHE[estilo][1];
             ce = misturar(ce, 0xFFFFFF, pulso * 0.35F);
             cd = misturar(cd, 0xFFFFFF, pulso * 0.35F);
             float frac = (xp - x0) / (float) LARGURA;
@@ -143,7 +155,7 @@ public final class BarraChefe {
 
         // fase e título
         Component sub = Component.translatable("onipotencia.chefe.fase", romano(fase)).append(" · ")
-                .append(Component.translatable(estilo == 0 ? "onipotencia.chefe.sub.herobrine" : "onipotencia.chefe.sub.warden"));
+                .append(Component.translatable("onipotencia.chefe.sub." + SUB[estilo]));
         MutableComponent subC = colorido(sub.getString(), new int[]{cores[1], cores[0], cores[2]}, tempo * 0.3F, false);
         subC = subC.withStyle(subC.getStyle().withItalic(true));
         g.pose().pushPose();

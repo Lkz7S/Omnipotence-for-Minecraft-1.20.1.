@@ -11,7 +11,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 @Mod(Onipotencia.MODID)
 public class Onipotencia {
     public static final String MODID = "onipotencia";
-    public static final String VERSAO = "1.30";
+    public static final String VERSAO = "1.31";
 
     public Onipotencia() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -69,6 +69,7 @@ public class Onipotencia {
         Vigia.registrar(ServidorTranscendido.class);
         Vigia.registrar(Desejos.ComandoProprio.class);
         Vigia.registrar(MorteContinua.class);
+        Vigia.registrar(EventosCosmicos.class);
         Vigia.registrar(Abismo.class);
 
         // Tira o limite de 2048 do dano (e de armadura)
