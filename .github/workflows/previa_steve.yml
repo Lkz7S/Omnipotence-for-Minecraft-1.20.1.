@@ -1,0 +1,29 @@
+name: Prévia do Steve e das galinhas
+on:
+  push:
+    branches: [modelo-yog]
+    paths: [previa_steve_galinha.py, .github/workflows/previa_steve.yml]
+permissions:
+  contents: write
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pillow
+      - name: Baixar o jogo 1.20.1
+        run: |
+          V=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | python -c "import json,sys; print([v['url'] for v in json.load(sys.stdin)['versions'] if v['id']=='1.20.1'][0])")
+          C=$(curl -s "$V" | python -c "import json,sys; print(json.load(sys.stdin)['downloads']['client']['url'])")
+          curl -s -o client.jar "$C"
+      - run: python previa_steve_galinha.py client.jar
+      - run: |
+          rm -f client.jar
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add steve_cosmico_previa.png galinhas_previa.png
+          git commit -m "Prévias do Steve Cósmico e das galinhas"
+          git push
