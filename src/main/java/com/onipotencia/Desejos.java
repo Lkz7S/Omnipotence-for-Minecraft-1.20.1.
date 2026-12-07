@@ -1380,6 +1380,11 @@ public final class Desejos {
             ajuda(p, null);
             return;
         }
+        if (Abismo.recusa(texto)) {
+            // o Yog-Sothoth não é invocado, nem apagado, nem nada: ele só aparece quando um laço precisa ser desfeito
+            responder(p, Component.translatable("onipotencia.yog.nao_invoca").withStyle(ChatFormatting.DARK_PURPLE));
+            return;
+        }
 
         String primeira = texto.split("\\s+")[0].toLowerCase(Locale.ROOT);
         MinecraftServer server = p.getServer();

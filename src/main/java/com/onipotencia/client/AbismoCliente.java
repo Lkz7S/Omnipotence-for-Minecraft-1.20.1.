@@ -1,0 +1,214 @@
+package com.onipotencia.client;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexSorting;
+import com.mojang.logging.LogUtils;
+import com.onipotencia.Abismo;
+import com.onipotencia.MorteContinua;
+import com.onipotencia.Onipotencia;
+import com.onipotencia.network.AbismoPayload;
+import com.onipotencia.network.Rede;
+import com.onipotencia.network.TelaDeMortePayload;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.DeathScreen;
+import net.minecraft.client.renderer.DimensionSpecialEffects;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.slf4j.Logger;
+
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * O lado do cliente do Ultimate Abyss: o céu escuro cheio de universos, o Yog-Sothoth gigante no centro, e a tela de
+ * morte (fecha quando ele te chama; não abre mais quando quem tenta abrir é uma linha que ele apagou).
+ */
+public final class AbismoCliente {
+    private AbismoCliente() {}
+
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    public static final ResourceLocation EFEITO = new ResourceLocation(Onipotencia.MODID, "abismo");
+    static final ResourceLocation UNIVERSO = new ResourceLocation(Onipotencia.MODID, "textures/environment/universo.png");
+    static final ResourceLocation ESTRELAS = new ResourceLocation(Onipotencia.MODID, "textures/environment/estrelas.png");
+    static final ResourceLocation GALAXIA = new ResourceLocation(Onipotencia.MODID, "textures/environment/galaxia.png");
+
+    /** Sem céu do jogo, sem nuvens, sem sol: o fundo é preto (os universos são desenhados por nós). */
+    public static class EfeitoAbismo extends DimensionSpecialEffects {
+        public EfeitoAbismo() {
+            super(Float.NaN, false, DimensionSpecialEffects.SkyType.NONE, false, false);
+        }
+
+        @Override
+        public Vec3 getBrightnessDependentFogColor(Vec3 cor, float brilho) {
+            return Vec3.ZERO;
+        }
+
+        @Override
+        public boolean isFoggyAt(int x, int y) {
+            return false;
+        }
+
+        @Override
+        public float[] getSunriseColor(float tempo, float parcial) {
+            return null;
+        }
+    }
+
+    static boolean noAbismo() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level != null && Abismo.noDominio(mc.level);
+    }
+
+    @SubscribeEvent
+    public static void corDaNevoa(ViewportEvent.ComputeFogColor event) {
+        if (!noAbismo()) return;
+        event.setRed(0.0F);
+        event.setGreen(0.0F);
+        event.setBlue(0.0F);
+    }
+
+    // =====================================================================
+    // O desenho (logo depois do céu, com uma câmera que enxerga longe)
+    // =====================================================================
+
+    private static boolean avisou = false;
+
+    @SubscribeEvent
+    public static void aoDesenhar(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY || !noAbismo() || event.getPoseStack() == null) return;
+        try {
+            passe(event);
+        } catch (Throwable t) {
+            if (!avisou) {
+                avisou = true;
+                LOGGER.warn("[Onipotência] Não deu para desenhar o domínio do Yog-Sothoth: {}", t.toString());
+            }
+        }
+    }
+
+    private static void passe(RenderLevelStageEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        Matrix4f proj = event.getProjectionMatrix();
+        if (Math.abs(proj.m23() + 1.0F) > 1.0E-3F) return; // sem perspectiva
+        float a = proj.m22(), b = proj.m32();
+        float n = b / (a - 1.0F), fv = b / (a + 1.0F);
+        if (!(n > 0) || !(fv > n)) return;
+        // até onde precisa enxergar: os universos estão a ~3400 blocos
+        float f = 4500.0F;
+        float a2 = (f + n) / (n - f), b2 = 2.0F * f * n / (n - f);
+        Matrix4f ajuste = new Matrix4f();
+        ajuste.m22(b2 / b);
+        ajuste.m32(b2 * a / b - a2);
+        Matrix4f longe = new Matrix4f(ajuste).mul(proj);
+
+        Matrix4f projAntes = new Matrix4f(RenderSystem.getProjectionMatrix());
+        VertexSorting ordemAntes = RenderSystem.getVertexSorting();
+        RenderSystem.setProjectionMatrix(longe, VertexSorting.DISTANCE_TO_ORIGIN);
+        PoseStack mv = RenderSystem.getModelViewStack();
+        mv.pushPose();
+        mv.setIdentity();
+        RenderSystem.applyModelViewMatrix();
+        try {
+            PoseStack ps = new PoseStack();
+            ps.mulPoseMatrix(event.getPoseStack().last().pose()); // a rotação da câmera
+            MultiBufferSource.BufferSource buf = mc.renderBuffers().bufferSource();
+            Camera camera = event.getCamera();
+            Vec3 c = camera.getPosition();
+            Vector3f esq = camera.getLeftVector(), cima = camera.getUpVector();
+            double tempo = (mc.level.getGameTime() + event.getPartialTick()) / 20.0;
+            DesenhoYog.universos(ps.last().pose(), buf, esq, cima, tempo);
+            ps.pushPose();
+            ps.translate(Abismo.CX - c.x, Abismo.CY - c.y, Abismo.CZ - c.z);
+            DesenhoYog.ser(ps.last().pose(), buf, c.x - Abismo.CX, c.y - Abismo.CY, c.z - Abismo.CZ, esq, cima, tempo);
+            ps.popPose();
+            buf.endBatch();
+        } finally {
+            mv.popPose();
+            RenderSystem.applyModelViewMatrix();
+            RenderSystem.setProjectionMatrix(projAntes, ordemAntes);
+        }
+        // a profundidade dele é de outra câmera: some, e o resto do mundo (você, a sua mão) se desenha por cima
+        RenderSystem.clear(256, Minecraft.ON_OSX);
+    }
+
+    // =====================================================================
+    // A tela de morte
+    // =====================================================================
+
+    /** O que o Yog-Sothoth apagou ("dano:..." e "codigo:classe"). */
+    private static final Set<String> APAGADAS = ConcurrentHashMap.newKeySet();
+    /** Tiques em que a tela de morte não abre (o resgate está acontecendo). */
+    private static int resgate = 0;
+    /** A classe de outro mod que abriu a tela de morte que está aberta agora (null se foi o jogo). */
+    private static String forcada = null;
+    private static int tiquesForcada = 0;
+
+    public static void apagadas(List<String> lista) {
+        APAGADAS.clear();
+        APAGADAS.addAll(lista);
+    }
+
+    public static void receber(AbismoPayload p) {
+        Minecraft mc = Minecraft.getInstance();
+        resgate = p.acao() == AbismoPayload.RENASCER ? 200 : 60;
+        forcada = null;
+        if (mc.screen instanceof DeathScreen) mc.setScreen(null);
+        if (p.acao() == AbismoPayload.RENASCER && mc.player != null) mc.player.respawn();
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void aoAbrirTela(ScreenEvent.Opening event) {
+        if (!(event.getNewScreen() instanceof DeathScreen)) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+        if (resgate > 0 || noAbismo()) {
+            event.setCanceled(true);
+            return;
+        }
+        String quem = MorteContinua.quemChamou();
+        if (quem == null) return; // o próprio jogo abriu (morte de verdade): o servidor já conta
+        if (!APAGADAS.isEmpty() && MorteContinua.codigoNaPilha(APAGADAS)) {
+            event.setCanceled(true); // uma linha apagada tentando abrir a tela de morte: não vale mais
+            return;
+        }
+        forcada = quem;
+        tiquesForcada = 0;
+        Rede.sendToServer(new TelaDeMortePayload(quem));
+    }
+
+    @SubscribeEvent
+    public static void aoTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (resgate > 0) resgate--;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !(mc.screen instanceof DeathScreen)) {
+            forcada = null;
+            return;
+        }
+        // tela de morte forçada e você vivo: a cada 8 s ela conta de novo (presa na tela é morrer de novo e de novo)
+        if (forcada != null && mc.player.getHealth() > 0.0F && !mc.player.isDeadOrDying() && ++tiquesForcada % 160 == 0) {
+            Rede.sendToServer(new TelaDeMortePayload(forcada));
+        }
+    }
+
+    @SubscribeEvent
+    public static void aoSair(ClientPlayerNetworkEvent.LoggingOut event) {
+        APAGADAS.clear();
+        resgate = 0;
+        forcada = null;
+    }
+}

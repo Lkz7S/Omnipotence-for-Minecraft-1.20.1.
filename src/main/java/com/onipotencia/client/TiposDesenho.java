@@ -42,4 +42,35 @@ public final class TiposDesenho extends RenderType {
                     .setCullState(NO_CULL)
                     .setWriteMaskState(COLOR_DEPTH_WRITE)
                     .createCompositeState(false));
+
+    // ---- Com textura (posição, cor, textura): os universos, as estrelas e a galáxia do Yog-Sothoth ----
+
+    private static final java.util.Map<net.minecraft.resources.ResourceLocation, RenderType> TEX_BRILHO = new java.util.HashMap<>();
+    private static final java.util.Map<net.minecraft.resources.ResourceLocation, RenderType> TEX_TRANSLUCIDA = new java.util.HashMap<>();
+
+    /** Textura somada à tela (o preto não aparece): estrelas, galáxias. */
+    public static RenderType texturaBrilho(net.minecraft.resources.ResourceLocation tex) {
+        return TEX_BRILHO.computeIfAbsent(tex, t -> create("onipotencia_textura_brilho_" + t.getPath(), DefaultVertexFormat.POSITION_COLOR_TEX,
+                VertexFormat.Mode.QUADS, 65536, false, true,
+                CompositeState.builder()
+                        .setShaderState(POSITION_COLOR_TEX_SHADER)
+                        .setTextureState(new TextureStateShard(t, false, false))
+                        .setTransparencyState(LIGHTNING_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setWriteMaskState(COLOR_WRITE)
+                        .createCompositeState(false)));
+    }
+
+    /** Textura com transparência normal (o alfa da imagem): os universos. */
+    public static RenderType texturaTranslucida(net.minecraft.resources.ResourceLocation tex) {
+        return TEX_TRANSLUCIDA.computeIfAbsent(tex, t -> create("onipotencia_textura_" + t.getPath(), DefaultVertexFormat.POSITION_COLOR_TEX,
+                VertexFormat.Mode.QUADS, 65536, false, true,
+                CompositeState.builder()
+                        .setShaderState(POSITION_COLOR_TEX_SHADER)
+                        .setTextureState(new TextureStateShard(t, false, false))
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setWriteMaskState(COLOR_WRITE)
+                        .createCompositeState(false)));
+    }
 }

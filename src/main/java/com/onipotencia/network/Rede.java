@@ -37,7 +37,7 @@ import java.util.function.Function;
 public final class Rede {
     private Rede() {}
 
-    private static final String VERSAO = "15";
+    private static final String VERSAO = "16";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Onipotencia.MODID, "rede"),
             () -> VERSAO, VERSAO::equals, VERSAO::equals);
     private static int proximo = 0;
@@ -108,6 +108,13 @@ public final class Rede {
                 p -> ClientHooks.sincronizar(p.alcance(), p.atravessar(), p.destruicao(), p.telecinese(), p.imensuravel()));
         paraCliente(HitboxPayload.class, HitboxPayload::encode, HitboxPayload::decode,
                 p -> ClientHooks.definirHitbox(p.entidade(), p.multiplicador(), p.altura()));
+
+        // ---- Yog-Sothoth e o Ultimate Abyss ----
+        paraServidor(TelaDeMortePayload.class, TelaDeMortePayload::encode, TelaDeMortePayload::decode,
+                (p, sp) -> com.onipotencia.MorteContinua.telaForcada(sp, p.quem()));
+        paraCliente(AbismoPayload.class, AbismoPayload::encode, AbismoPayload::decode, p -> com.onipotencia.client.AbismoCliente.receber(p));
+        paraCliente(ApagadasPayload.class, ApagadasPayload::encode, ApagadasPayload::decode,
+                p -> com.onipotencia.client.AbismoCliente.apagadas(p.lista()));
     }
 
     // =====================================================================

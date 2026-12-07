@@ -96,6 +96,7 @@ public final class ClientSetup {
         com.onipotencia.Vigia.registrar(MiraCliente.class);
         com.onipotencia.Vigia.registrar(Metamorfoses.class);
         com.onipotencia.Vigia.registrar(EscalaCliente.class);
+        com.onipotencia.Vigia.registrar(AbismoCliente.class);
         ClienteHiper.instalar();
     }
 
@@ -148,6 +149,7 @@ public final class ClientSetup {
     /** O "céu" das dimensões sem céu (ponto, linha, plano, 4ª e o lado de fora): só a cor de fundo, sem sol, lua ou nuvens. */
     private static void registrarCeus(net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
         event.register(Cameras.EFEITO_VAZIO, new Cameras.EfeitoVazio());
+        event.register(AbismoCliente.EFEITO, new AbismoCliente.EfeitoAbismo());
     }
 
     private static void registrarTeclas(RegisterKeyMappingsEvent event) {
