@@ -152,9 +152,10 @@ O **pig2mod** (Pig2) mexe em todos os outros mods quando o jogo abre e durante o
 ### 🐙 Yog-Sothoth e o Ultimate Abyss
 O **Yog-Sothoth** não pode ser invocado, nem apagado, nem nada (pedir isso ao Infinito só recebe uma recusa). Ele aparece sozinho quando o onipotente cai numa **morte contínua**:
 - **Quando:** 3 mortes seguidas, cada uma até 20 s depois de voltar à vida, **ou** a mesma causa matando 3 vezes em 3 minutos. Conta morte de verdade, vida zerada direto por outro mod e tela de morte aberta à força por outro mod (presa na tela conta de novo a cada 8 s).
-- **O que acontece:** a tela de morte para, e você aparece no **Ultimate Abyss**, o domínio dele: chão invisível, tudo escuro, dezenas de universos no céu, e no centro o Yog-Sothoth, gigante (o corpo tem uns 350 blocos de largura) e imóvel: só os tentáculos ondulam e as bolhas pulsam. Lá nada te machuca.
+- **O que acontece:** a tela de morte para, e você aparece no **Ultimate Abyss**, o domínio dele: chão invisível, tudo escuro, centenas de universos no céu (em aglomerados, como uma espuma de multiverso), e no centro o Yog-Sothoth, gigante (o corpo tem uns 430 blocos de largura) e imóvel: um corpo coberto de ventosas acesas, tentáculos grossos que se enrolam em espiral e a esfera de vidro com estrelas e uma galáxia dentro. Só os tentáculos ondulam e as ventosas pulsam. Lá nada te machuca.
 - **Ele fala com você no chat** (com falas já escritas): quantas vezes você morreu, o que te matava e qual era a linha de código de outro mod que fazia isso.
-- **Depois de uns 50 segundos** você volta para onde estava, e aquela morte contínua foi **apagada do código** para você: o tipo de dano + quem causou, e a classe do outro mod que matava (dano, morte, vida zerada e tela de morte forçada vindas dela deixam de valer). Isso fica guardado no jogador para sempre (sobrevive à morte e a sair do mundo).
+- **Depois de uns 50 segundos** você volta para onde estava, e aquela morte contínua foi **apagada do código** para você: o tipo de dano + quem causou, a classe do outro mod que matava e **o mod inteiro dela** (um mod costuma matar por vários caminhos, como o Flashfur do Omni-Mobs). Dano, morte, vida zerada (até escrita direto nos dados, sem setHealth) e tela de morte forçada vindas dali deixam de valer. Isso fica guardado no jogador para sempre (sobrevive à morte e a sair do mundo).
+- **Tela de morte presa:** se a tela de morte ficar aberta com você vivo (o "Renascer" não funciona), ela fecha sozinha; se o cliente achar que você morreu e o servidor não, o servidor manda a vida certa e a tela fecha.
 - Da segunda vez em diante a conversa é mais curta.
 
 ### 🌌 Manipulação de dimensões
@@ -466,7 +467,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.25.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.26.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.

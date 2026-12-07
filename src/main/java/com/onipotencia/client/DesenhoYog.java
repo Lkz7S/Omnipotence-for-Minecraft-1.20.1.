@@ -36,27 +36,31 @@ final class DesenhoYog {
     }
 
     // o corpo
-    private static final double BX = 0, BY = 35, BZ = -45, RA = 175, RB = 105, RC = 85;
+    private static final double BX = 0, BY = 75, BZ = -40, RA = 215, RB = 125, RC = 105;
     private static final int CL = 28, CJ = 44;
     private static final double[][] CPX = new double[CL + 1][CJ + 1], CPY = new double[CL + 1][CJ + 1], CPZ = new double[CL + 1][CJ + 1];
     private static final double[][] CNX = new double[CL + 1][CJ + 1], CNY = new double[CL + 1][CJ + 1], CNZ = new double[CL + 1][CJ + 1];
 
-    // as bolhas
-    private static final int NB = 150, BL = 6, BJ = 10;
-    private static final double[] BOX, BOY, BOZ, BOR;
+    // as bolhas redondas e as ventosas (anel aceso, centro fundo e escuro)
+    private static final int NB = 290, BL = 6, BJ = 10, VM = 12;
+    private static final double[] BOX, BOY, BOZ, BOR, BNX, BNY, BNZ;
+    private static final boolean[] VENTOSA;
     private static int nBolhas;
+    /** O perfil de uma ventosa (raio, altura), da base até o fundo do centro. */
+    private static final double[][] PERFIL = {{1.0, 0.0}, {1.0, 0.2}, {0.86, 0.38}, {0.66, 0.36}, {0.5, 0.16}, {0.28, 0.02}, {0.0, -0.02}};
     private static final double[][] ESX = new double[BL + 1][BJ + 1], ESY = new double[BL + 1][BJ + 1], ESZ = new double[BL + 1][BJ + 1];
 
     // a esfera de vidro
-    private static final double OX = 0, OY = -45, OZ = 80, OR = 88;
+    private static final double OX = 0, OY = -48, OZ = 72, OR = 80;
 
     // os tentáculos
-    private static final int NT = 18, TS = 34, TM = 9;
+    private static final int NT = 14, TS = 40, TM = 10;
     private static final double[][] TP = new double[NT][]; // raiz xyz, direção xyz, eixo xyz, comprimento, raio, curva, ponta, torção, fase
 
     // os universos
-    private static final int NU = 72, NE = 700;
-    private static final double[][] UNI; // dir xyz, distância, raio angular, giro, fase, brilho
+    private static final int NU = 460, NE = 1300, NN = 22;
+    private static final double[][] UNI; // dir xyz, distância, raio angular, giro, fase, brilho, r, g, b
+    private static final double[][] NEBULOSAS; // dir xyz, raio angular, cor
     private static final double[][] POEIRA; // dir xyz, tamanho angular, fase, azul
 
     static {
@@ -89,22 +93,30 @@ final class DesenhoYog {
         // bolhas espalhadas na superfície (mais na frente e nos lados)
         Random r = new Random(1928);
         double[] bx = new double[NB], by = new double[NB], bz = new double[NB], br = new double[NB];
+        double[] bnx = new double[NB], bny = new double[NB], bnz = new double[NB];
+        boolean[] ven = new boolean[NB];
         int n = 0;
         double ouro = Math.PI * (3 - Math.sqrt(5));
         for (int i = 0; i < NB * 2 && n < NB; i++) {
             double y = 1 - 2.0 * (i + 0.5) / (NB * 2);
             double rr = Math.sqrt(1 - y * y), a = ouro * i;
             double ux = Math.cos(a) * rr, uy = y, uz = Math.sin(a) * rr;
-            if (uz < -0.35) continue;
+            if (uz < -0.3) continue;
             double nx = ux / RA, ny = uy / RB, nz = uz / RC, nl = Math.sqrt(nx * nx + ny * ny + nz * nz);
             nx /= nl;
             ny /= nl;
             nz /= nl;
-            double raio = 8 + 14 * r.nextDouble();
-            bx[n] = BX + RA * ux + nx * raio * 0.35;
-            by[n] = BY + RB * uy + ny * raio * 0.35;
-            bz[n] = BZ + RC * uz + nz * raio * 0.35;
+            boolean ventosa = r.nextDouble() < 0.72;
+            double raio = ventosa ? 9 + 17 * r.nextDouble() : 6 + 12 * r.nextDouble();
+            double sobe = ventosa ? -raio * 0.05 : raio * 0.35;
+            bx[n] = BX + RA * ux + nx * sobe;
+            by[n] = BY + RB * uy + ny * sobe;
+            bz[n] = BZ + RC * uz + nz * sobe;
             br[n] = raio;
+            bnx[n] = nx;
+            bny[n] = ny;
+            bnz[n] = nz;
+            ven[n] = ventosa;
             n++;
         }
         nBolhas = n;
@@ -112,49 +124,74 @@ final class DesenhoYog {
         BOY = by;
         BOZ = bz;
         BOR = br;
+        BNX = bnx;
+        BNY = bny;
+        BNZ = bnz;
+        VENTOSA = ven;
         // tentáculos: saem de um anel em volta da esfera de vidro, para fora e para a frente, e se enrolam
         for (int k = 0; k < NT; k++) {
-            double ang = 2 * Math.PI * k / NT + (r.nextDouble() - 0.5) * 0.3;
-            double ux = Math.cos(ang) * 0.92, uy = Math.sin(ang) * 0.8 - 0.1, uz = 0.42;
+            double ang = 2 * Math.PI * k / NT + (r.nextDouble() - 0.5) * 0.35;
+            double ux = Math.cos(ang) * 0.97, uy = Math.sin(ang) * 0.85 - 0.15, uz = 0.22;
             double ul = Math.sqrt(ux * ux + uy * uy + uz * uz);
             ux /= ul;
             uy /= ul;
             uz /= ul;
             double rx = BX + RA * ux * 0.9, ry = BY + RB * uy * 0.9, rz = BZ + RC * uz * 0.9;
-            double dx = ux, dy = uy - 0.2, dz = 0.6;
+            double dx = ux, dy = uy - 0.15, dz = 0.22;
             double dl = Math.sqrt(dx * dx + dy * dy + dz * dz);
             dx /= dl;
             dy /= dl;
             dz /= dl;
-            // eixo de enrolar: perpendicular à direção (gira para um lado ou para o outro)
-            double ax = dy * 1 - dz * 0, ay = dz * 0 - dx * 1, az = 0; // d × (0,0,1)
-            double al = Math.sqrt(ax * ax + ay * ay + az * az);
-            if (al < 1e-3) {
-                ax = 1;
-                ay = 0;
-                al = 1;
-            }
+            // eixo de enrolar: quase o eixo Z (de frente para você), então a espiral aparece inteira, de lado
             double sinal = r.nextBoolean() ? 1 : -1;
-            ax = ax / al * sinal;
-            ay = ay / al * sinal;
+            double ax = (r.nextDouble() - 0.5) * 0.3, ay = (r.nextDouble() - 0.5) * 0.3, az = sinal;
+            // tira a parte paralela à direção e normaliza
+            double pd = ax * dx + ay * dy + az * dz;
+            ax -= pd * dx;
+            ay -= pd * dy;
+            az -= pd * dz;
+            double al = Math.sqrt(ax * ax + ay * ay + az * az);
+            ax /= al;
+            ay /= al;
+            az /= al;
             TP[k] = new double[]{rx, ry, rz, dx, dy, dz, ax, ay, az,
-                    240 + 240 * r.nextDouble(),            // comprimento
-                    13 + 12 * r.nextDouble(),              // raio na raiz
-                    0.0025 + 0.004 * r.nextDouble(),       // curva
-                    0.012 + 0.02 * r.nextDouble(),         // curva da ponta
-                    (r.nextDouble() - 0.5) * 0.012,        // torção
+                    280 + 220 * r.nextDouble(),            // comprimento
+                    17 + 11 * r.nextDouble(),              // raio na raiz (grossos)
+                    0.002 + 0.0035 * r.nextDouble(),       // curva
+                    0.022 + 0.022 * r.nextDouble(),        // curva da ponta (espiral)
+                    (r.nextDouble() - 0.5) * 0.004,        // torção
                     r.nextDouble() * Math.PI * 2};         // fase
         }
         // universos
         Random u = new Random(4242);
+        // aglomerados: o multiverso parece uma espuma de universos, com nuvens fracas onde eles se juntam
+        NEBULOSAS = new double[NN][];
+        int[] cores = {0x3a4a9a, 0x5a2f8a, 0x2f6a8a, 0x8a3a5a, 0x4a3a8a, 0x8a5a2f};
+        for (int i = 0; i < NN; i++) {
+            double[] d = direcao(u);
+            NEBULOSAS[i] = new double[]{d[0], d[1], d[2], Math.toRadians(8 + 16 * u.nextDouble()), cores[u.nextInt(cores.length)]};
+        }
+        double[][] tons = {{1, 1, 1}, {0.8, 0.92, 1.15}, {1.15, 0.9, 0.78}, {0.9, 1.1, 0.95}, {1.1, 0.85, 1.12}, {0.85, 0.85, 1.2}};
         UNI = new double[NU][];
         for (int i = 0; i < NU; i++) {
-            double z = u.nextDouble() * 2 - 1, a = u.nextDouble() * Math.PI * 2, s = Math.sqrt(1 - z * z);
-            double x = Math.cos(a) * s, y = Math.sin(a) * s;
+            double[] d;
+            if (u.nextDouble() < 0.62) {
+                double[] c = NEBULOSAS[u.nextInt(NN)];
+                double esp = c[3] * 0.8;
+                d = new double[]{c[0] + u.nextGaussian() * esp, c[1] + u.nextGaussian() * esp, c[2] + u.nextGaussian() * esp};
+                double l = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+                d[0] /= l;
+                d[1] /= l;
+                d[2] /= l;
+            } else {
+                d = direcao(u);
+            }
             double q = u.nextDouble();
-            double raioAng = q < 0.7 ? 0.4 + 1.6 * u.nextDouble() : q < 0.95 ? 2.0 + 4.0 * u.nextDouble() : 8.0 + 8.0 * u.nextDouble();
-            UNI[i] = new double[]{x, y, z, 2600 + 800 * u.nextDouble(), Math.toRadians(raioAng),
-                    (u.nextDouble() - 0.5) * 0.06, u.nextDouble() * Math.PI * 2, 0.5 + 0.3 * u.nextDouble()};
+            double raioAng = q < 0.8 ? Math.exp(Math.log(0.18) + (Math.log(2.2) - Math.log(0.18)) * u.nextDouble())
+                    : q < 0.975 ? 2.2 + 5.0 * u.nextDouble() : 9.0 + 13.0 * u.nextDouble();
+            double[] tom = tons[u.nextInt(tons.length)];
+            UNI[i] = new double[]{d[0], d[1], d[2], 2400 + 1100 * u.nextDouble(), Math.toRadians(raioAng),
+                    (u.nextDouble() - 0.5) * 0.06, u.nextDouble() * Math.PI * 2, 0.4 + 0.35 * u.nextDouble(), tom[0], tom[1], tom[2]};
         }
         Arrays.sort(UNI, Comparator.comparingDouble((double[] e) -> -e[3])); // de trás para a frente
         POEIRA = new double[NE][];
@@ -168,6 +205,11 @@ final class DesenhoYog {
     // =====================================================================
     // Ajudantes
     // =====================================================================
+
+    private static double[] direcao(Random u) {
+        double z = u.nextDouble() * 2 - 1, a = u.nextDouble() * Math.PI * 2, s = Math.sqrt(1 - z * z);
+        return new double[]{Math.cos(a) * s, Math.sin(a) * s, z};
+    }
 
     private static void v(VertexConsumer vc, Matrix4f m, double x, double y, double z, int cor, int a) {
         vc.vertex(m, (float) x, (float) y, (float) z).color((cor >> 16) & 255, (cor >> 8) & 255, cor & 255, a).endVertex();
@@ -238,6 +280,11 @@ final class DesenhoYog {
             v(pts, m, x + esq.x() * s + cima.x() * s, y + esq.y() * s + cima.y() * s, z + esq.z() * s + cima.z() * s, cor, a);
             v(pts, m, x - esq.x() * s + cima.x() * s, y - esq.y() * s + cima.y() * s, z - esq.z() * s + cima.z() * s, cor, a);
         }
+        // as nuvens fracas onde os universos se juntam
+        for (double[] p : NEBULOSAS) {
+            double d = 3800, s = d * Math.tan(p[3]);
+            brilhoRedondo(pts, m, p[0] * d, p[1] * d, p[2] * d, s, (int) p[4], 34, esq, cima);
+        }
         // um brilho fraco em volta de cada universo grande
         for (double[] p : UNI) {
             if (p[4] < Math.toRadians(2.0)) continue;
@@ -256,8 +303,8 @@ final class DesenhoYog {
             // eixos do quadrado: esquerda/cima da câmera girados
             double ex = esq.x() * co + cima.x() * si, ey = esq.y() * co + cima.y() * si, ez = esq.z() * co + cima.z() * si;
             double cx = cima.x() * co - esq.x() * si, cy = cima.y() * co - esq.y() * si, cz = cima.z() * co - esq.z() * si;
-            int b = (int) (255 * p[7]);
-            int cor = (b << 16) | (b << 8) | b;
+            int cr = (int) Math.min(255, 255 * p[7] * p[8]), cg = (int) Math.min(255, 255 * p[7] * p[9]), cb = (int) Math.min(255, 255 * p[7] * p[10]);
+            int cor = (cr << 16) | (cg << 8) | cb;
             vt(vc, m, x - ex - cx, y - ey - cy, z - ez - cz, cor, 255, 0, 1);
             vt(vc, m, x + ex - cx, y + ey - cy, z + ez - cz, cor, 255, 1, 1);
             vt(vc, m, x + ex + cx, y + ey + cy, z + ez + cz, cor, 255, 1, 0);
@@ -319,21 +366,76 @@ final class DesenhoYog {
 
     private static void bolhas(Matrix4f m, VertexConsumer vc, double cx, double cy, double cz, double tempo) {
         int[][] cor = new int[BL + 1][BJ + 1];
+        int np = PERFIL.length;
+        double[][] px = new double[np][VM + 1], py = new double[np][VM + 1], pz = new double[np][VM + 1];
+        int[][] pc = new int[np][VM + 1];
         for (int b = 0; b < nBolhas; b++) {
             double ox = BOX[b], oy = BOY[b], oz = BOZ[b], r = BOR[b];
             double pulso = 0.07 * Math.sin(tempo * 0.9 + b * 1.7);
-            for (int i = 0; i <= BL; i++) {
-                for (int j = 0; j <= BJ; j++) {
-                    cor[i][j] = luz(ESX[i][j], ESY[i][j], ESZ[i][j], ox + ESX[i][j] * r, oy + ESY[i][j] * r, oz + ESZ[i][j] * r,
-                            cx, cy, cz, BOLHA, pulso);
+            if (!VENTOSA[b]) {
+                for (int i = 0; i <= BL; i++) {
+                    for (int j = 0; j <= BJ; j++) {
+                        cor[i][j] = luz(ESX[i][j], ESY[i][j], ESZ[i][j], ox + ESX[i][j] * r, oy + ESY[i][j] * r, oz + ESZ[i][j] * r,
+                                cx, cy, cz, BOLHA, pulso);
+                    }
+                }
+                for (int i = 0; i < BL; i++) {
+                    for (int j = 0; j < BJ; j++) {
+                        v(vc, m, ox + ESX[i][j] * r, oy + ESY[i][j] * r, oz + ESZ[i][j] * r, cor[i][j], 255);
+                        v(vc, m, ox + ESX[i + 1][j] * r, oy + ESY[i + 1][j] * r, oz + ESZ[i + 1][j] * r, cor[i + 1][j], 255);
+                        v(vc, m, ox + ESX[i + 1][j + 1] * r, oy + ESY[i + 1][j + 1] * r, oz + ESZ[i + 1][j + 1] * r, cor[i + 1][j + 1], 255);
+                        v(vc, m, ox + ESX[i][j + 1] * r, oy + ESY[i][j + 1] * r, oz + ESZ[i][j + 1] * r, cor[i][j + 1], 255);
+                    }
+                }
+                continue;
+            }
+            // ventosa: o perfil girado em volta da normal da superfície
+            double nx = BNX[b], ny = BNY[b], nz = BNZ[b];
+            double ax = Math.abs(ny) < 0.9 ? 0 : 1, ay = Math.abs(ny) < 0.9 ? 1 : 0;
+            double t1x = ay * nz, t1y = -ax * nz, t1z = ax * ny - ay * nx; // a × n
+            double tl = Math.sqrt(t1x * t1x + t1y * t1y + t1z * t1z);
+            t1x /= tl;
+            t1y /= tl;
+            t1z /= tl;
+            double t2x = ny * t1z - nz * t1y, t2y = nz * t1x - nx * t1z, t2z = nx * t1y - ny * t1x;
+            for (int k = 0; k < np; k++) {
+                double pr = PERFIL[k][0] * r, ph = PERFIL[k][1] * r;
+                // a normal do perfil: média dos dois trechos vizinhos
+                int k0 = Math.max(0, k - 1), k1 = Math.min(np - 1, k + 1);
+                double dr = PERFIL[k1][0] - PERFIL[k0][0], dh = PERFIL[k1][1] - PERFIL[k0][1];
+                double qr = -dh, qh = dr; // perpendicular ao trecho (apontando para fora/cima)
+                if (k == np - 1) {
+                    qr = 0;
+                    qh = 1;
+                }
+                double ql = Math.sqrt(qr * qr + qh * qh);
+                qr /= ql;
+                qh /= ql;
+                for (int j = 0; j <= VM; j++) {
+                    double a = 2 * Math.PI * j / VM, co = Math.cos(a), si = Math.sin(a);
+                    double rx = t1x * co + t2x * si, ry = t1y * co + t2y * si, rz = t1z * co + t2z * si;
+                    px[k][j] = ox + rx * pr + nx * ph;
+                    py[k][j] = oy + ry * pr + ny * ph;
+                    pz[k][j] = oz + rz * pr + nz * ph;
+                    double vnx = -rx * qr + nx * qh, vny = -ry * qr + ny * qh, vnz = -rz * qr + nz * qh;
+                    if (k <= 2) {
+                        vnx = rx * Math.abs(qr) + nx * qh;
+                        vny = ry * Math.abs(qr) + ny * qh;
+                        vnz = rz * Math.abs(qr) + nz * qh;
+                    }
+                    int c = luz(vnx, vny, vnz, px[k][j], py[k][j], pz[k][j], cx, cy, cz, BOLHA, pulso);
+                    // a borda de cima acende; o fundo do centro é escuro
+                    if (k == 2 || k == 3) c = mix(c, FOGO, 0.35 + pulso);
+                    if (k >= np - 2) c = mix(c, 0x070101, 0.7);
+                    pc[k][j] = c;
                 }
             }
-            for (int i = 0; i < BL; i++) {
-                for (int j = 0; j < BJ; j++) {
-                    v(vc, m, ox + ESX[i][j] * r, oy + ESY[i][j] * r, oz + ESZ[i][j] * r, cor[i][j], 255);
-                    v(vc, m, ox + ESX[i + 1][j] * r, oy + ESY[i + 1][j] * r, oz + ESZ[i + 1][j] * r, cor[i + 1][j], 255);
-                    v(vc, m, ox + ESX[i + 1][j + 1] * r, oy + ESY[i + 1][j + 1] * r, oz + ESZ[i + 1][j + 1] * r, cor[i + 1][j + 1], 255);
-                    v(vc, m, ox + ESX[i][j + 1] * r, oy + ESY[i][j + 1] * r, oz + ESZ[i][j + 1] * r, cor[i][j + 1], 255);
+            for (int k = 0; k < np - 1; k++) {
+                for (int j = 0; j < VM; j++) {
+                    v(vc, m, px[k][j], py[k][j], pz[k][j], pc[k][j], 255);
+                    v(vc, m, px[k + 1][j], py[k + 1][j], pz[k + 1][j], pc[k + 1][j], 255);
+                    v(vc, m, px[k + 1][j + 1], py[k + 1][j + 1], pz[k + 1][j + 1], pc[k + 1][j + 1], 255);
+                    v(vc, m, px[k][j + 1], py[k][j + 1], pz[k][j + 1], pc[k][j + 1], 255);
                 }
             }
         }
@@ -458,7 +560,7 @@ final class DesenhoYog {
             double ix = q[9], iy = q[10], iz = q[11], dx = q[3], dy = q[4], dz = q[5];
             double ux = iy * dz - iz * dy, uy = iz * dx - ix * dz, uz = ix * dy - iy * dx;
             double ox = q[0] + ix * r * 1.03, oy = q[1] + iy * r * 1.03, oz = q[2] + iz * r * 1.03;
-            double fora = r * 0.42, dentro = fora * 0.55;
+            double fora = r * 0.5, dentro = fora * 0.5;
             int a = (int) (150 + 80 * Math.sin(tempo * 1.3 + s * 0.7 + k));
             int seg = 10;
             for (int i = 0; i < seg; i++) {

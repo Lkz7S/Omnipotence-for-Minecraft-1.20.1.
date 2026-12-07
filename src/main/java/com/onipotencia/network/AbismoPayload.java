@@ -10,6 +10,8 @@ import net.minecraft.network.FriendlyByteBuf;
 public record AbismoPayload(byte acao) {
     public static final byte RENASCER = 0;
     public static final byte CHEGOU = 1;
+    /** Você está vivo no servidor: a tela de morte que ficou no cliente fecha. */
+    public static final byte FECHAR = 2;
 
     public void encode(FriendlyByteBuf buf) {
         buf.writeByte(acao);

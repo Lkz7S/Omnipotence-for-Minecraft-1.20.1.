@@ -149,13 +149,16 @@ public final class AbismoCliente {
     // A tela de morte
     // =====================================================================
 
-    /** O que o Yog-Sothoth apagou ("dano:..." e "codigo:classe"). */
+    /** O que o Yog-Sothoth apagou ("dano:...", "codigo:classe", "mod:nome"). */
     private static final Set<String> APAGADAS = ConcurrentHashMap.newKeySet();
     /** Tiques em que a tela de morte não abre (o resgate está acontecendo). */
     private static int resgate = 0;
-    /** A classe de outro mod que abriu a tela de morte que está aberta agora (null se foi o jogo). */
+    /** A classe@mod de outro mod que abriu a tela de morte que está aberta agora (null se foi o jogo). */
     private static String forcada = null;
     private static int tiquesForcada = 0;
+    /** Quantas vezes seguidas a tela de morte foi segurada esperando o servidor confirmar a morte. */
+    private static int segurada = 0;
+    private static int vivoNaTela = 0, mortoNaTela = 0;
 
     public static void apagadas(List<String> lista) {
         APAGADAS.clear();
@@ -164,11 +167,27 @@ public final class AbismoCliente {
 
     public static void receber(AbismoPayload p) {
         Minecraft mc = Minecraft.getInstance();
-        resgate = p.acao() == AbismoPayload.RENASCER ? 200 : 60;
+        resgate = p.acao() == AbismoPayload.RENASCER ? 200 : p.acao() == AbismoPayload.FECHAR ? 20 : 60;
         forcada = null;
-        if (mc.screen instanceof DeathScreen) mc.setScreen(null);
+        segurada = 0;
+        if (mc.screen instanceof DeathScreen || mc.screen instanceof DeathScreen.TitleConfirmScreen) mc.setScreen(null);
         if (p.acao() == AbismoPayload.RENASCER && mc.player != null) mc.player.respawn();
     }
+
+    private static boolean vivo(Minecraft mc) {
+        return mc.player != null && mc.player.getHealth() > 0.0F && !mc.player.isDeadOrDying();
+    }
+
+    /** A tela de morte veio do pacote de morte do servidor (morte de verdade)? */
+    private static boolean doServidor() {
+        try {
+            return STACK.walk(s -> s.anyMatch(f -> f.getClassName().equals("net.minecraft.client.multiplayer.ClientPacketListener")));
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    private static final StackWalker STACK = StackWalker.getInstance();
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void aoAbrirTela(ScreenEvent.Opening event) {
@@ -179,15 +198,23 @@ public final class AbismoCliente {
             event.setCanceled(true);
             return;
         }
-        String quem = MorteContinua.quemChamou();
-        if (quem == null) return; // o próprio jogo abriu (morte de verdade): o servidor já conta
         if (!APAGADAS.isEmpty() && MorteContinua.codigoNaPilha(APAGADAS)) {
             event.setCanceled(true); // uma linha apagada tentando abrir a tela de morte: não vale mais
             return;
         }
-        forcada = quem;
+        boolean servidor = doServidor();
+        if (!servidor && !APAGADAS.isEmpty() && segurada < 40) {
+            // a vida zerou só aqui no cliente (o servidor não mandou morrer): antes de mostrar, pergunta ao servidor
+            if (segurada % 20 == 0) Rede.sendToServer(new TelaDeMortePayload(""));
+            segurada++;
+            event.setCanceled(true);
+            return;
+        }
+        MorteContinua.Origem o = MorteContinua.origem();
+        if (o == null || servidor) return; // o próprio jogo abriu (morte de verdade): o servidor já conta
+        forcada = o.classe() + "@" + (o.modulo() == null ? "" : o.modulo());
         tiquesForcada = 0;
-        Rede.sendToServer(new TelaDeMortePayload(quem));
+        Rede.sendToServer(new TelaDeMortePayload(forcada));
     }
 
     @SubscribeEvent
@@ -195,13 +222,32 @@ public final class AbismoCliente {
         if (event.phase != TickEvent.Phase.END) return;
         if (resgate > 0) resgate--;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || !(mc.screen instanceof DeathScreen)) {
+        if (mc.player == null) {
             forcada = null;
             return;
         }
-        // tela de morte forçada e você vivo: a cada 8 s ela conta de novo (presa na tela é morrer de novo e de novo)
-        if (forcada != null && mc.player.getHealth() > 0.0F && !mc.player.isDeadOrDying() && ++tiquesForcada % 160 == 0) {
-            Rede.sendToServer(new TelaDeMortePayload(forcada));
+        boolean vivo = vivo(mc);
+        if (vivo) segurada = 0;
+        if (!(mc.screen instanceof DeathScreen)) {
+            forcada = null;
+            vivoNaTela = 0;
+            mortoNaTela = 0;
+            return;
+        }
+        if (vivo) {
+            mortoNaTela = 0;
+            // tela de morte com você vivo nunca é de verdade (o jogo fecha ela ao renascer): fecha
+            if (++vivoNaTela >= 10) {
+                vivoNaTela = 0;
+                mc.setScreen(null);
+                return;
+            }
+            // e se foi outro mod que abriu, conta (presa na tela é morrer de novo e de novo)
+            if (forcada != null && ++tiquesForcada % 160 == 0) Rede.sendToServer(new TelaDeMortePayload(forcada));
+        } else {
+            vivoNaTela = 0;
+            // morto aqui e o botão de renascer não resolve? a cada 3 s o servidor confere se você está vivo lá
+            if (++mortoNaTela % 60 == 0) Rede.sendToServer(new TelaDeMortePayload(""));
         }
     }
 
@@ -210,5 +256,6 @@ public final class AbismoCliente {
         APAGADAS.clear();
         resgate = 0;
         forcada = null;
+        segurada = 0;
     }
 }

@@ -58,12 +58,15 @@ public final class MorteContinua {
     private static final long JANELA = 180L * 20L;  // a mesma causa 3 vezes em 3 minutos
     private static final int VEZES = 3;
 
-    /** Uma morte: quando, o dano, a classe de outro mod que matou (ou null) e como o Yog-Sothoth descreve. */
-    public record Morte(long tique, String dano, String codigo, Component descricao) {
+    /** Uma morte: quando, o dano, a classe de outro mod que matou e o mod dela (ou null), e como o Yog-Sothoth descreve. */
+    public record Morte(long tique, String dano, String codigo, String modulo, Component descricao) {
         String chave() {
-            return codigo != null ? "codigo:" + codigo : "dano:" + dano;
+            return modulo != null ? "mod:" + modulo : codigo != null ? "codigo:" + codigo : "dano:" + dano;
         }
     }
+
+    /** De onde veio: a primeira classe de outro mod na pilha e o mod (módulo) dela. */
+    public record Origem(String classe, String modulo) {}
 
     /** O que foi apagado numa chamada: as marcas e as descrições (para a fala). */
     public record Apagamento(int mortes, List<Component> causas, List<String> linhas, List<String> marcas) {}
@@ -79,6 +82,8 @@ public final class MorteContinua {
     }
 
     private static final Map<UUID, Ciclo> CICLOS = new HashMap<>();
+    /** Quem está numa morte de verdade (o evento passou), até renascer. */
+    private static final Set<UUID> MORRENDO = ConcurrentHashMap.newKeySet();
     private static final Map<UUID, Set<String>> APAGADAS = new ConcurrentHashMap<>();
 
     // =====================================================================
@@ -113,7 +118,8 @@ public final class MorteContinua {
         long t = agora(sp);
         if (c.morto && t - c.ultimaContada < 40) return; // a mesma morte avisada duas vezes
         c.morto = true;
-        contar(sp, c, morte(t, event.getSource(), quemChamou()));
+        MORRENDO.add(sp.getUUID());
+        contar(sp, c, morte(t, event.getSource(), origem()));
     }
 
     /** Antes de virar o corpo novo: se a morte não teve evento, a causa é o último dano que ele levou. */
@@ -122,6 +128,7 @@ public final class MorteContinua {
         if (!event.isWasDeath() || !(event.getOriginal() instanceof ServerPlayer velho) || !onipotente(velho)) return;
         Ciclo c = ciclo(velho);
         if (!c.morto) c.semEvento = morte(agora(velho), velho.getLastDamageSource(), null);
+        MORRENDO.remove(velho.getUUID());
     }
 
     @SubscribeEvent
@@ -130,22 +137,47 @@ public final class MorteContinua {
         Ciclo c = ciclo(sp);
         if (!c.morto) {
             Morte m = c.semEvento != null ? c.semEvento : morte(agora(sp), null, null);
-            contar(sp, c, new Morte(agora(sp), m.dano(), m.codigo(), m.descricao()));
+            contar(sp, c, new Morte(agora(sp), m.dano(), m.codigo(), m.modulo(), m.descricao()));
         }
         c.morto = false;
         c.semEvento = null;
         c.referencia = agora(sp);
+        MORRENDO.remove(sp.getUUID());
     }
 
     /** O cliente avisou: uma tela de morte foi aberta (ou segue aberta) à força por outro mod, com o jogador vivo. */
     public static void telaForcada(ServerPlayer sp, String quem) {
-        if (quem == null || quem.isBlank() || quem.length() > 512 || !onipotente(sp)) return;
-        if (sp.isDeadOrDying()) return; // morte de verdade: os eventos já contam
+        if (quem == null || quem.length() > 600) return;
+        boolean vivo = !sp.isDeadOrDying() && sp.getHealth() > 0.0F && !sp.isRemoved();
+        if (quem.isBlank()) {
+            // consulta: o cliente está numa tela de morte, mas aqui você está vivo -> a vida certa e a tela fecha
+            if (vivo) reviverCliente(sp);
+            return;
+        }
+        if (!onipotente(sp) || !vivo) return; // morte de verdade: os eventos já contam
+        int arroba = quem.indexOf('@');
+        String classe = arroba >= 0 ? quem.substring(0, arroba) : quem;
+        String modulo = arroba >= 0 && arroba < quem.length() - 1 ? quem.substring(arroba + 1) : null;
         Ciclo c = ciclo(sp);
         long t = agora(sp);
         if (t - c.ultimaContada < 100) return; // a mesma tela
-        if (apagadas(sp).contains("codigo:" + quem)) return;
-        contar(sp, c, new Morte(t, "tela", quem, Component.translatable("onipotencia.yog.causa_tela")));
+        Set<String> marcas = apagadas(sp);
+        if (marcas.contains("codigo:" + classe) || (modulo != null && marcas.contains("mod:" + modulo))) {
+            reviverCliente(sp);
+            return;
+        }
+        contar(sp, c, new Morte(t, "tela", classe, modulo, Component.translatable("onipotencia.yog.causa_tela")));
+    }
+
+    /** Manda a vida de verdade para o cliente e fecha a tela de morte dele. */
+    public static void reviverCliente(ServerPlayer sp) {
+        try {
+            sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetHealthPacket(sp.getHealth(),
+                    sp.getFoodData().getFoodLevel(), sp.getFoodData().getSaturationLevel()));
+        } catch (Throwable ignored) {
+            // nada
+        }
+        Rede.sendToPlayer(sp, new com.onipotencia.network.AbismoPayload(com.onipotencia.network.AbismoPayload.FECHAR));
     }
 
     private static void contar(ServerPlayer sp, Ciclo c, Morte m) {
@@ -188,13 +220,14 @@ public final class MorteContinua {
     // Descrever a causa
     // =====================================================================
 
-    private static Morte morte(long t, DamageSource s, String codigo) {
+    private static Morte morte(long t, DamageSource s, Origem o) {
+        String codigo = o == null ? null : o.classe(), modulo = o == null ? null : o.modulo();
         if (s == null) {
-            return new Morte(t, "desconhecida", codigo, codigo != null
+            return new Morte(t, "desconhecida", codigo, modulo, codigo != null
                     ? Component.translatable("onipotencia.yog.causa_codigo")
                     : Component.translatable("onipotencia.yog.causa_desconhecida"));
         }
-        return new Morte(t, assinatura(s), codigo, descrever(s));
+        return new Morte(t, assinatura(s), codigo, modulo, descrever(s));
     }
 
     /** "tipo|atacante": o tipo de dano e o tipo de quem causou (ou "-"). */
@@ -238,11 +271,33 @@ public final class MorteContinua {
         return false;
     }
 
-    /** A primeira classe de outro mod que está chamando isto agora (ou null se a morte veio do próprio jogo). */
-    public static String quemChamou() {
+    private static final StackWalker PILHA = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    private static final Set<String> MODULOS_DO_JOGO = Set.of("minecraft", "forge", "onipotencia", "fmlcore", "fmlloader",
+            "javafmllanguage", "lowcodelanguage", "mclanguage", "net.minecraftforge.eventbus", "org.spongepowered.mixin");
+
+    /** A primeira classe de outro mod que está chamando isto agora, e o mod dela (ou null se veio do próprio jogo). */
+    public static Origem origem() {
         try {
-            return StackWalker.getInstance().walk(s -> s.map(StackWalker.StackFrame::getClassName)
-                    .filter(c -> !doJogo(c)).map(MorteContinua::exterior).findFirst().orElse(null));
+            return PILHA.walk(s -> s.filter(f -> !doJogo(f.getClassName()))
+                    .map(f -> new Origem(exterior(f.getClassName()), modulo(f.getDeclaringClass()))).findFirst().orElse(null));
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    public static String quemChamou() {
+        Origem o = origem();
+        return o == null ? null : o.classe();
+    }
+
+    /** O mod (módulo nomeado) de uma classe; null se for do jogo ou não tiver nome. */
+    static String modulo(Class<?> c) {
+        try {
+            Module m = c.getModule();
+            if (m == null || !m.isNamed()) return null;
+            String n = m.getName();
+            if (n == null || MODULOS_DO_JOGO.contains(n) || n.startsWith("java.") || n.startsWith("jdk.")) return null;
+            return n;
         } catch (Throwable t) {
             return null;
         }
@@ -254,19 +309,22 @@ public final class MorteContinua {
         return i > 0 ? classe.substring(0, i) : classe;
     }
 
-    /** Alguma classe apagada está na pilha agora? */
+    /** Alguma classe apagada (ou classe de um mod apagado) está na pilha agora? */
     public static boolean codigoNaPilha(Set<String> marcas) {
         boolean tem = false;
         for (String m : marcas) {
-            if (m.startsWith("codigo:")) {
+            if (m.startsWith("codigo:") || m.startsWith("mod:")) {
                 tem = true;
                 break;
             }
         }
         if (!tem) return false;
         try {
-            return StackWalker.getInstance().walk(s -> s.map(StackWalker.StackFrame::getClassName)
-                    .filter(c -> !doJogo(c)).anyMatch(c -> marcas.contains("codigo:" + exterior(c))));
+            return PILHA.walk(s -> s.filter(f -> !doJogo(f.getClassName())).anyMatch(f -> {
+                if (marcas.contains("codigo:" + exterior(f.getClassName()))) return true;
+                String mod = modulo(f.getDeclaringClass());
+                return mod != null && marcas.contains("mod:" + mod);
+            }));
         } catch (Throwable t) {
             return false;
         }
@@ -296,7 +354,13 @@ public final class MorteContinua {
             if (m.codigo() != null) {
                 String c = "codigo:" + m.codigo();
                 if (marcas.add(c)) novas.add(c);
-                if (!linhas.contains(m.codigo())) linhas.add(m.codigo());
+                String linha = m.modulo() != null ? m.codigo() + " (mod " + m.modulo() + ")" : m.codigo();
+                if (!linhas.contains(linha)) linhas.add(linha);
+            }
+            if (m.modulo() != null) {
+                // o mod inteiro: o mesmo mod costuma matar por vários caminhos (o Flashfur do Omni-Mobs, por exemplo)
+                String md = "mod:" + m.modulo();
+                if (marcas.add(md)) novas.add(md);
             }
         }
         gravar(sp);
@@ -351,6 +415,7 @@ public final class MorteContinua {
     public static void aoSair(PlayerEvent.PlayerLoggedOutEvent event) {
         CICLOS.remove(event.getEntity().getUUID());
         APAGADAS.remove(event.getEntity().getUUID());
+        MORRENDO.remove(event.getEntity().getUUID());
     }
 
     // =====================================================================
@@ -370,6 +435,37 @@ public final class MorteContinua {
         Set<String> marcas = APAGADAS.get(sp.getUUID());
         if (marcas == null || marcas.isEmpty() || !onipotente(sp)) return false;
         return codigoNaPilha(marcas);
+    }
+
+    private static final ThreadLocal<Boolean> CONSERTANDO = ThreadLocal.withInitial(() -> false);
+
+    /**
+     * A vida mudou nos dados da entidade (até escrita direto, sem setHealth, como o Omni-Mobs faz). Se ela foi a zero por
+     * uma linha apagada, volta na hora: o cliente nem chega a ver a vida zerada.
+     */
+    public static void dadoMudou(net.minecraft.world.entity.LivingEntity e, net.minecraft.network.syncher.EntityDataAccessor<?> chave) {
+        if (!(e instanceof ServerPlayer sp) || CONSERTANDO.get()) return;
+        Set<String> marcas = APAGADAS.get(sp.getUUID());
+        if (marcas == null || marcas.isEmpty()) return;
+        @SuppressWarnings("unchecked")
+        net.minecraft.network.syncher.EntityDataAccessor<Float> vida = (net.minecraft.network.syncher.EntityDataAccessor<Float>) Blindagem.chaveVida();
+        if (vida == null || chave != vida) return;
+        Float v;
+        try {
+            v = sp.getEntityData().get(vida);
+        } catch (Throwable t) {
+            return;
+        }
+        if (v != null && !v.isNaN() && v > 0.0F) return;
+        if (MORRENDO.contains(sp.getUUID()) || !onipotente(sp) || !codigoNaPilha(marcas)) return;
+        CONSERTANDO.set(true);
+        try {
+            sp.getEntityData().set(vida, sp.getMaxHealth());
+        } catch (Throwable ignored) {
+            // nada
+        } finally {
+            CONSERTANDO.set(false);
+        }
     }
 
     /** Volta inteiro. */

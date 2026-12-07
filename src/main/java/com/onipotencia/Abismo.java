@@ -77,6 +77,11 @@ public final class Abismo {
         return l != null && l.dimension().equals(DOMINIO);
     }
 
+    /** Chamado e ainda não chegou: nada machuca até chegar ao domínio. */
+    public static boolean esperando(Player p) {
+        return ESPERANDO.containsKey(p.getUUID());
+    }
+
     public static boolean ocupado(ServerPlayer sp) {
         return VISITAS_ATIVAS.containsKey(sp.getUUID()) || ESPERANDO.containsKey(sp.getUUID()) || noDominio(sp.level());
     }
@@ -227,7 +232,8 @@ public final class Abismo {
                     ESPERANDO.remove(e.getKey());
                     entrar(sp, e.getValue().ap());
                 } else if (agora - e.getValue().desde() > 60) {
-                    // o cliente não renasceu sozinho: o servidor faz renascer (o evento de renascer traz ele para cá)
+                    // o cliente não renasceu sozinho: o servidor faz renascer (e espera de novo antes de tentar outra vez)
+                    ESPERANDO.put(e.getKey(), new Espera(agora, e.getValue().ap()));
                     try {
                         ServerGamePacketListenerImpl con = sp.connection;
                         ServerPlayer novo = server.getPlayerList().respawn(sp, false);
@@ -340,12 +346,12 @@ public final class Abismo {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void aoSerAtacado(LivingAttackEvent event) {
-        if (event.getEntity() instanceof Player && noDominio(event.getEntity().level())) event.setCanceled(true);
+        if (event.getEntity() instanceof Player p && (noDominio(p.level()) || esperando(p))) event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void aoMorrer(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer sp && noDominio(sp.level())) {
+        if (event.getEntity() instanceof ServerPlayer sp && (noDominio(sp.level()) || esperando(sp))) {
             event.setCanceled(true);
             MorteContinua.salvar(sp);
         }
