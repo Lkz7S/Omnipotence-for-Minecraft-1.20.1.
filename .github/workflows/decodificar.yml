@@ -1,0 +1,23 @@
+name: Decodificar modelo
+on:
+  push:
+    branches: [modelo-yog]
+    paths: [kraken.glb, decodificar.py, .github/workflows/decodificar.yml]
+permissions:
+  contents: write
+jobs:
+  decodificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install DracoPy numpy pillow
+      - run: python decodificar.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add malha.npz albedo.png metallic_roughness.png
+          git commit -m "Malha decodificada"
+          git push
