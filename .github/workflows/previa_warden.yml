@@ -1,0 +1,29 @@
+name: Prévia do Warden Cósmico
+on:
+  push:
+    branches: [modelo-yog]
+    paths: [previa_warden.py, .github/workflows/previa_warden.yml]
+permissions:
+  contents: write
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pillow
+      - name: Baixar o jogo 1.20.1
+        run: |
+          V=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | python -c "import json,sys; print([v['url'] for v in json.load(sys.stdin)['versions'] if v['id']=='1.20.1'][0])")
+          C=$(curl -s "$V" | python -c "import json,sys; print(json.load(sys.stdin)['downloads']['client']['url'])")
+          curl -s -o client.jar "$C"
+      - run: python previa_warden.py client.jar warden_previa.png warden_textura.png
+      - run: |
+          rm -f client.jar
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add warden_previa.png warden_textura.png
+          git commit -m "Prévia do Warden Cósmico"
+          git push
