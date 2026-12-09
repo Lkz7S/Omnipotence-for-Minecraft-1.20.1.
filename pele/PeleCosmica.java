@@ -102,13 +102,14 @@ public final class PeleCosmica {
     // Steve Cósmico
     // =====================================================================
 
-    private static final int CAMISA = 0, CALCA = 1, PELE = 2, CABELO = 3, OUTRO = 4, OLHO = 5, PUPILA = 6;
+    private static final int CAMISA = 0, CALCA = 1, PELE = 2, CABELO = 3, OUTRO = 4, BOCA = 5, OLHO = 6, PUPILA = 7;
     private static final float[][][] PALETA = {
             {{3, 18, 34}, {40, 210, 235}, {120, 90, 255}},
             {{6, 4, 30}, {110, 80, 240}, {60, 150, 255}},
             {{24, 6, 36}, {235, 95, 200}, {120, 90, 255}},
             {{4, 2, 10}, {90, 40, 170}, {30, 60, 140}},
-            {{8, 8, 20}, {80, 80, 150}, {50, 40, 110}}};
+            {{8, 8, 20}, {80, 80, 150}, {50, 40, 110}},
+            {{12, 2, 20}, {150, 45, 140}, {80, 50, 190}}};
 
     private static int classe(int argb, int x, int y) {
         int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
@@ -122,10 +123,14 @@ public final class PeleCosmica {
             if (h < 0) h += 360;
         }
         if (v > 0.85F && s < 0.2F) return OLHO;
-        if (y == 12 && x >= 8 && x < 16) return PUPILA;
+        // as pupilas: na linha dos olhos do rosto, os pixels azulados
+        if (y == 12 && x >= 8 && x < 16 && h >= 200 && h < 290 && s > 0.2F) return PUPILA;
         if (h >= 150 && h < 205 && s > 0.25F) return CAMISA;
         if (h >= 205 && h < 280 && s > 0.25F) return CALCA;
-        if (h >= 10 && h < 50 && v > 0.45F) return PELE;
+        if (h < 50 && s > 0.2F) {
+            if (v > 0.45F) return PELE;
+            if (v >= 0.33F) return BOCA; // a boca e a barba (a pele mais escura)
+        }
         if (v < 0.35F) return CABELO;
         return OUTRO;
     }
