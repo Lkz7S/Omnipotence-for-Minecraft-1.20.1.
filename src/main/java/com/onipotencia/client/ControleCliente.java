@@ -236,7 +236,7 @@ public final class ControleCliente {
     public static void camada(RenderGuiOverlayEvent.Pre event) {
         if (!cego()) return;
         if (event.getOverlay().id().equals(VanillaGuiOverlay.CHAT_PANEL.id()) && Minecraft.getInstance().screen instanceof ChatScreen) return;
-        event.setCanceled(true);
+        Hud.esconder(event);
     }
 
     /** Olhos abertos: as dicas, e o escuro crescendo com o olho abrindo enquanto você segura para acordá-lo. */

@@ -81,29 +81,59 @@ public final class ClientSetup {
         modEventBus.addListener(ClientSetup::registrarRenderizadores);
         modEventBus.addListener(ClientSetup::registrarCores);
         modEventBus.addListener(ClientSetup::registrarCeus);
-        MinecraftForge.EVENT_BUS.addListener(ClientSetup::aoTick);
-        MinecraftForge.EVENT_BUS.addListener(ClientSetup::aoAtacar);
-        MinecraftForge.EVENT_BUS.addListener(ClientSetup::aoDesenharHud);
-        MinecraftForge.EVENT_BUS.addListener(ClientSetup::aoMostrarDescricao);
-        MinecraftForge.EVENT_BUS.register(EfeitosEspaco.class);
-        MinecraftForge.EVENT_BUS.register(Lente.class);
-        MinecraftForge.EVENT_BUS.register(Transcendentes.class);
-        MinecraftForge.EVENT_BUS.register(ClienteHiper.class);
-        MinecraftForge.EVENT_BUS.register(TelaDimensional.class);
-        MinecraftForge.EVENT_BUS.register(Atmosfera.class);
-        MinecraftForge.EVENT_BUS.register(Cameras.class);
-        MinecraftForge.EVENT_BUS.register(AzathothCliente.class);
-        MinecraftForge.EVENT_BUS.register(ControleCliente.class);
-        MinecraftForge.EVENT_BUS.register(RaiosCliente.class);
-        MinecraftForge.EVENT_BUS.register(XRay.class);
-        MinecraftForge.EVENT_BUS.register(MiraCliente.class);
-        MinecraftForge.EVENT_BUS.register(Metamorfoses.class);
-        MinecraftForge.EVENT_BUS.register(EscalaCliente.class);
-        MinecraftForge.EVENT_BUS.addListener(ClientSetup::aoSair);
+        com.onipotencia.Vigia.registrar(ClientSetup.class); // aoTick, aoAtacar, aoDesenharHud, aoMostrarDescricao, aoSair
+        com.onipotencia.Vigia.registrar(EfeitosEspaco.class);
+        com.onipotencia.Vigia.registrar(Lente.class);
+        com.onipotencia.Vigia.registrar(Transcendentes.class);
+        com.onipotencia.Vigia.registrar(ClienteHiper.class);
+        com.onipotencia.Vigia.registrar(TelaDimensional.class);
+        com.onipotencia.Vigia.registrar(Atmosfera.class);
+        com.onipotencia.Vigia.registrar(Cameras.class);
+        com.onipotencia.Vigia.registrar(AzathothCliente.class);
+        com.onipotencia.Vigia.registrar(ControleCliente.class);
+        com.onipotencia.Vigia.registrar(RaiosCliente.class);
+        com.onipotencia.Vigia.registrar(XRay.class);
+        com.onipotencia.Vigia.registrar(MiraCliente.class);
+        com.onipotencia.Vigia.registrar(Metamorfoses.class);
+        com.onipotencia.Vigia.registrar(EscalaCliente.class);
+        com.onipotencia.Vigia.registrar(AbismoCliente.class);
+        com.onipotencia.Vigia.registrar(BarraChefe.class);
         ClienteHiper.instalar();
     }
 
-    private static void aoSair(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+    // ---- Aviso: outro mod mexeu na Onipotência (uma vez por mundo) ----
+
+    private static boolean avisouGanchos = false;
+    private static int eventosAvisados = 0;
+
+    private static Component culpado() {
+        return com.onipotencia.Vigia.pig2() ? Component.literal("Pig2 (pig2mod)")
+                : Component.translatable("onipotencia.aviso.outro_mod");
+    }
+
+    private static void avisarSabotagem(Minecraft mc) {
+        if (mc.player == null) return;
+        int ganchos = com.onipotencia.Vigia.ganchosDevolvidos();
+        if (!avisouGanchos && ganchos > 0 && mc.player.tickCount > 40) {
+            avisouGanchos = true;
+            mc.player.displayClientMessage(Component.translatable("onipotencia.aviso.ganchos", culpado(), ganchos)
+                    .withStyle(ChatFormatting.GOLD), false);
+        }
+        int d = com.onipotencia.Vigia.devolucoes;
+        if (d > eventosAvisados) {
+            if (eventosAvisados == 0) {
+                mc.player.displayClientMessage(Component.translatable("onipotencia.aviso.eventos", culpado())
+                        .withStyle(ChatFormatting.GOLD), false);
+            }
+            eventosAvisados = d;
+        }
+    }
+
+    @net.minecraftforge.eventbus.api.SubscribeEvent
+    public static void aoSair(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        avisouGanchos = false;
+        eventosAvisados = 0;
+        com.onipotencia.Vigia.devolucoes = 0;
         ClienteHiper.esquecer();
         AzathothCliente.esquecer();
         ControleCliente.esquecer();
@@ -120,6 +150,7 @@ public final class ClientSetup {
     /** O "céu" das dimensões sem céu (ponto, linha, plano, 4ª e o lado de fora): só a cor de fundo, sem sol, lua ou nuvens. */
     private static void registrarCeus(net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
         event.register(Cameras.EFEITO_VAZIO, new Cameras.EfeitoVazio());
+        event.register(AbismoCliente.EFEITO, new AbismoCliente.EfeitoAbismo());
     }
 
     private static void registrarTeclas(RegisterKeyMappingsEvent event) {
@@ -144,6 +175,16 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.ESTRELA.get(), EstrelaRenderer::new);
         event.registerEntityRenderer(ModEntities.AZATHOTH.get(), CoracaoRenderer::new);
         event.registerEntityRenderer(ModEntities.FILHO.get(), FilhoRenderer::new);
+        event.registerEntityRenderer(ModEntities.HEROBRINE.get(), HerobrineCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.WARDEN.get(), WardenCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.EFEITO_COSMICO.get(), EfeitoCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.STEVE_COSMICO.get(), SteveCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.NOTCH_COSMICO.get(), NotchCosmicoRenderer::new);
+        event.registerEntityRenderer(ModEntities.GALINHA_COSMICA.get(), GalinhasRenderer.Cosmica::new);
+        event.registerEntityRenderer(ModEntities.GALINHA_CORROMPIDA.get(), GalinhasRenderer.Corrompida::new);
+        event.registerEntityRenderer(ModEntities.OVO_COSMICO.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.HEROBRINE_NORMAL.get(), ServoHumanoRenderer::new);
+        event.registerEntityRenderer(ModEntities.STEVE_NORMAL.get(), ServoHumanoRenderer::new);
     }
 
     /** O portal é tingido com a cor escolhida (a textura é cinza). */
@@ -151,9 +192,11 @@ public final class ClientSetup {
         event.register((estado, nivel, pos, indice) -> estado.getValue(PortalBlock.COR).rgb(), ModBlocks.PORTAL.get());
     }
 
-    private static void aoTick(TickEvent.ClientTickEvent event) {
+    @net.minecraftforge.eventbus.api.SubscribeEvent
+    public static void aoTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
+        avisarSabotagem(mc);
         while (ABRIR_INFINITO.consumeClick()) {
             if (mc.player != null && mc.screen == null) {
                 // O servidor confere se você é onipotente e manda abrir a tela
@@ -181,7 +224,8 @@ public final class ClientSetup {
     }
 
     /** Clique de ataque: se a criatura estiver longe demais para o Minecraft, o mod faz o ataque. */
-    private static void aoAtacar(InputEvent.InteractionKeyMappingTriggered event) {
+    @net.minecraftforge.eventbus.api.SubscribeEvent
+    public static void aoAtacar(InputEvent.InteractionKeyMappingTriggered event) {
         if (!event.isAttack()) return;
         if (ControleCliente.ativo()) return; // controlando Azathoth: o clique é dele
         Minecraft mc = Minecraft.getInstance();
@@ -217,7 +261,8 @@ public final class ClientSetup {
     }
 
     /** Tempo parado: tela levemente roxa e um aviso no topo. Na 4ª dimensão: mostra a camada W. */
-    private static void aoDesenharHud(RenderGuiEvent.Post event) {
+    @net.minecraftforge.eventbus.api.SubscribeEvent
+    public static void aoDesenharHud(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         GuiGraphics g = event.getGuiGraphics();
@@ -236,7 +281,8 @@ public final class ClientSetup {
     }
 
     /** Mostra "⚔ Dano onipotente: ∞" nos itens com dano personalizado. */
-    private static void aoMostrarDescricao(ItemTooltipEvent event) {
+    @net.minecraftforge.eventbus.api.SubscribeEvent
+    public static void aoMostrarDescricao(ItemTooltipEvent event) {
         ItemStack item = event.getItemStack();
         if (Encantos.temAlgum(item)) {
             // o jogo só mostraria até 255: aqui vai o nível de verdade

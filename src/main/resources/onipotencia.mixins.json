@@ -2,6 +2,7 @@
   "required": false,
   "minVersion": "0.8",
   "package": "com.onipotencia.mixin",
+  "plugin": "com.onipotencia.mixinplugin.GanchosIntactos",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "EntityMixin",
@@ -17,7 +18,12 @@
     "LevelMixin",
     "MinecraftServerMixin",
     "LivingEntityAcesso",
-    "RangedAttributeAcesso"
+    "RangedAttributeAcesso",
+    "ConnectionMixin",
+    "PlayerListMixin",
+    "StoredUserListMixin",
+    "StoredUserEntryAcesso",
+    "EntitySelectorMixin"
   ],
   "injectors": {
     "defaultRequire": 0
