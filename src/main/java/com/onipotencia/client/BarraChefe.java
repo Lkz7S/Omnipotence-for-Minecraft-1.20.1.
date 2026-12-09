@@ -35,7 +35,8 @@ import java.util.UUID;
  * - a barra larga com moldura, o preenchimento em degradê com estrelas e um brilho que passa, e o rastro branco do dano
  *   (o pedaço que acabou de ser tirado vai sumindo devagar);
  * - em cima da barra, a vida exata ("86,99 octilhões / 87,00 octilhões"), e embaixo a fase e o título.
- * O Herobrine Cósmico em violeta e azul; o Warden Cósmico em ciano, com a barra pulsando no ritmo do coração.
+ * O Herobrine Cósmico em violeta e azul; o Warden Cósmico em ciano, com a barra pulsando no ritmo do coração; o Notch
+ * Cósmico em verde de terminal, com zeros e uns correndo dentro da barra e a vida "∞ / ∞".
  */
 public final class BarraChefe {
     private static final int LARGURA = 240;
@@ -43,10 +44,11 @@ public final class BarraChefe {
             {0xC9A0FF, 0x8A63FF, 0x5AA8FF, 0xFFFFFF, 0xE58CFF},
             {0x3FF2DD, 0x1FA7B8, 0x9AF6FF, 0xFFFFFF, 0xA58CFF},
             {0xFFE680, 0x7FF0FF, 0x4A9CFF, 0xFFFFFF, 0xFFB84D},
-            {0xFFB0E8, 0xC98CFF, 0xFFFFFF, 0xFFE07A, 0xFF6FC0}};
-    private static final int[][] PREENCHE = {{0x7A2CFF, 0x3A8BFF}, {0x0E6A7E, 0x2FE8D6}, {0x2A6BFF, 0xFFD24A}, {0xB04CFF, 0xFF7AD0}};
-    private static final int[] FUNDO = {0xFF0B0620, 0xFF03161A, 0xFF0A0F24, 0xFF1A0820};
-    private static final String[] SUB = {"herobrine", "warden", "steve", "galinha"};
+            {0xFFB0E8, 0xC98CFF, 0xFFFFFF, 0xFFE07A, 0xFF6FC0},
+            {0x50FF90, 0x1FD06A, 0xC8FFD8, 0xFFFFFF, 0x7AFFB8}};
+    private static final int[][] PREENCHE = {{0x7A2CFF, 0x3A8BFF}, {0x0E6A7E, 0x2FE8D6}, {0x2A6BFF, 0xFFD24A}, {0xB04CFF, 0xFF7AD0}, {0x0B5A2A, 0x40FF80}};
+    private static final int[] FUNDO = {0xFF0B0620, 0xFF03161A, 0xFF0A0F24, 0xFF1A0820, 0xFF010A05};
+    private static final String[] SUB = {"herobrine", "warden", "steve", "galinha", "notch"};
     private static final Map<UUID, Float> RASTRO = new HashMap<>();
 
     private BarraChefe() {}
@@ -60,6 +62,7 @@ public final class BarraChefe {
             case "onipotencia.chefe.barra.warden" -> 1;
             case "onipotencia.chefe.barra.steve" -> 2;
             case "onipotencia.chefe.barra.galinha" -> 3;
+            case "onipotencia.chefe.barra.notch" -> 4;
             default -> -1;
         };
         if (estilo < 0) return;
@@ -81,7 +84,8 @@ public final class BarraChefe {
         Object[] args = tc.getArgs();
         Component nome = args.length > 0 && args[0] instanceof Component c ? c : Component.literal(args.length > 0 ? String.valueOf(args[0]) : "?");
         Component vida = args.length > 1 && args[1] instanceof Component c2 ? c2 : Component.literal(args.length > 1 ? String.valueOf(args[1]) : "?");
-        Component max = ChefeCosmico.vidaTexto(switch (estilo) {
+        boolean infinita = estilo == 4;
+        Component max = infinita ? Component.literal("∞") : ChefeCosmico.vidaTexto(switch (estilo) {
             case 0 -> HerobrineCosmico.VIDA_MAX;
             case 1 -> WardenCosmico.VIDA_MAX;
             case 2 -> com.onipotencia.entity.SteveCosmico.VIDA_MAX;
@@ -134,6 +138,7 @@ public final class BarraChefe {
             int s0 = (int) Math.max(x0, x0 + passa - 24), s1 = (int) Math.min(xp, x0 + passa), s2 = (int) Math.min(xp, x0 + passa + 24);
             if (s1 > s0) quadH(g, s0, yb, s1, yb + alturaBarra, 0x00FFFFFF, 0x90FFFFFF, true);
             if (s2 > s1 && s1 >= x0) quadH(g, s1, yb, s2, yb + alturaBarra, 0x90FFFFFF, 0x00FFFFFF, true);
+            if (infinita) codigoNaBarra(g, x0, yb, xp, alturaBarra, tempo);
             for (int i = 0; i < 26; i++) {
                 int sx = x0 + (int) ((i * 97.13F + Mth.sin(i * 3.1F) * 13) % LARGURA);
                 if (sx >= xp - 1) continue;
@@ -154,7 +159,7 @@ public final class BarraChefe {
         g.pose().popPose();
 
         // fase e título
-        Component sub = Component.translatable("onipotencia.chefe.fase", romano(fase)).append(" · ")
+        Component sub = Component.translatable("onipotencia.chefe.fase", infinita ? "∞" : romano(fase)).append(" · ")
                 .append(Component.translatable("onipotencia.chefe.sub." + SUB[estilo]));
         MutableComponent subC = colorido(sub.getString(), new int[]{cores[1], cores[0], cores[2]}, tempo * 0.3F, false);
         subC = subC.withStyle(subC.getStyle().withItalic(true));
@@ -162,6 +167,26 @@ public final class BarraChefe {
         g.pose().translate(cx, yb + alturaBarra + 4, 0);
         g.pose().scale(0.75F, 0.75F, 1.0F);
         g.drawString(fonte, subC, -fonte.width(subC) / 2, 0, 0xFFFFFF, true);
+        g.pose().popPose();
+    }
+
+    /** O Notch: zeros e uns correndo dentro da barra (bem pequenos, como um terminal). */
+    private static void codigoNaBarra(GuiGraphics g, int x0, int yb, int xp, int altura, float tempo) {
+        Font f = Minecraft.getInstance().font;
+        g.pose().pushPose();
+        g.pose().translate(0, yb + 1.5F, 0);
+        g.pose().scale(0.5F, 0.5F, 1.0F);
+        float desliza = (tempo * 0.8F) % 6.0F;
+        for (int i = 0; ; i++) {
+            float x = x0 + i * 3.0F - desliza;
+            if (x >= xp - 3) break;
+            if (x < x0) continue;
+            int troca = (int) (tempo / 3.0F) + i * 7;
+            String d = ((troca * 2654435761L) >>> 16 & 1) == 0 ? "0" : "1";
+            int alfa = 90 + (int) (80 * (0.5F + 0.5F * Mth.sin(tempo * 0.3F + i)));
+            g.drawString(f, d, (int) (x * 2), 0, (alfa << 24) | 0xC8FFD8, false);
+            g.drawString(f, ((troca * 40503L) >>> 8 & 1) == 0 ? "1" : "0", (int) (x * 2), 9, (alfa / 2 << 24) | 0x80FFB0, false);
+        }
         g.pose().popPose();
     }
 

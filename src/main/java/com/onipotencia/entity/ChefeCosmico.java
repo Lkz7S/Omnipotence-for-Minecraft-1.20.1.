@@ -61,7 +61,7 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
     protected ChefeCosmico(EntityType<? extends ChefeCosmico> tipo, Level level, BossEvent.BossBarColor cor) {
         super(tipo, level);
         this.vida = vidaMaxima();
-        this.barra = new ServerBossEvent(Component.translatable(chaveBarra(), this.getDisplayName(), vidaTexto(vida)), cor,
+        this.barra = new ServerBossEvent(Component.translatable(chaveBarra(), this.getDisplayName(), textoDaVida()), cor,
                 BossEvent.BossBarOverlay.PROGRESS);
         this.setPersistenceRequired();
         this.xpReward = 2000;
@@ -72,6 +72,21 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
 
     /** A chave do nome da barra (o cliente reconhece o chefe por ela e desenha a barra dele). */
     protected abstract String chaveBarra();
+
+    /** Vida infinita (o Notch Cósmico): nada finito tira dela, e nem um golpe só infinito; a barra mostra ∞. */
+    protected boolean vidaInfinita() {
+        return false;
+    }
+
+    private Component textoDaVida() {
+        return vidaInfinita() ? Component.literal("∞") : vidaTexto(vida);
+    }
+
+    /** Acaba com a vida de vez (o que está além do infinito alcança até a vida infinita). */
+    protected void zerarVida() {
+        vida = BigDecimal.ZERO;
+        mostrarVida();
+    }
 
     @Override
     protected void defineSynchedData() {
@@ -115,6 +130,7 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
     }
 
     public double fracao() {
+        if (vidaInfinita()) return vida != null && vida.signum() <= 0 ? 0.0 : 1.0;
         return vida == null ? 1.0 : vida.divide(vidaMaxima(), MathContext.DECIMAL64).doubleValue();
     }
 
@@ -136,6 +152,10 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
     }
 
     private void perder(double perda) {
+        if (vidaInfinita()) {
+            mostrarVida(); // ∞ − x = ∞
+            return;
+        }
         if (perda > 0) {
             if (Double.isInfinite(perda)) vida = BigDecimal.ZERO;
             else vida = vida.subtract(new BigDecimal(perda));
@@ -156,7 +176,7 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
 
     /** O golpe de um Onipotente (o dano da arma, já com a resistência): só derruba se passar de toda a vida que resta. */
     public void danoOnipotente(double efetivo) {
-        if (Double.isNaN(efetivo) || efetivo <= 0) return;
+        if (Double.isNaN(efetivo) || efetivo <= 0 || vidaInfinita()) return;
         if (Double.isInfinite(efetivo) || new BigDecimal(efetivo).compareTo(vida) >= 0) {
             vida = BigDecimal.ZERO;
             mostrarVida();
@@ -182,7 +202,7 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
         String chave = vida.round(new MathContext(4, RoundingMode.DOWN)).toString();
         if (!chave.equals(textoBarra) || this.tickCount % 100 == 0) {
             textoBarra = chave;
-            barra.setName(Component.translatable(chaveBarra(), this.getDisplayName(), vidaTexto(vida)));
+            barra.setName(Component.translatable(chaveBarra(), this.getDisplayName(), textoDaVida()));
         }
         if (this.entityData.get(FASE) != f) this.entityData.set(FASE, f);
         if (f > faseAnunciada) {
@@ -235,6 +255,7 @@ public abstract class ChefeCosmico extends PathfinderMob implements Enemy {
 
     /** O dano de cada ataque é a própria vida do chefe (finito: 87 octilhões, 55 octilhões...). */
     protected float forca() {
+        if (vidaInfinita()) return Float.MAX_VALUE;
         if (vida == null) return (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
         return (float) Math.min(Float.MAX_VALUE, Math.max(1.0, vida.doubleValue()));
     }

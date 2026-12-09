@@ -59,6 +59,8 @@ public final class ModItems {
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.WARDEN, 0x03161a, 0x2fe0d0, new Item.Properties()));
     public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_STEVE_COSMICO = ITEMS.register("steve_cosmico_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.STEVE_COSMICO, 0x0a1a40, 0xffd24a, new Item.Properties()));
+    public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_NOTCH_COSMICO = ITEMS.register("notch_cosmico_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.NOTCH_COSMICO, 0x03140c, 0x40ff80, new Item.Properties()));
     public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_GALINHA_COSMICA = ITEMS.register("galinha_cosmica_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.GALINHA_COSMICA, 0x8a6cff, 0xff6fc0, new Item.Properties()));
     public static final RegistryObject<net.minecraftforge.common.ForgeSpawnEggItem> OVO_GALINHA_CORROMPIDA = ITEMS.register("galinha_corrompida_spawn_egg",

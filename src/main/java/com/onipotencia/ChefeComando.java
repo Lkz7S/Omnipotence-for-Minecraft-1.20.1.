@@ -16,12 +16,16 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** "invocar o steve cósmico", "invocar a galinha cósmica" (e "matar ..." para mandar embora). */
+/** "invocar o steve cósmico", "invocar o notch cósmico", "invocar a galinha cósmica" (e "matar ..." para mandar embora). */
 public final class ChefeComando {
     private ChefeComando() {}
 
     static void steve(ServerPlayer p, Desejos.Pedido d) {
         invocar(p, d, ModEntities.STEVE_COSMICO.get(), SteveCosmico.class, 60.0, 2, "steve");
+    }
+
+    static void notch(ServerPlayer p, Desejos.Pedido d) {
+        invocar(p, d, ModEntities.NOTCH_COSMICO.get(), com.onipotencia.entity.NotchCosmico.class, 10.0, 2, "notch");
     }
 
     static void galinha(ServerPlayer p, Desejos.Pedido d) {

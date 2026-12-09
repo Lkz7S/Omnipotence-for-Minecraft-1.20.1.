@@ -1128,6 +1128,8 @@ public final class Desejos {
                 "warden cosmico", "wardens cosmicos", "cosmic warden", "cosmic wardens");
         prioridade(def("steve_cosmico", true, ChefeComando::steve),
                 "steve cosmico", "steves cosmicos", "cosmic steve", "cosmic steves");
+        prioridade(def("notch_cosmico", true, ChefeComando::notch),
+                "notch cosmico", "notchs cosmicos", "notches cosmicos", "cosmic notch", "cosmic notches");
         prioridade(def("galinha_cosmica", true, ChefeComando::galinha),
                 "galinha cosmica", "galinhas cosmicas", "cosmic chicken", "cosmic chickens", "gallina cosmica", "gallinas cosmicas");
         // raio X antes de "raio" (o raio que cai do céu)
@@ -2545,7 +2547,7 @@ public final class Desejos {
     private static final String[] TOPICOS_AJUDA = {
             "poderes", "numeros", "corpo", "efeitos", "itens", "mao", "criaturas", "matar", "alma", "existencia",
             "elementos", "tempo", "mundo", "regras", "destruicao", "viagem", "dimensoes", "quarta", "comportamento", "clones",
-            "controle", "golpe", "niveis", "velocidades", "telecinese", "transcendencia", "transmutacao", "leis", "planos", "hiperespaco", "axiomas", "observatorio", "azathoth", "filho", "herobrine", "warden_cosmico", "steve_cosmico", "galinha_cosmica", "visao_raiox", "metamorfose", "portais", "estruturas", "catastrofes", "espaco", "fim", "comandos", "varios", "outros"};
+            "controle", "golpe", "niveis", "velocidades", "telecinese", "transcendencia", "transmutacao", "leis", "planos", "hiperespaco", "axiomas", "observatorio", "azathoth", "filho", "herobrine", "warden_cosmico", "steve_cosmico", "notch_cosmico", "galinha_cosmica", "visao_raiox", "metamorfose", "portais", "estruturas", "catastrofes", "espaco", "fim", "comandos", "varios", "outros"};
 
     private static void ajuda(ServerPlayer p, Pedido d) {
         responder(p, Component.translatable("onipotencia.ajuda.titulo").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));

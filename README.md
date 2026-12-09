@@ -186,9 +186,17 @@ O **Yog-Sothoth** não pode ser invocado, nem apagado, nem nada (pedir isso ao I
 - Ao morrer, cai e deixa 16 estrelas do Nether, fragmentos de eco e catalisadores de sculk. "matar o warden cósmico" o manda de volta ao vazio.
 
 ### ⚡ Steve Cósmico (chefe de 585 octilhões de vida, 50 blocos de altura)
-"invocar o steve cósmico" (ou o **ovo**, ou `/summon onipotencia:steve_cosmico`): um raio cai e ele se ergue, o Steve com **50 blocos de altura**, feito de espaço (a pele do Steve virada em cosmos na hora: camisa de nebulosa ciano, calça índigo, estrelas, olhos acesos) e **em 3D** (cada pixel um cubinho).
+"invocar o steve cósmico" (ou o **ovo**, ou `/summon onipotencia:steve_cosmico`): um raio cai e ele se ergue, o Steve com **50 blocos de altura**, feito de espaço (a pele do Steve virada em cosmos na hora, **em alta, 512x512**: camisa de nebulosa ciano, calça de galáxia índigo, rosto de nebulosa magenta-violeta, cabelo de vazio estrelado, uma **galáxia em espiral no peito**, estrelas com brilho em cruz e olhos acesos) e **em 3D** (cada pixel um cubinho).
 - **585 octilhões de vida** e o dano de cada golpe é essa vida inteira. **O golpe dele passa até pelo modo criativo** (mata no criativo sem precisar de /kill), e ele **resiste ao /kill**.
 - ⚡ **Soco** · ⚡ **Investida** (três avanços seguidos, rapidíssimos, atropelando tudo) · ⚡ **Chuva de Raios** (dezenas de raios caindo em quem estiver em volta, sem pôr fogo no mundo) · ⚡ **Feixes de Luz** (dos olhos; dos olhos e das mãos nas fases finais) · ⚡ **Explosões Cósmicas** (estrelas que nascem no ar e explodem em cascas de luz) · ⚡ **Buraco Negro** · ⚡ **Invocar Steves** (dois a cada dois minutos).
+
+### ▣ Notch Cósmico (chefe de vida infinita)
+"invocar o notch cósmico" (ou o **ovo**, ou `/summon onipotencia:notch_cosmico`): linhas de código descem do céu e ele é compilado, o dobro do tamanho de um jogador, flutuando, com uma **pele original de espaço e código** (vazio com nebulosa verde, linhas de código descendo pelo corpo, "{ }" aceso no peito, olhos verdes) em 3D e um **anel de código** girando em volta.
+- **Vida infinita (∞):** nada finito tira dela, e nem um golpe só infinito (∞ − ∞ continua ∞). Só o que está **além do infinito** (o golpe **ℵ transfinito** ou **Ω absoluto** do Onipotente) o derruba. Resiste ao /kill.
+- **Todo ataque dele é dano infinito** (o ∞ do mod: passa pelo criativo, armadura, encantamentos, efeitos e totem).
+- **Ritmo:** cada coisa que ele faz leva **no máximo 1 segundo**, e passado esse segundo ele já pode fazer de novo.
+- ▣ **Golpe Infinito** (o "M1" dele, uma vez por segundo) · ▣ **/tp** (some e aparece atrás do alvo, e já emenda o golpe) · ▣ **Chuva de Código** (colunas de caracteres caindo em volta do alvo por 4 s; quem fica dentro é apagado) · ▣ **Jaula de Código** (barras de código prendem o alvo; em 2 s ela "compila") · ▣ **delete()** (escreve "delete(alvo);" em cima do alvo, e meio segundo depois ele deixa de existir) · ▣ **Feixe de Dados** · ▣ **Zona de Glitch** (5 s jogando quem está dentro de um lado para o outro, cego e tonto; quando trava, apaga quem ficou) · ▣ **void** (buraco negro de 10 s).
+- A barra dele é verde de terminal, com zeros e uns correndo dentro e a vida "∞ / ∞". Ao cair, deixa maçãs douradas encantadas, estrelas do Nether e um bloco de comando.
 
 ### 🥚 Galinha Cósmica (chefe de 1 octilhão de vida)
 "invocar a galinha cósmica" (ou "2 galinhas cósmicas", ou o **ovo**): uma galinha de uns 4 blocos feita de nebulosa e estrelas, com a crista magenta e o bico dourado acesos.
@@ -196,7 +204,7 @@ O **Yog-Sothoth** não pode ser invocado, nem apagado, nem nada (pedir isso ao I
 - 🥚 **Bicada** · 🥚 **Ovos Cósmicos** (rajadas de três; mais nas fases finais) · 🥚 **Chuva de Ovos** (ovos jogados para o alto caindo em volta do alvo) · 🥚 **Ovo-Buraco-Negro** (vira um buraco negro de 10 s onde cair).
 
 ### 📊 Barras de vida dos chefes
-As barras do Herobrine Cósmico, do Warden Cósmico, do Steve Cósmico e da Galinha Cósmica são desenhadas do nosso jeito (a barra normal some só para eles): raios de luz girando atrás, o nome em negrito com as cores correndo letra por letra, a barra larga com moldura, degradê, estrelas e um brilho que passa, o **rastro branco do dano** (o pedaço que acabou de ser tirado some devagar), a vida exata em cima ("86,99 octilhões / 87,00 octilhões") e a fase embaixo. A do Herobrine é violeta e azul, a do Warden ciano (pulsando no ritmo do coração), a do Steve azul e dourada, e a da Galinha rosa e violeta.
+As barras do Herobrine Cósmico, do Warden Cósmico, do Steve Cósmico, do Notch Cósmico e da Galinha Cósmica são desenhadas do nosso jeito (a barra normal some só para eles): raios de luz girando atrás, o nome em negrito com as cores correndo letra por letra, a barra larga com moldura, degradê, estrelas e um brilho que passa, o **rastro branco do dano** (o pedaço que acabou de ser tirado some devagar), a vida exata em cima ("86,99 octilhões / 87,00 octilhões") e a fase embaixo. A do Herobrine é violeta e azul, a do Warden ciano (pulsando no ritmo do coração), a do Steve azul e dourada, a do Notch verde de terminal ("∞ / ∞") e a da Galinha rosa e violeta.
 
 ### 🌌 Manipulação de dimensões
 - **Viajar:** "vazio" (Vazio Absoluto), "reino celestial" (ilhas flutuantes), além de nether, end e mundo normal.
@@ -507,7 +515,7 @@ Todos os itens também aparecem numa aba própria do modo criativo.
    - ⚠️ A pasta `.github` começa com ponto e pode ficar oculta no Mac/Linux. Confira se ela subiu. Se não tiver subido, use **Add file → Create new file**, digite o caminho `.github/workflows/build.yml` e cole o conteúdo do arquivo.
 3. Clique em **Commit changes**.
 4. Abra a aba **Actions**. A compilação começa sozinha e leva uns 3 a 5 minutos.
-5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.31.jar`.
+5. Quando ficar verde ✅, clique na execução e baixe **onipotencia-mod** em *Artifacts*. Dentro do zip está o `onipotencia-1.32.jar`.
 6. Coloque o `.jar` na pasta `mods` de uma instalação do Minecraft 1.20.1 com Forge (47.x).
 
 Toda vez que você alterar algum arquivo no GitHub, ele compila de novo automaticamente.

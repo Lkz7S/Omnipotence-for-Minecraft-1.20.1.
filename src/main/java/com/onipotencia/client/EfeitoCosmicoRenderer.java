@@ -67,6 +67,10 @@ public class EfeitoCosmicoRenderer extends EntityRenderer<EfeitoCosmico> {
             case EfeitoCosmico.NEBULOSA -> nebulosa(e, ps, buf, r, tempo);
             case EfeitoCosmico.ESPINHO -> espinho(e, ps, buf, r, e.comp(), cor);
             case EfeitoCosmico.SONICO -> sonico(e, ps, buf, r, e.comp(), cor, tempo);
+            case EfeitoCosmico.CODIGO -> chuvaDeCodigo(e, ps, buf, r, e.comp(), cor, tempo);
+            case EfeitoCosmico.JAULA -> jaula(e, ps, buf, r, e.comp(), cor, tempo);
+            case EfeitoCosmico.GLITCH -> glitch(e, ps, buf, r, tempo);
+            case EfeitoCosmico.TEXTO -> texto(ps, buf, e.texto(), r, e.cor(), e.forca());
             default -> {
             }
         }
@@ -263,6 +267,150 @@ public class EfeitoCosmicoRenderer extends EntityRenderer<EfeitoCosmico> {
                 anelEm(q, b, s, R * 0.82F, R, f0, f1, new int[]{cor[0], cor[1], cor[2], a}, new int[]{200, 255, 255, a / 3});
             }
         }
+        ps.popPose();
+    }
+
+    // =====================================================================
+    // Os do Notch Cósmico (código)
+    // =====================================================================
+
+    private static final String GLIFOS = "01{}[]()<>/\\;=+*#$%&!?:|~^ABCDEFXYZ0101";
+    private static final String[] ERROS = {"NaN", "null", "0xDEAD", "ERR", "404", "∞", "segfault", "void", "-1", "EOF", "0xFFFF"};
+
+    private static float sorteio(int a, int b, int c) {
+        int h = a * 374761393 + b * 668265263 + c * 1442695041;
+        h = (h ^ (h >>> 13)) * 1274126177;
+        h ^= h >>> 16;
+        return (h & 0xFFFFFF) / (float) 0xFFFFFF;
+    }
+
+    private static int argb(int a, int[] c) {
+        a = Mth.clamp(a, 0, 255);
+        return (a << 24) | (c[0] << 16) | (c[1] << 8) | c[2];
+    }
+
+    /** Um caractere de frente para a câmera, em "pos" (relativo ao efeito), com "tam" blocos de altura. */
+    private void glifo(PoseStack ps, MultiBufferSource buf, String g, float x, float y, float z, float tam, int cor) {
+        if (((cor >>> 24) & 255) < 8) return; // a fonte trata alfa quase zero como opaco
+        ps.pushPose();
+        ps.translate(x, y, z);
+        ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
+        float k = tam / 9.0F;
+        ps.scale(-k, -k, k);
+        net.minecraft.client.gui.Font f = this.getFont();
+        f.drawInBatch(g, -f.width(g) / 2.0F, -4.0F, cor, false, ps.last().pose(), buf, net.minecraft.client.gui.Font.DisplayMode.NORMAL, 0, 15728880);
+        ps.popPose();
+    }
+
+    /** A chuva de código: colunas de caracteres caindo (a ponta branca, o rastro verde sumindo para cima). */
+    private void chuvaDeCodigo(EfeitoCosmico e, PoseStack ps, MultiBufferSource buf, float r, float altura, int[] cor, float tempo) {
+        float f = Mth.clamp(e.forca(), 0, 1);
+        if (f <= 0.02F || altura <= 0.5F) return;
+        int colunas = Mth.clamp((int) (r * r * 0.5F), 12, 48);
+        float tam = 0.55F;
+        int id = e.getId();
+        for (int c = 0; c < colunas; c++) {
+            float ang = sorteio(id, c, 1) * Mth.TWO_PI, dist = (float) Math.sqrt(sorteio(id, c, 2)) * r;
+            float cx = Mth.cos(ang) * dist, cz = Mth.sin(ang) * dist;
+            float vel = 6.0F + sorteio(id, c, 3) * 8.0F;
+            int rastro = 6 + (int) (sorteio(id, c, 4) * 10);
+            float ciclo = altura + rastro * tam;
+            float cabeca = altura - ((tempo * vel + sorteio(id, c, 5) * ciclo) % ciclo);
+            for (int k = 0; k < rastro; k++) {
+                float y = cabeca + k * tam;
+                if (y < 0 || y > altura) continue;
+                int linha = (int) Math.floor(y / tam);
+                int troca = (int) (tempo * (k == 0 ? 14 : 4));
+                char ch = GLIFOS.charAt((int) (sorteio(c, linha, troca) * GLIFOS.length()) % GLIFOS.length());
+                float sobe = 1.0F - k / (float) rastro;
+                int[] cc = k == 0 ? new int[]{225, 255, 230} : cor;
+                glifo(ps, buf, String.valueOf(ch), cx, y, cz, tam, argb((int) (255 * f * (0.15F + 0.85F * sobe)), cc));
+            }
+        }
+        // o chão aceso
+        anelHorizontal(ps.last().pose(), buf.getBuffer(TiposDesenho.BRILHO), r, Math.max(0.6F, r * 0.15F), 0.05F, cor, (int) (120 * f));
+    }
+
+    /** A jaula de código: barras de luz verde em volta, anéis no alto e embaixo, e números correndo pelas barras. */
+    private void jaula(EfeitoCosmico e, PoseStack ps, MultiBufferSource buf, float r, float altura, int[] cor, float tempo) {
+        float f = Mth.clamp(e.forca(), 0, 1);
+        if (f <= 0.02F) return;
+        Matrix4f m = ps.last().pose();
+        VertexConsumer b = buf.getBuffer(TiposDesenho.BRILHO);
+        int barras = 16;
+        Vector3f cima = new Vector3f(0, 1, 0);
+        float giro = tempo * 0.4F;
+        for (int i = 0; i < barras; i++) {
+            float a = giro + i * Mth.TWO_PI / barras;
+            Vector3f base = new Vector3f(Mth.cos(a) * r, 0, Mth.sin(a) * r);
+            cilindro(m, b, base, cima, altura, 0.05F, new int[]{200, 255, 210, (int) (220 * f)}, new int[]{200, 255, 210, (int) (220 * f)}, 6);
+            cilindro(m, b, base, cima, altura, 0.16F, new int[]{cor[0], cor[1], cor[2], (int) (70 * f)}, new int[]{cor[0], cor[1], cor[2], (int) (70 * f)}, 6);
+            // um número subindo por cada barra
+            float y = (tempo * 3.0F + i * 0.7F) % altura;
+            glifo(ps, buf, sorteio(i, (int) (tempo * 6), 9) > 0.5F ? "1" : "0", base.x * 1.04F, y, base.z * 1.04F, 0.45F,
+                    argb((int) (255 * f), new int[]{220, 255, 225}));
+        }
+        for (float y : new float[]{0.05F, altura * 0.5F, altura}) {
+            ps.pushPose();
+            ps.translate(0, y, 0);
+            anelHorizontal(ps.last().pose(), b, r, 0.25F, 0, cor, (int) (200 * f));
+            ps.popPose();
+        }
+    }
+
+    /** A zona de glitch: faixas de cor piscando (como imagem com defeito), mensagens de erro e um véu escuro. */
+    private void glitch(EfeitoCosmico e, PoseStack ps, MultiBufferSource buf, float r, float tempo) {
+        float f = Mth.clamp(e.forca(), 0, 1);
+        if (f <= 0.02F) return;
+        int quadro = (int) (tempo * 12);
+        int id = e.getId();
+        int[][] cores = {{255, 40, 200}, {40, 255, 255}, {60, 255, 110}, {255, 255, 255}, {255, 60, 60}};
+        VertexConsumer escuro = buf.getBuffer(TiposDesenho.ESCURO);
+        VertexConsumer b = buf.getBuffer(TiposDesenho.BRILHO);
+        for (int i = 0; i < 46; i++) {
+            float x = (sorteio(id + quadro, i, 1) - 0.5F) * 2 * r, y = sorteio(id + quadro, i, 2) * r * 1.4F, z = (sorteio(id + quadro, i, 3) - 0.5F) * 2 * r;
+            if (x * x + z * z > r * r) continue;
+            float w = 0.3F + sorteio(id + quadro, i, 4) * 2.2F, h = 0.05F + sorteio(id + quadro, i, 5) * 0.45F;
+            int[] c = cores[(int) (sorteio(id + quadro, i, 6) * cores.length) % cores.length];
+            boolean preto = sorteio(id + quadro, i, 7) < 0.3F;
+            ps.pushPose();
+            ps.translate(x, y, z);
+            ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
+            Matrix4f q = ps.last().pose();
+            if (preto) quadPlano(q, escuro, -w / 2, -h / 2, w / 2, h / 2, new int[]{0, 0, 0, (int) (200 * f)});
+            else {
+                // a cor deslocada (vermelho de um lado, ciano do outro), como imagem quebrada
+                quadPlano(q, b, -w / 2 - 0.08F, -h / 2, w / 2 - 0.08F, h / 2, new int[]{255, 30, 60, (int) (110 * f)});
+                quadPlano(q, b, -w / 2 + 0.08F, -h / 2, w / 2 + 0.08F, h / 2, new int[]{30, 220, 255, (int) (110 * f)});
+                quadPlano(q, b, -w / 2, -h / 2, w / 2, h / 2, new int[]{c[0], c[1], c[2], (int) (150 * f)});
+            }
+            ps.popPose();
+        }
+        for (int i = 0; i < 7; i++) {
+            if (sorteio(id + quadro / 2, i, 8) < 0.35F) continue;
+            float x = (sorteio(id + quadro / 2, i, 9) - 0.5F) * 1.6F * r, y = sorteio(id + quadro / 2, i, 10) * r * 1.2F + 0.5F,
+                    z = (sorteio(id + quadro / 2, i, 11) - 0.5F) * 1.6F * r;
+            String t = ERROS[(int) (sorteio(id, i, quadro / 3) * ERROS.length) % ERROS.length];
+            int[] c = cores[(int) (sorteio(id, i, 12 + quadro / 3) * cores.length) % cores.length];
+            glifo(ps, buf, t, x, y, z, 0.7F, argb((int) (255 * f), c));
+        }
+        anelHorizontal(ps.last().pose(), b, r, 0.4F, 0.05F, new int[]{255, 40, 200}, (int) (160 * f));
+    }
+
+    /** Uma linha de código no ar ("delete(alvo);"), com o fundo escuro de terminal. */
+    private void texto(PoseStack ps, MultiBufferSource buf, String t, float tam, int cor, float forca) {
+        if (t == null || t.isEmpty()) return;
+        float f = Mth.clamp(forca, 0, 1);
+        int a = (int) (255 * f);
+        if (a < 8) return;
+        ps.pushPose();
+        ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
+        float k = tam / 9.0F;
+        ps.scale(-k, -k, k);
+        net.minecraft.client.gui.Font fonte = this.getFont();
+        int fundo = ((int) (150 * f) << 24) | 0x001008;
+        fonte.drawInBatch(t, -fonte.width(t) / 2.0F, -4.0F, (a << 24) | (cor & 0xFFFFFF), false, ps.last().pose(), buf,
+                net.minecraft.client.gui.Font.DisplayMode.NORMAL, fundo, 15728880);
         ps.popPose();
     }
 

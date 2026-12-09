@@ -23,7 +23,9 @@ import java.util.List;
  */
 public class EfeitoCosmico extends Entity {
     public static final int METEORO = 1, BURACO_NEGRO = 2, FEIXE = 3, CASCA = 4, ESTRELA = 5, CONSTELACAO = 6, PORTAL = 7,
-            NEBULOSA = 8, ESPINHO = 9, SONICO = 10;
+            NEBULOSA = 8, ESPINHO = 9, SONICO = 10,
+            /** Os do Notch Cósmico: chuva de código, a jaula de código, a zona de glitch e uma linha de código no ar. */
+            CODIGO = 11, JAULA = 12, GLITCH = 13, TEXTO = 14;
 
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(EfeitoCosmico.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RAIO = SynchedEntityData.defineId(EfeitoCosmico.class, EntityDataSerializers.FLOAT);
@@ -88,6 +90,7 @@ public class EfeitoCosmico extends Entity {
     }
 
     public int visiveis() { return this.entityData.get(DADOS).getInt("v"); }
+    public String texto() { return this.entityData.get(DADOS).getString("t"); }
     public boolean fechado() { return this.entityData.get(DADOS).getBoolean("f"); }
 
     // ---- escrita (servidor) ----
@@ -117,6 +120,14 @@ public class EfeitoCosmico extends Entity {
         t.putInt("v", visiveis);
         t.putBoolean("f", fechado);
         this.entityData.set(DADOS, t);
+        return this;
+    }
+
+    public EfeitoCosmico texto(String t) {
+        if (t.equals(texto())) return this;
+        CompoundTag d = new CompoundTag();
+        d.putString("t", t);
+        this.entityData.set(DADOS, d);
         return this;
     }
 

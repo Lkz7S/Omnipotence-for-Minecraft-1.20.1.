@@ -11,8 +11,10 @@ import java.io.InputStream;
 
 /**
  * Peles feitas na hora a partir das texturas do próprio jogo (nada copiado para o mod):
- * - o Steve Cósmico (o Steve virado em espaço: camisa de nebulosa ciano, calça índigo, pele lavanda, estrelas, olhos acesos)
- *   e o relevo dele para a camada 3D;
+ * - o Steve Cósmico em alta (512x512, PeleCosmica): cada parte do Steve vira um pedaço de espaço (camisa de nebulosa
+ *   ciano, calça de galáxia índigo, rosto de nebulosa magenta-violeta, cabelo de vazio estrelado, galáxia em espiral no
+ *   peito, olhos acesos) e o relevo dele para a camada 3D;
+ * - o Notch Cósmico (pele original, feita do zero: vazio com nebulosa verde e código descendo) e o relevo dele;
  * - o Herobrine normal (o Steve com os olhos brancos) e a camada só dos olhos, que brilha;
  * - a Galinha Cósmica (penas de nebulosa com estrelas, crista magenta, bico dourado, olhos acesos);
  * - a Galinha Corrompida (vermelho-escuro e preto, olhos vermelhos acesos).
@@ -22,10 +24,10 @@ final class TexturasExtras {
     static final ResourceLocation STEVE = new ResourceLocation("textures/entity/player/wide/steve.png");
     static final ResourceLocation GALINHA = new ResourceLocation("textures/entity/chicken.png");
     static final ResourceLocation STEVE_COSMICO = rl("steve_cosmico"), HEROBRINE = rl("herobrine"), HEROBRINE_OLHOS = rl("herobrine_olhos"),
-            GALINHA_COSMICA = rl("galinha_cosmica"), GALINHA_CORROMPIDA = rl("galinha_corrompida"), CORROMPIDA_OLHOS = rl("galinha_corrompida_olhos");
+            NOTCH_COSMICO = rl("notch_cosmico"), GALINHA_COSMICA = rl("galinha_cosmica"), GALINHA_CORROMPIDA = rl("galinha_corrompida"), CORROMPIDA_OLHOS = rl("galinha_corrompida_olhos");
     private static boolean feito, ok;
-    private static int[][] relevoSteve;
-    private static Voxels3D voxelsSteve;
+    private static int[][] relevoSteve, relevoNotch;
+    private static Voxels3D voxelsSteve, voxelsNotch;
 
     private TexturasExtras() {}
 
@@ -34,6 +36,7 @@ final class TexturasExtras {
     }
 
     static ResourceLocation steveCosmico() { garantir(); return ok ? STEVE_COSMICO : STEVE; }
+    static ResourceLocation notchCosmico() { garantir(); return relevoNotch != null ? NOTCH_COSMICO : STEVE; }
     static ResourceLocation herobrine() { garantir(); return ok ? HEROBRINE : STEVE; }
     static ResourceLocation herobrineOlhos() { garantir(); return ok ? HEROBRINE_OLHOS : null; }
     static ResourceLocation galinhaCosmica() { garantir(); return ok ? GALINHA_COSMICA : GALINHA; }
@@ -46,15 +49,35 @@ final class TexturasExtras {
         return voxelsSteve;
     }
 
+    static Voxels3D voxelsNotch() {
+        garantir();
+        if (voxelsNotch == null && relevoNotch != null) voxelsNotch = Voxels3D.de(relevoNotch);
+        return voxelsNotch;
+    }
+
     private static void garantir() {
         if (feito) return;
         feito = true;
+        // o Notch não depende de nada do jogo: sai sempre
+        try {
+            relevoNotch = new int[64][64];
+            registrar(NOTCH_COSMICO, deArgb(PeleCosmica.notch(relevoNotch), PeleCosmica.T));
+        } catch (Exception ex) {
+            relevoNotch = null;
+            com.mojang.logging.LogUtils.getLogger().warn("[Onipotência] Pele do Notch Cósmico: {}", ex.toString());
+        }
         try {
             NativeImage steve = ler(STEVE);
-            NativeImage cosmico = copia(steve);
+            int w = steve.getWidth(), h = steve.getHeight();
+            int[] base = new int[w * h];
+            for (int y = 0; y < h; y++) {
+                for (int x = 0; x < w; x++) {
+                    int c = steve.getPixelRGBA(x, y); // ABGR
+                    base[y * w + x] = (c & 0xFF00FF00) | ((c & 0xFF) << 16) | ((c >> 16) & 0xFF);
+                }
+            }
             relevoSteve = new int[64][64];
-            steveCosmico(cosmico, relevoSteve);
-            registrar(STEVE_COSMICO, cosmico);
+            registrar(STEVE_COSMICO, deArgb(PeleCosmica.steve(base, w, h, relevoSteve), PeleCosmica.T));
             NativeImage hero = copia(steve);
             NativeImage olhos = new NativeImage(steve.getWidth(), steve.getHeight(), true);
             int[][] olho = {{9, 12}, {10, 12}, {13, 12}, {14, 12}};
@@ -84,6 +107,18 @@ final class TexturasExtras {
         try (InputStream in = Minecraft.getInstance().getResourceManager().open(rl)) {
             return NativeImage.read(in);
         }
+    }
+
+    /** ARGB (quadrado, lado t) para a imagem do jogo (que guarda ABGR). */
+    private static NativeImage deArgb(int[] px, int t) {
+        NativeImage img = new NativeImage(t, t, true);
+        for (int y = 0; y < t; y++) {
+            for (int x = 0; x < t; x++) {
+                int c = px[y * t + x];
+                img.setPixelRGBA(x, y, (c & 0xFF00FF00) | ((c & 0xFF) << 16) | ((c >> 16) & 0xFF));
+            }
+        }
+        return img;
     }
 
     private static NativeImage copia(NativeImage a) {
@@ -123,33 +158,6 @@ final class TexturasExtras {
 
     private static int abgr(int a, int[] c) {
         return (a << 24) | (Mth.clamp(c[2], 0, 255) << 16) | (Mth.clamp(c[1], 0, 255) << 8) | Mth.clamp(c[0], 0, 255);
-    }
-
-    private static void steveCosmico(NativeImage img, int[][] relevo) {
-        for (int y = 0; y < img.getHeight(); y++) {
-            for (int x = 0; x < img.getWidth(); x++) {
-                int c = img.getPixelRGBA(x, y);
-                int a = (c >>> 24) & 255;
-                if (a == 0) continue;
-                int r = c & 255, g = (c >> 8) & 255, b = (c >> 16) & 255;
-                float[] k = hsv(r, g, b);
-                float neb = 0.5F + 0.5F * Mth.sin(x * 0.37F + y * 0.21F) * Mth.cos(x * 0.13F - y * 0.29F);
-                int s = sorte(x, y, 7);
-                int[] cor;
-                boolean olho = y == 12 && x >= 8 && x < 16;
-                if (k[2] > 0.85F && k[1] < 0.2F) cor = new int[]{245, 248, 255};
-                else if (olho) cor = new int[]{120, 240, 255};
-                else if (k[0] >= 150 && k[0] < 205 && k[1] > 0.25F) cor = grad(k[2], new int[]{10, 40, 75}, new int[]{100, 235, 255});
-                else if (k[0] >= 205 && k[0] < 280 && k[1] > 0.25F) cor = grad(k[2], new int[]{12, 10, 52}, new int[]{115, 100, 245});
-                else if (k[0] >= 10 && k[0] < 50 && k[2] > 0.45F) cor = grad(k[2], new int[]{85, 60, 150}, new int[]{190, 160, 238});
-                else cor = grad(k[2] * 1.5F, new int[]{14, 8, 32}, new int[]{80, 45, 125});
-                cor = grad(neb * 0.3F, cor, new int[]{200, 80, 230});
-                if (!olho && k[2] < 0.7F && s < 30) cor = new int[]{240, 240, 255};
-                else if (!olho && k[2] < 0.7F && s < 40) cor = new int[]{150, 230, 255};
-                img.setPixelRGBA(x, y, abgr(a, cor));
-                if (x < 64 && y < 64) relevo[y][x] = (int) Mth.clamp((0.3F * cor[0] + 0.59F * cor[1] + 0.11F * cor[2]) * 1.05F, 0, 255);
-            }
-        }
     }
 
     private static void galinhas(NativeImage orig, NativeImage cosmica, NativeImage corrompida, NativeImage olhosCorr) {

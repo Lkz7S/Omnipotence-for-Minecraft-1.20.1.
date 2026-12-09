@@ -111,6 +111,12 @@ public final class ModEntities {
                     .sized(com.onipotencia.entity.SteveCosmico.LARGURA, com.onipotencia.entity.SteveCosmico.ALTURA).fireImmune().clientTrackingRange(32).updateInterval(1)
                     .build("steve_cosmico"));
 
+    /** O Notch Cósmico (vida infinita, ataques de dano infinito, poderes de código). */
+    public static final RegistryObject<EntityType<com.onipotencia.entity.NotchCosmico>> NOTCH_COSMICO =
+            ENTIDADES.register("notch_cosmico", () -> EntityType.Builder.<com.onipotencia.entity.NotchCosmico>of(com.onipotencia.entity.NotchCosmico::new, MobCategory.MONSTER)
+                    .sized(com.onipotencia.entity.NotchCosmico.LARGURA, com.onipotencia.entity.NotchCosmico.ALTURA).fireImmune().clientTrackingRange(16).updateInterval(1)
+                    .build("notch_cosmico"));
+
     /** A Galinha Cósmica (chefe de 1 octilhão de vida). */
     public static final RegistryObject<EntityType<com.onipotencia.entity.GalinhaCosmica>> GALINHA_COSMICA =
             ENTIDADES.register("galinha_cosmica", () -> EntityType.Builder.<com.onipotencia.entity.GalinhaCosmica>of(com.onipotencia.entity.GalinhaCosmica::new, MobCategory.MONSTER)
@@ -150,6 +156,7 @@ public final class ModEntities {
         event.put(WARDEN.get(), com.onipotencia.entity.WardenCosmico.atributos().build());
         event.put(STEVE_COSMICO.get(), com.onipotencia.entity.SteveCosmico.atributos().build());
         event.put(GALINHA_COSMICA.get(), com.onipotencia.entity.GalinhaCosmica.atributos().build());
+        event.put(NOTCH_COSMICO.get(), com.onipotencia.entity.NotchCosmico.atributos().build());
         event.put(GALINHA_CORROMPIDA.get(), com.onipotencia.entity.GalinhaCorrompida.atributos().build());
         event.put(HEROBRINE_NORMAL.get(), com.onipotencia.entity.ServoHumano.atributosHerobrine().build());
         event.put(STEVE_NORMAL.get(), com.onipotencia.entity.ServoHumano.atributosSteve().build());
